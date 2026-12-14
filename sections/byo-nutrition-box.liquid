@@ -1519,7 +1519,7 @@
           This section needs its blocks configured before the builder will run. In the theme editor, add:
           <ol>
             <li>One <b>Box size</b> block per size (12, 15 and 20 tubs).</li>
-            <li>One <b>Delivery frequency</b> block per schedule, each with the matching Shopify Subscriptions selling plan ID.</li>
+            <li>One <b>Delivery frequency</b> block per schedule, each with the matching Loop Subscriptions selling plan ID.</li>
             <li>Products for the box: either a <b>Range</b> block pointing at real products, or <b>Display flavour</b> blocks for a presentation.</li>
           </ol>
         </div>
@@ -1883,6 +1883,19 @@
           return s;
         }
 
+        function unitAfter(price, discount) {
+          return discount ? Math.round(price * (1 - discount / 100)) : price;
+        }
+
+        function chargedTotal(discount) {
+          var s = 0;
+          chosenIds().forEach(function (id) {
+            var p = productById(id);
+            if (p) s += unitAfter(p.price, discount) * state.picks[id];
+          });
+          return s;
+        }
+
         function currentFreq() {
           for (var i = 0; i < FREQS.length; i++) {
             if (FREQS[i].id === state.frequency) return FREQS[i];
@@ -1932,7 +1945,7 @@
           var unit = unitPrice();
           el('[data-byob-sizes-grid]').innerHTML = SIZES.map(function (s) {
             var rrp = s.tubs * unit.min;
-            var per = rrp * (1 - (best.discount || 0) / 100);
+            var per = unitAfter(unit.min, best.discount || 0) * s.tubs;
             var fromWord = unit.uniform ? '' : 'From ';
             return '<button class="byob__size" type="button" data-size="' + s.tubs + '" aria-pressed="' + (state.size === s.tubs) + '">' +
               (s.tag ? '<span class="byob__size-tag">' + esc(s.tag) + '</span>' : '') +
@@ -2038,7 +2051,7 @@
 
             var sub = subtotal();
             el('[data-byob-money]').innerHTML = freq
-              ? money(sub * (1 - freq.discount / 100)) + ' <small>per delivery</small>'
+              ? money(chargedTotal(freq.discount)) + ' <small>per delivery</small>'
               : money(sub) + ' <small>before discount</small>';
 
             fill.style.width = Math.min(100, (total / state.size) * 100) + '%';
@@ -2067,7 +2080,9 @@
           var base = ready ? subtotal() : (state.size !== null ? state.size * unitPrice().min : 0);
 
           el('[data-byob-freqs-grid]').innerHTML = FREQS.map(function (f) {
-            var total = base * (1 - f.discount / 100);
+            var total = ready
+              ? chargedTotal(f.discount)
+              : (state.size !== null ? unitAfter(unitPrice().min, f.discount) * state.size : 0);
             var saved = base - total;
             var label = ready ? 'per delivery, saving ' + money(saved)
               : state.size !== null ? 'estimated for a full ' + state.size + ' tub box'
@@ -2090,7 +2105,7 @@
           var total = totalTubs();
           var sub = subtotal();
           var freq = currentFreq();
-          var discounted = freq ? sub * (1 - freq.discount / 100) : sub;
+          var discounted = freq ? chargedTotal(freq.discount) : sub;
           var saved = sub - discounted;
 
           el('[data-byob-summary-sub]').textContent = state.size === null
@@ -2171,7 +2186,7 @@
             action.className = 'byob__btn byob__btn--primary';
           } else {
             var f = currentFreq();
-            main.textContent = money(subtotal() * (1 - f.discount / 100)) + ' per delivery';
+            main.textContent = money(chargedTotal(f.discount)) + ' per delivery';
             sub.textContent = state.size + ' tubs, ' + f.title.toLowerCase();
             actionLabel.textContent = 'Add to cart';
             action.dataset.target = 'add';
@@ -2394,7 +2409,7 @@
           });
 
           if (isDemo) {
-            var sum = subtotal() * (1 - freq.discount / 100);
+            var sum = chargedTotal(freq.discount);
             toast('Display mode: a real box of ' + state.size + ' tubs at ' + money(sum) + ' per delivery would be added here.');
             state.picks = {};
             state.frequency = null;
@@ -2754,8 +2769,8 @@
       "settings": [
         { "type": "text", "id": "title", "label": "Title", "default": "Every 4 weeks" },
         { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Around three tubs a week" },
-        { "type": "number", "id": "discount_percent", "label": "Discount shown", "default": 15, "info": "Display only. The real discount must be set on the matching selling plan in Shopify Subscriptions so checkout matches." },
-        { "type": "text", "id": "selling_plan_id", "label": "Selling plan ID", "info": "Numeric ID from the Shopify Subscriptions plan. Leave empty to add as a one-off purchase while testing." }
+        { "type": "number", "id": "discount_percent", "label": "Discount shown", "default": 15, "info": "Display only. The real discount must be set on the matching selling plan in Loop so checkout matches." },
+        { "type": "text", "id": "selling_plan_id", "label": "Selling plan ID", "info": "Numeric ID from the Loop selling plan. Leave empty to add as a one-off purchase while testing." }
       ]
     },
     {

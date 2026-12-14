@@ -1,0 +1,560 @@
+<style>
+  .faqsplit {
+    background: var(--fq-bg, #fdeed8);
+    overflow-x: hidden;
+  }
+
+  .faqsplit__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .faqsplit--right .faqsplit__media {
+    order: 2;
+  }
+
+  .faqsplit--right .faqsplit__content {
+    order: 1;
+  }
+
+  .faqsplit__media {
+    position: relative;
+    min-width: 0;
+    min-height: 100%;
+    background: var(--fq-media-bg, #ffffff);
+    overflow: hidden;
+  }
+
+  .faqsplit__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .faqsplit__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 72px 60px;
+  }
+
+  .faqsplit__eyebrow {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--fq-eyebrow, #a9762f);
+  }
+
+  .faqsplit__heading {
+    margin: 0;
+    font-size: 34px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+    color: var(--fq-heading, #1a1a1a);
+  }
+
+  .faqsplit__body,
+  .faqsplit__body p {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--fq-body, #4a4540);
+  }
+
+  .faqsplit__list {
+    width: 100%;
+    margin-top: 20px;
+    border-top: 1px solid var(--fq-rule, #e6d3b4);
+  }
+
+  .faqsplit__item {
+    width: 100%;
+    border-bottom: 1px solid var(--fq-rule, #e6d3b4);
+  }
+
+  .faqsplit__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    padding: 20px 4px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .faqsplit__q-text {
+    margin: 0;
+    min-width: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--fq-question, #1a1a1a);
+    transition: color 0.15s ease;
+  }
+
+  .faqsplit__item.is-open .faqsplit__q-text {
+    color: var(--fq-question-open, #a9762f);
+  }
+
+  .faqsplit__caret {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    color: var(--fq-caret, #3a3530);
+    transition: transform 0.3s ease;
+  }
+
+  .faqsplit__caret svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .faqsplit__item.is-open .faqsplit__caret {
+    transform: rotate(180deg);
+  }
+
+  .faqsplit__a {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.32s ease;
+  }
+
+  .faqsplit__item.is-open .faqsplit__a {
+    grid-template-rows: 1fr;
+  }
+
+  .faqsplit__a-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .faqsplit__a-text,
+  .faqsplit__a-text p {
+    margin: 0;
+    padding: 0 4px 22px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--fq-answer, #4a4540);
+  }
+
+  .faqsplit__a-text a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .faqsplit,
+  .faqsplit__content,
+  .faqsplit__content *,
+  .faqsplit__q-text,
+  .faqsplit__a-text,
+  .faqsplit__a-text * {
+    font-family: var(--fq-font) !important;
+  }
+
+  .faqsplit__heading {
+    font-family: gelica, sans-serif !important;
+  }
+
+  @media screen and (max-width: 1700px) {
+    .faqsplit__content {
+      padding: 64px 48px;
+    }
+
+    .faqsplit__heading {
+      font-size: 32px;
+    }
+  }
+
+  @media screen and (max-width: 1400px) {
+    .faqsplit__content {
+      padding: 56px 42px;
+    }
+
+    .faqsplit__heading {
+      font-size: 30px;
+    }
+
+    .faqsplit__body,
+    .faqsplit__body p {
+      font-size: 15px;
+    }
+
+    .faqsplit__q {
+      padding: 18px 4px;
+    }
+
+    .faqsplit__q-text {
+      font-size: 15px;
+    }
+
+    .faqsplit__a-text,
+    .faqsplit__a-text p {
+      font-size: 14px;
+    }
+  }
+
+  @media screen and (max-width: 1350px) {
+    .faqsplit__content {
+      padding: 48px 36px;
+    }
+
+    .faqsplit__heading {
+      font-size: 28px;
+    }
+
+    .faqsplit__body,
+    .faqsplit__body p {
+      font-size: 14px;
+      max-width: 100%;
+    }
+
+    .faqsplit__q {
+      padding: 16px 4px;
+      gap: 18px;
+    }
+
+    .faqsplit__q-text {
+      font-size: 14px;
+    }
+
+    .faqsplit__caret {
+      width: 20px;
+      height: 20px;
+    }
+
+    .faqsplit__caret svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  @media screen and (max-width: 1110px) {
+    .faqsplit__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .faqsplit--right .faqsplit__media,
+    .faqsplit__media {
+      order: 1;
+    }
+
+    .faqsplit--right .faqsplit__content,
+    .faqsplit__content {
+      order: 2;
+    }
+
+    .faqsplit__media {
+      width: 100%;
+      min-height: 0;
+      aspect-ratio: 16 / 10;
+    }
+
+    .faqsplit__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .faqsplit__content {
+      padding: 56px 36px;
+    }
+
+    .faqsplit__heading {
+      font-size: 30px;
+    }
+
+    .faqsplit__body,
+    .faqsplit__body p {
+      font-size: 16px;
+    }
+
+    .faqsplit__q-text {
+      font-size: 16px;
+    }
+
+    .faqsplit__a-text,
+    .faqsplit__a-text p {
+      font-size: 15px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .faqsplit__media {
+      aspect-ratio: 4 / 3;
+    }
+
+    .faqsplit__content {
+      padding: 40px 24px 44px;
+      gap: 10px;
+    }
+
+    .faqsplit__eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .faqsplit__heading {
+      font-size: 28px;
+    }
+
+    .faqsplit__body,
+    .faqsplit__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .faqsplit__list {
+      margin-top: 16px;
+    }
+
+    .faqsplit__q {
+      padding: 17px 2px;
+      gap: 16px;
+    }
+
+    .faqsplit__q-text {
+      font-size: 16px;
+    }
+
+    .faqsplit__caret {
+      width: 18px;
+      height: 18px;
+    }
+
+    .faqsplit__caret svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .faqsplit__a-text,
+    .faqsplit__a-text p {
+      padding: 0 2px 18px;
+      font-size: 16px;
+    }
+  }
+
+  @media screen and (max-width: 650px) {
+    .faqsplit__heading {
+      font-size: 28px;
+    }
+  }
+
+  @media screen and (max-width: 450px) {
+    .faqsplit__media {
+      aspect-ratio: 1 / 1;
+    }
+
+    .faqsplit__content {
+      padding: 32px 18px 36px;
+    }
+
+    .faqsplit__eyebrow {
+      font-size: 11px;
+    }
+
+    .faqsplit__heading {
+      font-size: 28px;
+    }
+
+    .faqsplit__body,
+    .faqsplit__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .faqsplit__q {
+      padding: 15px 0;
+      gap: 14px;
+    }
+
+    .faqsplit__q-text {
+      font-size: 15px;
+    }
+
+    .faqsplit__a-text,
+    .faqsplit__a-text p {
+      padding: 0 0 16px;
+      font-size: 15px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faqsplit__a,
+    .faqsplit__caret,
+    .faqsplit__q-text {
+      transition: none;
+    }
+  }
+</style>
+
+<section
+  class="faqsplit faqsplit--{{ section.settings.image_position }}"
+  style="--fq-font: quasimoda, sans-serif; --fq-bg: {{ section.settings.background_color }}; --fq-media-bg: {{ section.settings.media_background }}; --fq-eyebrow: {{ section.settings.eyebrow_color }}; --fq-heading: {{ section.settings.heading_color }}; --fq-body: {{ section.settings.body_color }}; --fq-rule: {{ section.settings.rule_color }}; --fq-question: {{ section.settings.question_color }}; --fq-question-open: {{ section.settings.question_open_color }}; --fq-caret: {{ section.settings.caret_color }}; --fq-answer: {{ section.settings.answer_color }};"
+>
+  <div class="faqsplit__grid">
+    <div class="faqsplit__media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1800 | image_tag: loading: 'lazy', alt: section.settings.image.alt | default: section.settings.heading, widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 1111px) 50vw, 100vw' }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag }}
+      {%- endif -%}
+    </div>
+
+    <div class="faqsplit__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="faqsplit__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="faqsplit__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.body != blank -%}
+        <div class="faqsplit__body">{{ section.settings.body }}</div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="faqsplit__list" data-faqsplit>
+          {%- for block in section.blocks -%}
+            <div class="faqsplit__item" data-faqsplit-item {{ block.shopify_attributes }}>
+              <button type="button" class="faqsplit__q" data-faqsplit-q aria-expanded="false">
+                <span class="faqsplit__q-text">{{ block.settings.question }}</span>
+                <span class="faqsplit__caret">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </button>
+              <div class="faqsplit__a">
+                <div class="faqsplit__a-inner">
+                  <div class="faqsplit__a-text">{{ block.settings.answer }}</div>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    function initFaqsplit() {
+      var lists = document.querySelectorAll('[data-faqsplit]');
+      lists.forEach(function (list) {
+        if (list.dataset.fqInit === '1') return;
+        list.dataset.fqInit = '1';
+
+        var single = list.getAttribute('data-faqsplit-single') === 'true';
+        var items = list.querySelectorAll('[data-faqsplit-item]');
+
+        items.forEach(function (item) {
+          var btn = item.querySelector('[data-faqsplit-q]');
+          if (!btn) return;
+
+          btn.addEventListener('click', function () {
+            var open = item.classList.contains('is-open');
+
+            if (single && !open) {
+              items.forEach(function (other) {
+                other.classList.remove('is-open');
+                var otherBtn = other.querySelector('[data-faqsplit-q]');
+                if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+              });
+            }
+
+            if (open) {
+              item.classList.remove('is-open');
+              btn.setAttribute('aria-expanded', 'false');
+            } else {
+              item.classList.add('is-open');
+              btn.setAttribute('aria-expanded', 'true');
+            }
+          });
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initFaqsplit);
+    } else {
+      initFaqsplit();
+    }
+    document.addEventListener('shopify:section:load', initFaqsplit);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "FAQ split panel",
+  "class": "custom-faqsplit",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "FAQs" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Questions from healthcare teams" },
+    { "type": "richtext", "id": "body", "label": "Body text" },
+    { "type": "color", "id": "background_color", "label": "Section background", "default": "#fdeed8" },
+    { "type": "color", "id": "media_background", "label": "Image panel background", "default": "#ffffff" },
+    { "type": "color", "id": "eyebrow_color", "label": "Eyebrow", "default": "#a9762f" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#1a1a1a" },
+    { "type": "color", "id": "body_color", "label": "Body text", "default": "#4a4540" },
+    { "type": "color", "id": "rule_color", "label": "Divider lines", "default": "#e6d3b4" },
+    { "type": "color", "id": "question_color", "label": "Question text", "default": "#1a1a1a" },
+    { "type": "color", "id": "question_open_color", "label": "Question text (open)", "default": "#a9762f" },
+    { "type": "color", "id": "caret_color", "label": "Arrow", "default": "#3a3530" },
+    { "type": "color", "id": "answer_color", "label": "Answer text", "default": "#4a4540" }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Is Nutri-Ice a prescribed oral nutritional supplement?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Nutri-Ice is a food product designed to support nutritional intake. It is not a prescribed oral nutritional supplement and should be considered as part of an individual nutritional care plan.</p>" }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "FAQ split panel",
+      "blocks": [
+        { "type": "faq", "settings": { "question": "Is Nutri-Ice a prescribed oral nutritional supplement?" } },
+        { "type": "faq", "settings": { "question": "Can it replace oral nutritional supplements?" } },
+        { "type": "faq", "settings": { "question": "Is it suitable for care homes?" } },
+        { "type": "faq", "settings": { "question": "Can healthcare organisations purchase wholesale?" } },
+        { "type": "faq", "settings": { "question": "Can I request samples?" } },
+        { "type": "faq", "settings": { "question": "Where can I find allergen and nutritional information?" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

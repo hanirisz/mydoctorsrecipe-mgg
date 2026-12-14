@@ -1,0 +1,736 @@
+<style>
+  .pformats {
+    background: var(--pf-bg, #ffffff);
+    overflow-x: hidden;
+  }
+
+  .pformats__inner {
+    max-width: 1700px;
+    margin-inline: auto;
+    padding-inline: 60px;
+    padding-block: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 18px;
+  }
+
+  .pformats__eyebrow {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--pf-eyebrow, #a9762f);
+  }
+
+  .pformats__heading {
+    margin: 0;
+    font-size: 38px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+    color: var(--pf-heading, #1a1a1a);
+  }
+
+  .pformats__body,
+  .pformats__body p {
+    margin: 0;
+    max-width: 82ch;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--pf-body, #4a4540);
+  }
+
+  .pformats__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    margin-top: 22px;
+  }
+
+  .pformats__card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: var(--pf-radius, 16px);
+    background: var(--pf-card-bg, #ffffff);
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(26, 26, 26, 0.05), 0 6px 14px rgba(26, 26, 26, 0.06), 0 12px 22px rgba(26, 26, 26, 0.04);
+  }
+
+  .pformats__media {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 26px;
+    min-height: 240px;
+    background: var(--pf-media-bg, #fbe4c0);
+  }
+
+  .pformats__media-img {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .pformats__label {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 2;
+    margin: 0;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: var(--pf-label-bg, #ffffff);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: var(--pf-label-text, #a9762f);
+    white-space: nowrap;
+  }
+
+  .pformats__badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2;
+    display: block;
+    width: 92px;
+    height: 92px;
+    object-fit: contain;
+  }
+
+  .pformats__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: 12px;
+    padding: 24px 26px 26px;
+  }
+
+  .pformats__size {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--pf-size, #a9762f);
+  }
+
+  .pformats__title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    color: var(--pf-title, #1a1a1a);
+  }
+
+  .pformats__text,
+  .pformats__text p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--pf-text, #4a4540);
+  }
+
+  .pformats__points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 8px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--pf-rule, #f0e2c8);
+  }
+
+  .pformats__point {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .pformats__point-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pf-check-one, #e6b96a) 0%, var(--pf-check-two, #c08a33) 100%);
+    color: var(--pf-check-mark, #ffffff);
+  }
+
+  .pformats__point-icon svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .pformats__point-text {
+    margin: 0;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--pf-point-text, #a9762f);
+  }
+
+  .pformats__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: auto;
+    padding: 15px 24px;
+    border-radius: 999px;
+    text-decoration: none;
+    line-height: 1.2;
+    background: var(--pf-btn-bg, #efc478);
+    color: var(--pf-btn-text, #1a1a1a);
+    border: 1px solid var(--pf-btn-bg, #efc478);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .pformats__btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+  }
+
+  .pformats__btn-text {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: inherit;
+    white-space: nowrap;
+  }
+
+  .pformats,
+  .pformats__card,
+  .pformats__card *,
+  .pformats__size,
+  .pformats__title,
+  .pformats__text,
+  .pformats__text *,
+  .pformats__point-text,
+  .pformats__label,
+  .pformats__btn-text {
+    font-family: var(--pf-font) !important;
+  }
+
+  @media screen and (max-width: 1700px) {
+    .pformats__inner {
+      padding-inline: 48px;
+      padding-block: 64px;
+    }
+
+    .pformats__heading {
+      font-size: 35px;
+    }
+  }
+
+  @media screen and (max-width: 1400px) {
+    .pformats__inner {
+      padding-block: 56px;
+    }
+
+    .pformats__heading {
+      font-size: 31px;
+    }
+
+    .pformats__body,
+    .pformats__body p {
+      font-size: 15px;
+    }
+
+    .pformats__grid {
+      gap: 20px;
+    }
+
+    .pformats__media {
+      min-height: 210px;
+      padding: 22px;
+    }
+
+    .pformats__badge {
+      width: 82px;
+      height: 82px;
+    }
+
+    .pformats__title {
+      font-size: 20px;
+    }
+
+    .pformats__content {
+      padding: 22px 22px 24px;
+    }
+  }
+
+  @media screen and (max-width: 1350px) {
+    .pformats__inner {
+      padding-inline: 36px;
+    }
+
+    .pformats__heading {
+      font-size: 28px;
+    }
+
+    .pformats__body,
+    .pformats__body p {
+      font-size: 14px;
+      max-width: 100%;
+    }
+
+    .pformats__media {
+      min-height: 190px;
+    }
+
+    .pformats__media-img {
+      max-width: 240px;
+    }
+
+    .pformats__badge {
+      width: 72px;
+      height: 72px;
+    }
+
+    .pformats__label {
+      font-size: 10px;
+      padding: 6px 13px;
+    }
+
+    .pformats__title {
+      font-size: 19px;
+    }
+
+    .pformats__text,
+    .pformats__text p,
+    .pformats__point-text {
+      font-size: 13px;
+    }
+  }
+
+  @media screen and (max-width: 1110px) {
+    .pformats__inner {
+      padding-inline: 0;
+      padding-block: 72px;
+    }
+
+    .pformats__eyebrow,
+    .pformats__heading,
+    .pformats__body {
+      padding-inline: 36px;
+    }
+
+    .pformats__heading {
+      font-size: 30px;
+    }
+
+    .pformats__body,
+    .pformats__body p {
+      font-size: 16px;
+    }
+
+    .pformats__grid {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 20px;
+      margin-bottom: -14px;
+      padding-block: 26px;
+      padding-inline-start: 36px;
+      padding-inline-end: 0;
+      scroll-padding-inline-start: 36px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      cursor: grab;
+      touch-action: pan-x;
+    }
+
+    .pformats__grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pformats__card {
+      flex: 0 0 40%;
+      scroll-snap-align: start;
+    }
+
+    .pformats__media {
+      min-height: 240px;
+    }
+
+    .pformats__media-img {
+      max-width: 280px;
+    }
+
+    .pformats__badge {
+      width: 84px;
+      height: 84px;
+    }
+
+    .pformats__title {
+      font-size: 21px;
+    }
+
+    .pformats__text,
+    .pformats__text p,
+    .pformats__point-text {
+      font-size: 14px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .pformats__inner {
+      padding-inline: 0;
+      padding-block: 52px;
+      gap: 14px;
+    }
+
+    .pformats__eyebrow,
+    .pformats__heading,
+    .pformats__body {
+      padding-inline: 24px;
+    }
+
+    .pformats__eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .pformats__heading {
+      font-size: 28px;
+    }
+
+    .pformats__body,
+    .pformats__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .pformats__grid {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 16px;
+      margin-top: 4px;
+      margin-bottom: -14px;
+      padding-block: 26px;
+      padding-inline: 24px;
+      overflow-x: auto;
+      scroll-padding-inline: 24px;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      cursor: grab;
+      touch-action: pan-x;
+    }
+
+    .pformats__grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pformats__card {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+    }
+
+    .pformats__media {
+      min-height: 250px;
+      padding: 24px;
+    }
+
+    .pformats__media-img {
+      max-width: 260px;
+    }
+
+    .pformats__badge {
+      width: 86px;
+      height: 86px;
+    }
+
+    .pformats__content {
+      padding: 22px 22px 24px;
+    }
+
+    .pformats__title {
+      font-size: 21px;
+    }
+
+    .pformats__text,
+    .pformats__text p {
+      font-size: 14px;
+    }
+
+    .pformats__point-text {
+      font-size: 14px;
+    }
+  }
+
+  @media screen and (min-width: 651px) and (max-width: 768px) {
+    .pformats__card {
+      flex: 0 0 58%;
+    }
+  }
+
+  @media screen and (max-width: 650px) {
+    .pformats__heading {
+      font-size: 28px;
+    }
+  }
+
+  @media screen and (max-width: 450px) {
+    .pformats__inner {
+      padding-block: 36px;
+    }
+
+    .pformats__eyebrow,
+    .pformats__heading,
+    .pformats__body {
+      padding-inline: 18px;
+    }
+
+    .pformats__grid {
+      padding-inline: 18px;
+      scroll-padding-inline: 18px;
+    }
+
+    .pformats__eyebrow {
+      font-size: 11px;
+    }
+
+    .pformats__heading {
+      font-size: 28px;
+    }
+
+    .pformats__body,
+    .pformats__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .pformats__card {
+      flex: 0 0 86%;
+    }
+
+    .pformats__media {
+      min-height: 220px;
+    }
+
+    .pformats__badge {
+      width: 76px;
+      height: 76px;
+    }
+
+    .pformats__label {
+      font-size: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pformats__btn {
+      transition: none;
+    }
+  }
+</style>
+
+<section
+  class="pformats"
+  style="--pf-font: quasimoda, sans-serif; --pf-bg: {{ section.settings.background_color }}; --pf-eyebrow: {{ section.settings.eyebrow_color }}; --pf-heading: {{ section.settings.heading_color }}; --pf-body: {{ section.settings.body_color }}; --pf-card-bg: {{ section.settings.card_background }}; --pf-label-bg: {{ section.settings.label_background }}; --pf-label-text: {{ section.settings.label_text_color }}; --pf-size: {{ section.settings.size_color }}; --pf-title: {{ section.settings.title_color }}; --pf-text: {{ section.settings.text_color }}; --pf-rule: {{ section.settings.rule_color }}; --pf-check-one: {{ section.settings.check_gradient_start }}; --pf-check-two: {{ section.settings.check_gradient_end }}; --pf-check-mark: {{ section.settings.check_mark_color }}; --pf-point-text: {{ section.settings.point_text_color }}; --pf-btn-bg: {{ section.settings.button_background }}; --pf-btn-text: {{ section.settings.button_text_color }}; --pf-radius: {{ section.settings.card_radius }}px;"
+>
+  <div class="pformats__inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="pformats__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="pformats__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.body != blank -%}
+      <div class="pformats__body">{{ section.settings.body }}</div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="pformats__grid" data-pformats-track>
+        {%- for block in section.blocks -%}
+          <div class="pformats__card" {{ block.shopify_attributes }}>
+            <div class="pformats__media" style="background: {{ block.settings.media_background | default: '#fbe4c0' }};">
+              {%- if block.settings.label != blank -%}
+                <p class="pformats__label">{{ block.settings.label }}</p>
+              {%- endif -%}
+              {%- if block.settings.badge != blank -%}
+                <img class="pformats__badge" src="{{ block.settings.badge | image_url: width: 240 }}" width="74" height="74" loading="lazy" alt="">
+              {%- endif -%}
+              {%- if block.settings.image != blank -%}
+                <img class="pformats__media-img" src="{{ block.settings.image | image_url: width: 800 }}" width="300" height="300" loading="lazy" alt="{{ block.settings.title | escape }}">
+              {%- endif -%}
+            </div>
+
+            <div class="pformats__content">
+              {%- if block.settings.size_label != blank -%}
+                <p class="pformats__size">{{ block.settings.size_label }}</p>
+              {%- endif -%}
+              {%- if block.settings.title != blank -%}
+                <p class="pformats__title">{{ block.settings.title }}</p>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <div class="pformats__text">{{ block.settings.text }}</div>
+              {%- endif -%}
+
+              {%- assign point_lines = block.settings.points | newline_to_br | split: '<br />' -%}
+              {%- if point_lines.size > 0 -%}
+                <ul class="pformats__points">
+                  {%- for line in point_lines -%}
+                    {%- assign clean = line | strip -%}
+                    {%- if clean != blank -%}
+                      <li class="pformats__point">
+                        <span class="pformats__point-icon">
+                          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 8.5 6.2 11.5 13 4.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <p class="pformats__point-text">{{ clean }}</p>
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+
+              {%- if block.settings.button_label != blank -%}
+                <a class="pformats__btn" href="{{ block.settings.button_url | default: '#' }}"><p class="pformats__btn-text">{{ block.settings.button_label }}</p></a>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function () {
+    function initPformats() {
+      var tracks = document.querySelectorAll('[data-pformats-track]');
+      tracks.forEach(function (row) {
+        if (row.dataset.pfInit === '1') return;
+        row.dataset.pfInit = '1';
+
+        var down = false, startX = 0, startScroll = 0, moved = false;
+
+        row.addEventListener('pointerdown', function (e) {
+          if (e.pointerType === 'touch') return;
+          down = true; moved = false;
+          startX = e.clientX;
+          startScroll = row.scrollLeft;
+          row.style.cursor = 'grabbing';
+        });
+
+        row.addEventListener('pointermove', function (e) {
+          if (!down) return;
+          var dx = e.clientX - startX;
+          if (Math.abs(dx) > 6) moved = true;
+          row.scrollLeft = startScroll - dx;
+          e.preventDefault();
+        });
+
+        function endDrag() {
+          if (!down) return;
+          down = false;
+          row.style.cursor = '';
+        }
+
+        row.addEventListener('pointerup', endDrag);
+        row.addEventListener('pointerleave', endDrag);
+        row.addEventListener('pointercancel', endDrag);
+        row.addEventListener('dragstart', function (e) { e.preventDefault(); });
+        row.addEventListener('click', function (e) {
+          if (moved) { e.preventDefault(); e.stopPropagation(); }
+        }, true);
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPformats);
+    } else {
+      initPformats();
+    }
+    document.addEventListener('shopify:section:load', initPformats);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product formats",
+  "class": "custom-pformats",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Product formats" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A format for different care settings" },
+    { "type": "richtext", "id": "body", "label": "Body text" },
+    { "type": "range", "id": "card_radius", "label": "Card corner radius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 16 },
+    { "type": "color", "id": "background_color", "label": "Section background", "default": "#ffffff" },
+    { "type": "color", "id": "eyebrow_color", "label": "Eyebrow", "default": "#a9762f" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#1a1a1a" },
+    { "type": "color", "id": "body_color", "label": "Body text", "default": "#4a4540" },
+    { "type": "color", "id": "card_background", "label": "Card background", "default": "#ffffff" },
+    { "type": "color", "id": "label_background", "label": "Label pill background", "default": "#ffffff" },
+    { "type": "color", "id": "label_text_color", "label": "Label pill text", "default": "#a9762f" },
+    { "type": "color", "id": "size_color", "label": "Size label", "default": "#a9762f" },
+    { "type": "color", "id": "title_color", "label": "Card title", "default": "#1a1a1a" },
+    { "type": "color", "id": "text_color", "label": "Card text", "default": "#4a4540" },
+    { "type": "color", "id": "rule_color", "label": "Divider rule", "default": "#f0e2c8" },
+    { "type": "color", "id": "check_gradient_start", "label": "Checkmark gradient start", "default": "#e6b96a" },
+    { "type": "color", "id": "check_gradient_end", "label": "Checkmark gradient end", "default": "#c08a33" },
+    { "type": "color", "id": "check_mark_color", "label": "Checkmark", "default": "#ffffff" },
+    { "type": "color", "id": "point_text_color", "label": "Point text", "default": "#a9762f" },
+    { "type": "color", "id": "button_background", "label": "Button background", "default": "#efc478" },
+    { "type": "color", "id": "button_text_color", "label": "Button text", "default": "#1a1a1a" }
+  ],
+  "blocks": [
+    {
+      "type": "format",
+      "name": "Format",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Top left label", "default": "Individual serve" },
+        { "type": "image_picker", "id": "badge", "label": "Top right badge" },
+        { "type": "image_picker", "id": "image", "label": "Product image" },
+        { "type": "color", "id": "media_background", "label": "Image panel background", "default": "#fbe4c0" },
+        { "type": "text", "id": "size_label", "label": "Size label", "default": "100ml" },
+        { "type": "text", "id": "title", "label": "Title", "default": "100ml Individual Pots" },
+        { "type": "richtext", "id": "text", "label": "Description", "default": "<p>Perfectly portioned for patients with reduced appetites, providing meaningful nutrition in a convenient single serving.</p>" },
+        { "type": "textarea", "id": "points", "label": "Points", "default": "Ideal for hospitals and care homes\nControlled individual portions\nReady to serve from frozen" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Enquire about individual pots" },
+        { "type": "url", "id": "button_url", "label": "Button link" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Product formats",
+      "blocks": [
+        { "type": "format", "settings": { "label": "Individual serve", "size_label": "100ml", "title": "100ml Individual Pots", "button_label": "Enquire about individual pots" } },
+        { "type": "format", "settings": { "label": "Catering size", "size_label": "2 litre", "title": "2L Catering Tub", "text": "<p>Designed for healthcare teams serving multiple patients with flexibility and consistency.</p>", "points": "Ideal for hospitals and care homes\nEasy to scoop and portion\nSuitable for shared meal service", "button_label": "Enquire about 2L tubs" } },
+        { "type": "format", "settings": { "label": "Large format", "size_label": "4.75 litre", "title": "4.75L Scooping Tub", "text": "<p>The most efficient option for larger care environments and high-volume foodservice.</p>", "points": "Ideal for hospitals and care homes\nCost-effective large format\nEasy to scoop and portion", "button_label": "Enquire about catering supply" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

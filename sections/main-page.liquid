@@ -1,0 +1,54 @@
+<div class="faq__inner">
+  <div class="common-wrap clear">
+    <div class="faq__wrapper">
+      <div class="faq__side faq__side_left">
+        <div class="faq__tab-wrap">
+
+
+          {% for block in section.blocks %}
+            {% assign b = block.settings %}
+            {% if block.type == 'tab' %}
+              {% assign title = page.title | handleize %}
+              {% assign tab-name = b.tab | handleize %}
+              <a href="{{ b.url }}" class="faq__tab {% if title == tab-name %}active{% endif %}">
+                {{ b.tab }}
+              </a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+      <div class="faq__side faq__side_right main-page-wrap">
+        <div class="faq__item-wrap main-page">
+          {{ page.content }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "t:sections.main-page.name",
+    "tag": "section",
+    "class": "section",
+    "settings": [],
+    "blocks": [
+      {
+        "type": "tab",
+        "name": "Tab",
+        "settings": [
+          {
+            "type": "text",
+            "id": "tab",
+            "label": "Tab"
+          }, {
+            "type": "url",
+            "id": "url",
+            "label": "URL"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,32 @@
+<div class="shop-range-item">
+  <div class="shop-range-thumb">
+    {% if product.featured_image != blank %}
+      {% render 'responsive-image' image: product.featured_image %}
+    {% endif %}
+    {% comment %} {% if b.coming != blank %} {% endcomment %}
+    <div class="coming-soon">
+      <div class="coming-soon__inner">comming soon</div>
+    </div>
+  {% comment %} {% endif %} {% endcomment %}
+  </div>
+  <div class="shop-range-thumb-title">
+    {% if product.title != blank %}
+      <h5>{{ product.title }}</h5>
+    {% endif %}
+    {% if product.metafields.custom.nutrition_quantity != blank %}
+      <h6>{{ product.metafields.custom.nutrition_quantity }}</h6>
+    {% endif %}
+
+  </div>
+
+  <a href="{{ product.url }}" class="shop-range-btn">SHOP NOW</a>
+
+  {% form 'product'
+    , product
+    , class: 'card-form' %}
+    <input
+      type="hidden"
+      name="id"
+      value="{{product.selected_or_first_available_variant.id}}">
+  {% endform %}
+</div>

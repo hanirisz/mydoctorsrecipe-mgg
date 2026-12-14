@@ -1,0 +1,64 @@
+<div class="two-column-main">
+  <div class="two-column-content">
+
+    <div class="two-col__checkbox">
+      {% if section.settings.checkbox != blank %}<img src="{{ section.settings.checkbox | img_url:'master' }}">{% endif %}
+      <h3>{{ section.settings.first_col }}</h3>
+    </div>
+    <div class="two-col__checkbox">
+      {% if section.settings.checkbox != blank %}<img src="{{ section.settings.checkbox | img_url:'master' }}">{% endif %}
+      <h3>{{ section.settings.second_col }}</h3>
+    </div>
+    
+  </div>
+</div>
+
+<style>
+  .two-column-main {
+    background: {{section.settings.bg_color}};
+    padding: 10px 30px;
+  }
+  .two-col__checkbox {
+    width: 50%;
+}
+  .two-col__checkbox {
+    display: flex;
+    align-items: center;
+}
+</style>
+
+{% schema %}
+  {
+    "name": "Two Column",
+    "tag": "section",
+    "settings": [
+      {
+        "type": "color",
+        "id":"bg_color",
+        "label":"Background Color"
+      },
+      {
+        "type": "text",
+        "id":"first_col",
+        "label":"First Column"
+      },
+      {
+        "type": "text",
+        "id":"second_col",
+        "label":"Second Column"
+      },
+      {
+        "type": "image_picker",
+        "id":"checkbox",
+        "label":"Checkbox",
+        "info": "Optional"
+      }
+    ],
+
+    "presets": [
+      {
+        "name":"Two Column"
+      }
+    ]
+  }
+{% endschema %}

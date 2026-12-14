@@ -1,0 +1,1159 @@
+<style>
+  .cstudy {
+    background: var(--cs-bg, #fdeed8);
+    overflow-x: hidden;
+  }
+
+  .cstudy__inner {
+    max-width: 1700px;
+    margin-inline: auto;
+    padding-inline: 60px;
+    padding-block: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .cstudy__eyebrow {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--cs-eyebrow, #a9762f);
+  }
+
+  .cstudy__heading {
+    margin: 0;
+    font-size: 38px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+    color: var(--cs-heading, #1a1a1a);
+  }
+
+  .cstudy__body,
+  .cstudy__body p {
+    margin: 0;
+    max-width: 72ch;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--cs-body, #4a4540);
+  }
+
+  .cstudy__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cs-cols, 4), minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-top: 26px;
+  }
+
+  .cstudy__card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: var(--cs-radius, 14px);
+    background: var(--cs-card-bg, #ffffff);
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(26, 26, 26, 0.06);
+  }
+
+  .cstudy__media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--cs-media-bg, #f3e6d2);
+  }
+
+  .cstudy__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cstudy__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: 10px;
+    padding: 22px 22px 24px;
+    text-align: left;
+  }
+
+  .cstudy__title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    color: var(--cs-title, #1a1a1a);
+  }
+
+  .cstudy__text,
+  .cstudy__text p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--cs-text, #4a4540);
+  }
+
+  .cstudy__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: auto;
+    padding: 13px 22px;
+    border-radius: 999px;
+    text-decoration: none;
+    line-height: 1.2;
+    background: var(--cs-btn-bg, #efc478);
+    color: var(--cs-btn-text, #1a1a1a);
+    border: 1px solid var(--cs-btn-bg, #efc478);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .cstudy__btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+  }
+
+  .cstudy__btn-text {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: inherit;
+    white-space: nowrap;
+  }
+
+  .cstudy__modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 24px;
+    overflow-y: auto;
+    background: rgba(40, 30, 22, 0.55);
+  }
+
+  .cstudy__modal.is-open {
+    display: flex;
+  }
+
+  .cstudy__dialog {
+    position: relative;
+    width: 100%;
+    max-width: 980px;
+    margin: auto;
+    border-radius: 20px;
+    background: var(--cs-modal-bg, #fdfbf6);
+    box-shadow: 0 24px 70px rgba(26, 26, 26, 0.28);
+  }
+
+  .cstudy__dialog-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 34px 40px 24px;
+    border-bottom: 1px solid var(--cs-modal-rule, #ece0cb);
+  }
+
+  .cstudy__dialog-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--cs-modal-icon-bg, #f7e6c9);
+    color: var(--cs-modal-icon, #a9762f);
+    overflow: hidden;
+  }
+
+  .cstudy__dialog-icon img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+  }
+
+  .cstudy__dialog-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .cstudy__dialog-heads {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    padding-right: 40px;
+  }
+
+  .cstudy__dialog-title {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: var(--cs-modal-title, #1a1a1a);
+  }
+
+  .cstudy__dialog-eyebrow {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--cs-modal-eyebrow, #a9762f);
+  }
+
+  .cstudy__dialog-org {
+    margin: 2px 0 0;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--cs-modal-org, #4a4540);
+  }
+
+  .cstudy__close {
+    position: absolute;
+    top: 22px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    color: var(--cs-modal-close, #1a1a1a);
+  }
+
+  .cstudy__close svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .cstudy__close:hover {
+    opacity: 0.7;
+  }
+
+  .cstudy__dialog-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 34px;
+    padding: 30px 40px;
+  }
+
+  .cstudy__dialog-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .cstudy__dialog-subhead {
+    margin: 6px 0 0;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--cs-modal-title, #1a1a1a);
+  }
+
+  .cstudy__dialog-subhead:first-child {
+    margin-top: 0;
+  }
+
+  .cstudy__dialog-text,
+  .cstudy__dialog-text p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--cs-modal-text, #4a4540);
+  }
+
+  .cstudy__dialog-text p + p {
+    margin-top: 12px;
+  }
+
+  .cstudy__iconlist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 4px 0 0;
+    padding: 0;
+  }
+
+  .cstudy__iconlist li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--cs-modal-text, #4a4540);
+  }
+
+  .cstudy__iconlist-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    color: var(--cs-modal-listicon, #a9762f);
+  }
+
+  .cstudy__iconlist-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .cstudy__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 26px 28px;
+    border-radius: 14px;
+    background: var(--cs-modal-panel-bg, #fbeed7);
+  }
+
+  .cstudy__panel-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--cs-modal-title, #1a1a1a);
+  }
+
+  .cstudy__checks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 2px 0 0;
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--cs-modal-panel-rule, #ecd8b4);
+  }
+
+  .cstudy__check {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .cstudy__check-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cs-check-one, #e6b96a) 0%, var(--cs-check-two, #c08a33) 100%);
+    color: var(--cs-check-mark, #ffffff);
+  }
+
+  .cstudy__check-icon svg,
+  .cstudy__check-icon svg path {
+    stroke: var(--cs-check-mark, #ffffff) !important;
+    fill: none !important;
+  }
+
+  .cstudy__check-icon svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .cstudy__check span {
+    min-width: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--cs-modal-text, #4a4540);
+  }
+
+  .cstudy__relevance-title {
+    margin: 6px 0 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--cs-modal-title, #1a1a1a);
+  }
+
+  .cstudy__relevance,
+  .cstudy__relevance p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--cs-modal-text, #4a4540);
+  }
+
+  .cstudy__dialog-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 0 40px 34px;
+    padding: 22px 26px;
+    border: 1px solid var(--cs-modal-rule, #ece0cb);
+    border-radius: 16px;
+  }
+
+  .cstudy__ref {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+  }
+
+  .cstudy__ref-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--cs-modal-icon-bg, #f7e6c9);
+    color: var(--cs-modal-icon, #a9762f);
+  }
+
+  .cstudy__ref-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .cstudy__ref-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .cstudy__ref-label {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--cs-modal-eyebrow, #a9762f);
+  }
+
+  .cstudy__ref-text,
+  .cstudy__ref-text p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--cs-modal-text, #4a4540);
+  }
+
+  .cstudy__ref-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+    padding: 14px 26px;
+    border: 1px solid var(--cs-modal-link-border, #d9c199);
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--cs-modal-link, #a9762f);
+    white-space: nowrap;
+  }
+
+  .cstudy__ref-link svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .cstudy__ref-link:hover {
+    opacity: 0.85;
+  }
+
+  .cstudy__modal,
+  .cstudy__modal * {
+    font-family: var(--cs-font) !important;
+    text-align: left !important;
+  }
+
+  body.cstudy-modal-open {
+    overflow: hidden;
+  }
+
+  @media screen and (max-width: 900px) {
+    .cstudy__dialog-body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 26px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .cstudy__modal {
+      padding: 0;
+    }
+
+    .cstudy__dialog {
+      max-width: 100%;
+      min-height: 100%;
+      margin: 0;
+      border-radius: 0;
+    }
+
+    .cstudy__dialog-head {
+      padding: 26px 22px 20px;
+      gap: 14px;
+    }
+
+    .cstudy__dialog-icon {
+      width: 52px;
+      height: 52px;
+    }
+
+    .cstudy__dialog-heads {
+      padding-right: 34px;
+    }
+
+    .cstudy__dialog-title {
+      font-size: 21px;
+    }
+
+    .cstudy__dialog-org {
+      font-size: 15px;
+    }
+
+    .cstudy__dialog-body {
+      padding: 24px 22px;
+    }
+
+    .cstudy__dialog-foot {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+      margin: 0 22px 26px;
+      padding: 20px 20px;
+    }
+
+    .cstudy__ref-link {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cstudy__ref-link,
+    .cstudy__close {
+      transition: none;
+    }
+  }
+
+  .cstudy,
+  .cstudy__card,
+  .cstudy__card *,
+  .cstudy__title,
+  .cstudy__text,
+  .cstudy__text *,
+  .cstudy__btn-text {
+    font-family: var(--cs-font) !important;
+  }
+
+  @media screen and (max-width: 1700px) {
+    .cstudy__inner {
+      padding-inline: 48px;
+      padding-block: 64px;
+    }
+
+    .cstudy__heading {
+      font-size: 35px;
+    }
+  }
+
+  @media screen and (max-width: 1400px) {
+    .cstudy__inner {
+      padding-block: 56px;
+    }
+
+    .cstudy__heading {
+      font-size: 31px;
+    }
+
+    .cstudy__body,
+    .cstudy__body p {
+      font-size: 15px;
+    }
+
+    .cstudy__grid {
+      gap: 18px;
+    }
+
+    .cstudy__content {
+      padding: 20px 20px 22px;
+    }
+
+    .cstudy__title {
+      font-size: 18px;
+    }
+  }
+
+  @media screen and (max-width: 1350px) {
+    .cstudy__inner {
+      padding-inline: 36px;
+    }
+
+    .cstudy__heading {
+      font-size: 28px;
+    }
+
+    .cstudy__body,
+    .cstudy__body p {
+      font-size: 14px;
+      max-width: 100%;
+    }
+
+    .cstudy__title {
+      font-size: 17px;
+    }
+
+    .cstudy__text,
+    .cstudy__text p {
+      font-size: 13px;
+    }
+  }
+
+  @media screen and (max-width: 1110px) {
+    .cstudy__inner {
+      padding-inline: 0;
+      padding-block: 72px;
+    }
+
+    .cstudy__eyebrow,
+    .cstudy__heading,
+    .cstudy__body {
+      padding-inline: 36px;
+    }
+
+    .cstudy__heading {
+      font-size: 30px;
+    }
+
+    .cstudy__body,
+    .cstudy__body p {
+      font-size: 16px;
+    }
+
+    .cstudy__grid {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 18px;
+      padding-inline-start: 36px;
+      padding-inline-end: 36px;
+      overflow-x: auto;
+      scroll-padding-inline-start: 36px;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      cursor: grab;
+      touch-action: pan-x;
+    }
+
+    .cstudy__grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cstudy__card {
+      flex: 0 0 42%;
+      scroll-snap-align: start;
+    }
+
+    .cstudy__title {
+      font-size: 19px;
+    }
+
+    .cstudy__text,
+    .cstudy__text p {
+      font-size: 14px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .cstudy__inner {
+      padding-block: 52px;
+      gap: 14px;
+    }
+
+    .cstudy__eyebrow,
+    .cstudy__heading,
+    .cstudy__body {
+      padding-inline: 24px;
+    }
+
+    .cstudy__eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .cstudy__heading {
+      font-size: 28px;
+    }
+
+    .cstudy__body,
+    .cstudy__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .cstudy__grid {
+      gap: 16px;
+      margin-top: 22px;
+      padding-inline-start: 24px;
+      padding-inline-end: 24px;
+      scroll-padding-inline-start: 24px;
+    }
+
+    .cstudy__card {
+      flex: 0 0 78%;
+    }
+
+    .cstudy__content {
+      padding: 20px 20px 22px;
+    }
+
+    .cstudy__title {
+      font-size: 19px;
+    }
+
+    .cstudy__text,
+    .cstudy__text p {
+      font-size: 14px;
+    }
+  }
+
+  @media screen and (min-width: 651px) and (max-width: 768px) {
+    .cstudy__card {
+      flex: 0 0 54%;
+    }
+  }
+
+  @media screen and (max-width: 650px) {
+    .cstudy__heading {
+      font-size: 28px;
+    }
+  }
+
+  @media screen and (max-width: 450px) {
+    .cstudy__inner {
+      padding-block: 36px;
+    }
+
+    .cstudy__eyebrow,
+    .cstudy__heading,
+    .cstudy__body {
+      padding-inline: 18px;
+    }
+
+    .cstudy__grid {
+      padding-inline-start: 18px;
+      padding-inline-end: 18px;
+      scroll-padding-inline-start: 18px;
+    }
+
+    .cstudy__eyebrow {
+      font-size: 11px;
+    }
+
+    .cstudy__heading {
+      font-size: 28px;
+    }
+
+    .cstudy__body,
+    .cstudy__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .cstudy__card {
+      flex: 0 0 82%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cstudy__btn {
+      transition: none;
+    }
+  }
+</style>
+
+<section
+  class="cstudy"
+  style="--cs-font: quasimoda, sans-serif; --cs-cols: {{ section.settings.columns }}; --cs-bg: {{ section.settings.background_color }}; --cs-eyebrow: {{ section.settings.eyebrow_color }}; --cs-heading: {{ section.settings.heading_color }}; --cs-body: {{ section.settings.body_color }}; --cs-card-bg: {{ section.settings.card_background }}; --cs-media-bg: {{ section.settings.media_background }}; --cs-title: {{ section.settings.title_color }}; --cs-text: {{ section.settings.text_color }}; --cs-btn-bg: {{ section.settings.button_background }}; --cs-btn-text: {{ section.settings.button_text_color }}; --cs-radius: {{ section.settings.card_radius }}px; --cs-modal-bg: {{ section.settings.modal_background }}; --cs-modal-rule: {{ section.settings.modal_rule_color }}; --cs-modal-icon-bg: {{ section.settings.modal_icon_background }}; --cs-modal-icon: {{ section.settings.modal_icon_color }}; --cs-modal-title: {{ section.settings.modal_title_color }}; --cs-modal-eyebrow: {{ section.settings.modal_eyebrow_color }}; --cs-modal-org: {{ section.settings.modal_org_color }}; --cs-modal-text: {{ section.settings.modal_text_color }}; --cs-modal-close: {{ section.settings.modal_close_color }}; --cs-modal-listicon: {{ section.settings.modal_list_icon_color }}; --cs-modal-panel-bg: {{ section.settings.modal_panel_background }}; --cs-modal-panel-rule: {{ section.settings.modal_panel_rule }}; --cs-check-one: {{ section.settings.check_gradient_start }}; --cs-check-two: {{ section.settings.check_gradient_end }}; --cs-check-mark: {{ section.settings.check_mark_color }}; --cs-modal-link: {{ section.settings.modal_link_color }}; --cs-modal-link-border: {{ section.settings.modal_link_border }};"
+>
+  <div class="cstudy__inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="cstudy__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="cstudy__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.body != blank -%}
+      <div class="cstudy__body">{{ section.settings.body }}</div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="cstudy__grid" data-cstudy-track>
+        {%- for block in section.blocks -%}
+          <div class="cstudy__card" {{ block.shopify_attributes }}>
+            <div class="cstudy__media">
+              {%- if block.settings.image != blank -%}
+                <img src="{{ block.settings.image | image_url: width: 800 }}" width="400" height="300" loading="lazy" alt="{{ block.settings.title | escape }}">
+              {%- endif -%}
+            </div>
+
+            <div class="cstudy__content">
+              {%- if block.settings.title != blank -%}
+                <p class="cstudy__title">{{ block.settings.title }}</p>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}
+                <div class="cstudy__text">{{ block.settings.text }}</div>
+              {%- endif -%}
+              {%- if block.settings.button_label != blank -%}
+                <button type="button" class="cstudy__btn" data-cstudy-open="{{ section.id }}-{{ block.id }}"><p class="cstudy__btn-text">{{ block.settings.button_label }}</p></button>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      {%- for block in section.blocks -%}
+        <div class="cstudy__modal" data-cstudy-modal="{{ section.id }}-{{ block.id }}" role="dialog" aria-modal="true" aria-hidden="true">
+          <div class="cstudy__dialog">
+            <button type="button" class="cstudy__close" data-cstudy-close aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+
+            <div class="cstudy__dialog-head">
+              <span class="cstudy__dialog-icon">
+                {%- if block.settings.modal_icon != blank -%}
+                  <img src="{{ block.settings.modal_icon | image_url: width: 120 }}" width="30" height="30" loading="lazy" alt="">
+                {%- else -%}
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3v5h5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 14 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                {%- endif -%}
+              </span>
+              <div class="cstudy__dialog-heads">
+                {%- if block.settings.modal_eyebrow != blank -%}
+                  <p class="cstudy__dialog-eyebrow">{{ block.settings.modal_eyebrow }}</p>
+                {%- endif -%}
+                {%- if block.settings.modal_title != blank -%}
+                  <h3 class="cstudy__dialog-title">{{ block.settings.modal_title }}</h3>
+                {%- endif -%}
+                {%- if block.settings.modal_org != blank -%}
+                  <p class="cstudy__dialog-org">{{ block.settings.modal_org }}</p>
+                {%- endif -%}
+              </div>
+            </div>
+
+            <div class="cstudy__dialog-body">
+              <div class="cstudy__dialog-col">
+                {%- if block.settings.overview_title != blank -%}
+                  <h4 class="cstudy__dialog-subhead">{{ block.settings.overview_title }}</h4>
+                {%- endif -%}
+                {%- if block.settings.overview != blank -%}
+                  <div class="cstudy__dialog-text">{{ block.settings.overview }}</div>
+                {%- endif -%}
+
+                {%- if block.settings.context_title != blank -%}
+                  <h4 class="cstudy__dialog-subhead">{{ block.settings.context_title }}</h4>
+                {%- endif -%}
+                {%- if block.settings.context_intro != blank -%}
+                  <div class="cstudy__dialog-text">{{ block.settings.context_intro }}</div>
+                {%- endif -%}
+
+                {%- assign ctx_lines = block.settings.context_points | newline_to_br | split: '<br />' -%}
+                {%- if ctx_lines.size > 0 -%}
+                  <ul class="cstudy__iconlist">
+                    {%- for line in ctx_lines -%}
+                      {%- assign clean = line | strip -%}
+                      {%- if clean != blank -%}
+                        <li>
+                          <span class="cstudy__iconlist-icon">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M8 12h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                          </span>
+                          {{ clean }}
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+
+                {%- if block.settings.context_note != blank -%}
+                  <div class="cstudy__dialog-text">{{ block.settings.context_note }}</div>
+                {%- endif -%}
+              </div>
+
+              <div class="cstudy__panel">
+                {%- if block.settings.recs_title != blank -%}
+                  <p class="cstudy__panel-title">{{ block.settings.recs_title }}</p>
+                {%- endif -%}
+
+                {%- assign rec_lines = block.settings.recommendations | newline_to_br | split: '<br />' -%}
+                {%- if rec_lines.size > 0 -%}
+                  <ul class="cstudy__checks">
+                    {%- for line in rec_lines -%}
+                      {%- assign clean = line | strip -%}
+                      {%- if clean != blank -%}
+                        <li class="cstudy__check">
+                          <span class="cstudy__check-icon">
+                            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 8.5 6.2 11.5 13 4.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          </span>
+                          <span>{{ clean }}</span>
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+
+                {%- if block.settings.relevance_title != blank -%}
+                  <p class="cstudy__relevance-title">{{ block.settings.relevance_title }}</p>
+                {%- endif -%}
+                {%- if block.settings.relevance != blank -%}
+                  <div class="cstudy__relevance">{{ block.settings.relevance }}</div>
+                {%- endif -%}
+              </div>
+            </div>
+
+            {%- if block.settings.ref_text != blank or block.settings.ref_link_label != blank -%}
+              <div class="cstudy__dialog-foot">
+                <div class="cstudy__ref">
+                  <span class="cstudy__ref-icon">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 0-2 2V5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M20 5a2 2 0 0 0-2-2h-5v18h5a2 2 0 0 1 2 2V5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                  </span>
+                  <div class="cstudy__ref-copy">
+                    {%- if block.settings.ref_label != blank -%}
+                      <p class="cstudy__ref-label">{{ block.settings.ref_label }}</p>
+                    {%- endif -%}
+                    {%- if block.settings.ref_text != blank -%}
+                      <div class="cstudy__ref-text">{{ block.settings.ref_text }}</div>
+                    {%- endif -%}
+                  </div>
+                </div>
+                {%- if block.settings.ref_link_label != blank -%}
+                  <a class="cstudy__ref-link" href="{{ block.settings.ref_link_url | default: '#' }}" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-9 9M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    {{ block.settings.ref_link_label }}
+                  </a>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function () {
+    function initCstudy() {
+      var tracks = document.querySelectorAll('[data-cstudy-track]');
+      tracks.forEach(function (row) {
+        if (row.dataset.csInit === '1') return;
+        row.dataset.csInit = '1';
+
+        var down = false, startX = 0, startScroll = 0, moved = false;
+
+        row.addEventListener('pointerdown', function (e) {
+          if (e.pointerType === 'touch') return;
+          down = true; moved = false;
+          startX = e.clientX;
+          startScroll = row.scrollLeft;
+          row.style.cursor = 'grabbing';
+        });
+
+        row.addEventListener('pointermove', function (e) {
+          if (!down) return;
+          var dx = e.clientX - startX;
+          if (Math.abs(dx) > 6) moved = true;
+          row.scrollLeft = startScroll - dx;
+          e.preventDefault();
+        });
+
+        function endDrag() {
+          if (!down) return;
+          down = false;
+          row.style.cursor = '';
+        }
+
+        row.addEventListener('pointerup', endDrag);
+        row.addEventListener('pointerleave', endDrag);
+        row.addEventListener('pointercancel', endDrag);
+        row.addEventListener('dragstart', function (e) { e.preventDefault(); });
+        row.addEventListener('click', function (e) {
+          if (moved) { e.preventDefault(); e.stopPropagation(); }
+        }, true);
+      });
+    }
+
+    function initCstudyModals() {
+      var opens = document.querySelectorAll('[data-cstudy-open]');
+      opens.forEach(function (btn) {
+        if (btn.dataset.csModalInit === '1') return;
+        btn.dataset.csModalInit = '1';
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-cstudy-open');
+          var modal = document.querySelector('[data-cstudy-modal="' + id + '"]');
+          if (!modal) return;
+          modal.classList.add('is-open');
+          modal.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('cstudy-modal-open');
+        });
+      });
+
+      var modals = document.querySelectorAll('[data-cstudy-modal]');
+      modals.forEach(function (modal) {
+        if (modal.dataset.csModalInit === '1') return;
+        modal.dataset.csModalInit = '1';
+
+        function close() {
+          modal.classList.remove('is-open');
+          modal.setAttribute('aria-hidden', 'true');
+          document.body.classList.remove('cstudy-modal-open');
+        }
+
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal || e.target.closest('[data-cstudy-close]')) {
+            close();
+          }
+        });
+
+        modal.__cstudyClose = close;
+      });
+
+      if (!document.body.dataset.csEscBound) {
+        document.body.dataset.csEscBound = '1';
+        document.addEventListener('keydown', function (e) {
+          if (e.key !== 'Escape') return;
+          var open = document.querySelector('.cstudy__modal.is-open');
+          if (open && open.__cstudyClose) open.__cstudyClose();
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { initCstudy(); initCstudyModals(); });
+    } else {
+      initCstudy();
+      initCstudyModals();
+    }
+    document.addEventListener('shopify:section:load', function () { initCstudy(); initCstudyModals(); });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Case studies",
+  "class": "custom-cstudy",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Case studies" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Experiences from healthcare settings" },
+    { "type": "richtext", "id": "body", "label": "Body text", "default": "<p>Explore how Nutri-Ice has been introduced in different nutritional care environments.</p>" },
+    { "type": "range", "id": "columns", "label": "Columns per row", "min": 2, "max": 6, "step": 1, "default": 4 },
+    { "type": "range", "id": "card_radius", "label": "Card corner radius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 14 },
+    { "type": "color", "id": "background_color", "label": "Section background", "default": "#fdeed8" },
+    { "type": "color", "id": "eyebrow_color", "label": "Eyebrow", "default": "#a9762f" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#1a1a1a" },
+    { "type": "color", "id": "body_color", "label": "Body text", "default": "#4a4540" },
+    { "type": "color", "id": "card_background", "label": "Card background", "default": "#ffffff" },
+    { "type": "color", "id": "media_background", "label": "Image placeholder background", "default": "#f3e6d2" },
+    { "type": "color", "id": "title_color", "label": "Card title", "default": "#1a1a1a" },
+    { "type": "color", "id": "text_color", "label": "Card text", "default": "#4a4540" },
+    { "type": "color", "id": "button_background", "label": "Button background", "default": "#efc478" },
+    { "type": "color", "id": "button_text_color", "label": "Button text", "default": "#1a1a1a" },
+    { "type": "header", "content": "Popup colours" },
+    { "type": "color", "id": "modal_background", "label": "Popup background", "default": "#fdfbf6" },
+    { "type": "color", "id": "modal_rule_color", "label": "Popup dividers", "default": "#ece0cb" },
+    { "type": "color", "id": "modal_icon_background", "label": "Popup icon background", "default": "#f7e6c9" },
+    { "type": "color", "id": "modal_icon_color", "label": "Popup icon", "default": "#a9762f" },
+    { "type": "color", "id": "modal_title_color", "label": "Popup titles", "default": "#1a1a1a" },
+    { "type": "color", "id": "modal_eyebrow_color", "label": "Popup eyebrow", "default": "#a9762f" },
+    { "type": "color", "id": "modal_org_color", "label": "Popup organisation", "default": "#4a4540" },
+    { "type": "color", "id": "modal_text_color", "label": "Popup body text", "default": "#4a4540" },
+    { "type": "color", "id": "modal_close_color", "label": "Popup close icon", "default": "#1a1a1a" },
+    { "type": "color", "id": "modal_list_icon_color", "label": "Context list icons", "default": "#a9762f" },
+    { "type": "color", "id": "modal_panel_background", "label": "Recommendations panel", "default": "#fbeed7" },
+    { "type": "color", "id": "modal_panel_rule", "label": "Panel divider", "default": "#ecd8b4" },
+    { "type": "color", "id": "check_gradient_start", "label": "Checkmark gradient start", "default": "#e6b96a" },
+    { "type": "color", "id": "check_gradient_end", "label": "Checkmark gradient end", "default": "#c08a33" },
+    { "type": "color", "id": "check_mark_color", "label": "Checkmark", "default": "#ffffff" },
+    { "type": "color", "id": "modal_link_color", "label": "Reference link", "default": "#a9762f" },
+    { "type": "color", "id": "modal_link_border", "label": "Reference link border", "default": "#d9c199" }
+  ],
+  "blocks": [
+    {
+      "type": "study",
+      "name": "Case study",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Oncology" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>How Nutri-Ice has been offered alongside existing nutritional support during cancer treatment.</p>" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Learn more" },
+        { "type": "header", "content": "Popup" },
+        { "type": "image_picker", "id": "modal_icon", "label": "Popup icon" },
+        { "type": "text", "id": "modal_eyebrow", "label": "Popup eyebrow", "default": "Clinical guideline" },
+        { "type": "text", "id": "modal_title", "label": "Popup title", "default": "Nutrition Support Guidelines (NICE CG32)" },
+        { "type": "text", "id": "modal_org", "label": "Popup organisation", "default": "National Institute for Health and Care Excellence (NICE)" },
+        { "type": "text", "id": "overview_title", "label": "Overview heading", "default": "Overview" },
+        { "type": "richtext", "id": "overview", "label": "Overview text", "default": "<p>The NICE Nutrition Support in Adults (CG32) guideline provides evidence-based recommendations for identifying and managing malnutrition in adults across hospitals, care homes and community settings.</p>" },
+        { "type": "text", "id": "context_title", "label": "Context heading", "default": "Clinical Context" },
+        { "type": "richtext", "id": "context_intro", "label": "Context intro", "default": "<p>Malnutrition is associated with:</p>" },
+        { "type": "textarea", "id": "context_points", "label": "Context points", "default": "Increased complications\nLonger hospital stays\nReduced recovery rates\nPoorer quality of life" },
+        { "type": "richtext", "id": "context_note", "label": "Context note", "default": "<p>Early nutritional intervention is recommended for patients at risk of malnutrition.</p>" },
+        { "type": "text", "id": "recs_title", "label": "Recommendations heading", "default": "Key Recommendations" },
+        { "type": "textarea", "id": "recommendations", "label": "Recommendations", "default": "Screen adults for malnutrition risk.\nIntroduce oral nutritional support where clinically appropriate.\nRegularly monitor nutritional status and treatment response.\nTailor nutritional interventions to the patient's needs." },
+        { "type": "text", "id": "relevance_title", "label": "Relevance heading", "default": "Why it's relevant to Nutri-Ice" },
+        { "type": "richtext", "id": "relevance", "label": "Relevance text", "default": "<p>Nutri-Ice aligns with NICE recommendations by providing an oral nutritional supplement option that may support patients who struggle with conventional nutritional drinks or reduced appetite.</p>" },
+        { "type": "text", "id": "ref_label", "label": "Reference label", "default": "Reference" },
+        { "type": "richtext", "id": "ref_text", "label": "Reference text", "default": "<p>NICE Nutrition Support in Adults (CG32)<br><em>Published: September 2006 (updated 2017)</em></p>" },
+        { "type": "text", "id": "ref_link_label", "label": "Reference link label", "default": "View the full clinical guideline" },
+        { "type": "url", "id": "ref_link_url", "label": "Reference link URL" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Case studies",
+      "blocks": [
+        { "type": "study", "settings": { "title": "Oncology", "text": "<p>How Nutri-Ice has been offered alongside existing nutritional support during cancer treatment.</p>" } },
+        { "type": "study", "settings": { "title": "Dementia care", "text": "<p>How a familiar food format has been introduced within a dementia care mealtime routine.</p>" } },
+        { "type": "study", "settings": { "title": "Care home nutrition", "text": "<p>How catering and care teams have used individual pots within a wider nutrition plan.</p>" } },
+        { "type": "study", "settings": { "title": "Recovery following surgery", "text": "<p>How small-volume, energy-dense options have been offered during post-surgical recovery.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

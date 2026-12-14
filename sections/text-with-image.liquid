@@ -1,0 +1,56 @@
+{% assign s = section.settings %}
+
+
+<div class="common-wrap clear">
+  <div class="inside-kitchen-inner flex-box">
+    <div class="inside-kitchen-content-wrap inside-kitchen-content-wrap_story" style="background-color: {{ s.bg_color  }};">
+      <div class="inside-kitchen-content inside-kitchen-content_story">
+        <div class="our-purpose">{{ s.top_text }}</div>
+        {{ s.text }}
+      </div>
+    </div>
+    <div class="inside-kitchen-video inside-kitchen-video_story">
+      <div class="video-wrap" style="background-color: {{ s.bg_color }};">
+
+
+        {% render 'responsive-image'
+          , image: s.img
+          , image_class: 'image' %}
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Text with Image",
+    "tag": "section",
+    "class": "inside-kitchen-wrap",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "img",
+        "label": "Image"
+      }, {
+        "type": "text",
+        "id": "top_text",
+        "label": "Top Text"
+      }, {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text"
+      }, {
+        "type": "color",
+        "id": "bg_color",
+        "label": "Background Color"
+      }
+
+    ],
+    "presets": [
+      {
+        "name": "Text with Image"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,101 @@
+{% assign s = section.settings %}
+
+<div class="our-team__inner">
+  <div class="common-wrap clear">
+    <div class="our-team__wrapper">
+      <div class="our-team__heading">
+        {{ s.heading }}
+      </div>
+      <div class="imagine__right-wrap imagine__right-wrap_team flex-box">
+        {% for block in section.blocks %}
+          {% assign b = block.settings %}
+
+
+          <div class="imagine__img-wrap imagine__img-wrap_team">
+            <div class="imagine__img">
+
+              {% render 'responsive-image'
+                , image: b.img %}
+              <div class="imagine__title">
+                <p class="imagine__name">{{ b.name }}</p>
+                <p>{{ b.designation }}</p>
+              </div>
+              <a href="#" class="imagine__icn">
+                <img src="{{'team_icn.svg' |  asset_url }}" alt="">
+              </a>
+
+            </div>
+            <div class="imagine__hover imagine__hover_story">
+              <div class="imagine__close">
+                <img src="{{'team_close.svg' | asset_url}}" alt="">
+              </div>
+              <div class="imagine__hover-wrap">
+
+                <div class="imagine__top">
+                  <p class="imagine__name">{{ b.name }}</p>
+                  <p>{{ b.designation }}</p>
+                </div>
+                <div class="imagine__bottom">
+                  <h6>{{ b.description }}</h6>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          
+
+        {% endfor %}
+      </div>
+
+
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Our Team",
+    "tag": "section",
+    "class": "our-team",
+    "settings": [
+      {
+        "type": "richtext",
+        "id": "heading",
+        "label": "Heading"
+      }
+
+    ],
+    "blocks": [
+      {
+        "type": "text",
+        "name": "Item",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "img",
+            "label": "Image"
+          }, {
+            "type": "text",
+            "id": "name",
+            "label": "Name"
+          }, {
+            "type": "text",
+            "id": "designation",
+            "label": "Designation"
+          }, {
+            "type": "textarea",
+            "id": "description",
+            "label": "Description"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Our Team"
+      }
+    ]
+  }
+{% endschema %}

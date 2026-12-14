@@ -1,0 +1,120 @@
+<section>
+  <div class="prod__arrow-main section-{{ section.id }}">
+    <div class="prod__arrow prod-arrow-desktop">
+
+          <div class="prod__arrow-content">
+            
+            <div class="prod__arrow-image">
+              {% if section.settings.image != blank %}<img src="{{ section.settings.image | img_url:'master' }}" style="width: 100%;">{% endif %}
+            </div>
+            
+            <div class="prod__arrow-items">
+              <div class="prod__arrow-absolute">
+                  {% for block in section.blocks %}
+                    {% case block.type %}
+                      {% when 'item' %}
+                        <div class="arrow__inside">
+                          <h4>{{ block.settings.title }}</h4>
+                          {{ block.settings.subtext }}
+                        </div>
+                    {% endcase %}
+                  {% endfor %}
+              </div>
+            </div>
+
+          </div>
+
+      {% if section.settings.btn_text != blank %}
+      <div class="prod__arrow-button">
+        <a href="{{ section.settings.btn_link }}" target="_blank">{{ section.settings.btn_text }}</a>
+      </div>
+      {% endif %}
+      
+    </div>
+
+<div class="prod-arrow-mobile">
+  <div class="prod__arrow-image">
+    {% if section.settings.image != blank %}<img src="{{ section.settings.image | img_url:'master' }}" style="width: 100%;">{% endif %}
+  </div>
+
+            <div class="prod__arrow-items-mobile">
+              <div class="prod__arrow-absolute-mobile">
+                  {% for block in section.blocks %}
+                    {% case block.type %}
+                      {% when 'item' %}
+                        <div class="arrow__inside-mobile">
+                          <h4>{{ block.settings.title }}</h4>
+                          {{ block.settings.subtext }}
+                        </div>
+                    {% endcase %}
+                  {% endfor %}
+              </div>
+            </div>
+  
+</div>
+
+    
+  </div>
+</section>
+
+<style>
+  .prod__arrow-main.section-{{section.id}} {
+    background: {{section.settings.bg_color}};
+}
+</style>
+
+{% schema %}
+  {
+    "name": "Product with Arrows",
+    "tag": "section",
+    "settings": [
+      {
+        "type": "color",
+        "id":"bg_color",
+        "label":"Background Color",
+        "default":"#da9a6d"
+      },
+      {
+        "type": "image_picker",
+        "id":"image",
+        "label": "Image"
+      },
+      {
+        "type": "text",
+        "id":"btn_text",
+        "label":"Button Text"
+      },
+      {
+        "type": "url",
+        "id":"btn_link",
+        "label":"Button Link"
+      }
+    ],
+
+    "blocks": [
+      {
+        "type": "item",
+        "name":"Item",
+        "limit": 7,
+        "settings": [
+          {
+            "type": "text",
+            "id":"title",
+            "label":"Title"
+          },
+          {
+            "type": "richtext",
+            "id":"subtext",
+            "label":"Subtext"
+          }
+        ]
+      }
+    ],
+
+    "presets": [
+      {
+        "name": "Product with Arrows"
+      }
+    ]
+  }
+{% endschema %}

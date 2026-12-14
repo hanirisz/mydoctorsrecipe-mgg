@@ -1,0 +1,675 @@
+<style>
+  .wsale {
+    position: relative;
+    background-color: var(--ws-bg, #fdeed8);
+    overflow-x: hidden;
+  }
+
+  .wsale__decor {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .wsale__decor svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .wsale__decor .wsale__decor-mobile {
+    display: none;
+  }
+
+  .wsale__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1700px;
+    margin-inline: auto;
+    padding-inline: 60px;
+    padding-block: 72px;
+  }
+
+  .wsale__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: 64px;
+    width: 100%;
+    padding: 52px 58px;
+    border: 1px solid var(--ws-card-border, #f0e2c8);
+    border-radius: var(--ws-radius, 18px);
+    background: var(--ws-card-bg, #ffffff);
+  }
+
+  .wsale__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .wsale__eyebrow {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--ws-eyebrow, #a9762f);
+  }
+
+  .wsale__heading {
+    margin: 0;
+    font-size: 34px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+    color: var(--ws-heading, #1a1a1a);
+  }
+
+  .wsale__body,
+  .wsale__body p {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ws-body, #4a4540);
+  }
+
+  .wsale__points {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: start;
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    column-gap: 30px;
+    row-gap: 12px;
+    width: 100%;
+  }
+
+  .wsale__point {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .wsale__point-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--ws-check-one, #e6b96a) 0%, var(--ws-check-two, #c08a33) 100%);
+    color: var(--ws-check-mark, #ffffff);
+  }
+
+  .wsale__point-icon svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .wsale__point-text {
+    margin: 0;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ws-point-text, #a9762f);
+  }
+
+  .wsale__buttons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .wsale__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    padding: 15px 30px;
+    border-radius: 999px;
+    text-decoration: none;
+    line-height: 1.2;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .wsale__btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+  }
+
+  .wsale__btn--primary {
+    background: var(--ws-primary-bg, #f2c778);
+    color: var(--ws-primary-text, #1a1a1a);
+    border: 1px solid var(--ws-primary-bg, #f2c778);
+  }
+
+  .wsale__btn--secondary {
+    background: transparent;
+    color: var(--ws-secondary-text, #1a1a1a);
+    border: 1px solid var(--ws-secondary-border, #d9c6a5);
+  }
+
+  .wsale__btn-text {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: inherit;
+    white-space: nowrap;
+  }
+
+  .wsale__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 28px 30px;
+    border: 2px dashed var(--ws-panel-border, #e8c893);
+    border-radius: var(--ws-radius, 18px);
+    background: var(--ws-panel-bg, #fdedd4);
+  }
+
+  .wsale__panel-label {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--ws-panel-label, #a9762f);
+  }
+
+  .wsale__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: 13px;
+    border-bottom: 1px dashed var(--ws-row-rule, #e0c69b);
+  }
+
+  .wsale__row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .wsale__row-key {
+    margin: 0;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ws-row-key, #1a1a1a);
+  }
+
+  .wsale__row-value {
+    margin: 0;
+    flex: 0 0 auto;
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: right;
+    color: var(--ws-row-value, #6b5a44);
+  }
+
+  .wsale,
+  .wsale__card,
+  .wsale__card *,
+  .wsale__point-text,
+  .wsale__btn-text,
+  .wsale__panel,
+  .wsale__panel * {
+    font-family: var(--ws-font) !important;
+  }
+
+  .wsale__heading {
+    font-family: gelica, sans-serif !important;
+  }
+
+  @media screen and (max-width: 1700px) {
+    .wsale__inner {
+      padding-inline: 48px;
+      padding-block: 64px;
+    }
+
+    .wsale__card {
+      gap: 52px;
+      padding: 46px 50px;
+    }
+
+    .wsale__heading {
+      font-size: 32px;
+    }
+  }
+
+  @media screen and (max-width: 1400px) {
+    .wsale__inner {
+      padding-block: 56px;
+    }
+
+    .wsale__card {
+      gap: 42px;
+      padding: 40px 42px;
+    }
+
+    .wsale__heading {
+      font-size: 30px;
+    }
+
+    .wsale__body,
+    .wsale__body p {
+      font-size: 15px;
+    }
+
+    .wsale__panel {
+      padding: 24px 26px;
+    }
+  }
+
+  @media screen and (max-width: 1350px) {
+    .wsale__inner {
+      padding-inline: 36px;
+    }
+
+    .wsale__card {
+      gap: 34px;
+      padding: 36px 36px;
+    }
+
+    .wsale__heading {
+      font-size: 28px;
+    }
+
+    .wsale__body,
+    .wsale__body p {
+      font-size: 14px;
+      max-width: 100%;
+    }
+
+    .wsale__points {
+      column-gap: 20px;
+    }
+
+    .wsale__point-text {
+      font-size: 13px;
+    }
+
+    .wsale__btn {
+      padding: 13px 24px;
+    }
+
+    .wsale__btn-text {
+      font-size: 11px;
+    }
+
+    .wsale__row-key,
+    .wsale__row-value {
+      font-size: 13px;
+    }
+  }
+
+  @media screen and (max-width: 1110px) {
+    .wsale__inner {
+      padding-inline: 36px;
+      padding-block: 72px;
+    }
+
+    .wsale__card {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      padding: 40px 38px;
+    }
+
+    .wsale__heading {
+      font-size: 30px;
+    }
+
+    .wsale__body,
+    .wsale__body p {
+      font-size: 16px;
+    }
+
+    .wsale__point-text {
+      font-size: 14px;
+    }
+
+    .wsale__btn {
+      padding: 15px 28px;
+    }
+
+    .wsale__btn-text {
+      font-size: 12px;
+    }
+
+    .wsale__row-key,
+    .wsale__row-value {
+      font-size: 14px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .wsale__decor .wsale__decor-desktop {
+      display: none;
+    }
+
+    .wsale__decor .wsale__decor-mobile {
+      display: block;
+    }
+
+    .wsale__inner {
+      padding-inline: 24px;
+      padding-block: 52px;
+    }
+
+    .wsale__card {
+      gap: 26px;
+      padding: 30px 24px;
+      border-radius: 16px;
+    }
+
+    .wsale__content {
+      gap: 12px;
+    }
+
+    .wsale__eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .wsale__heading {
+      font-size: 28px;
+    }
+
+    .wsale__body,
+    .wsale__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .wsale__points {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 14px;
+      row-gap: 12px;
+    }
+
+    .wsale__point-text {
+      overflow-wrap: break-word;
+    }
+
+    .wsale__point {
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .wsale__point-icon {
+      width: 19px;
+      height: 19px;
+      margin-top: 1px;
+    }
+
+    .wsale__point-icon svg {
+      width: 10px;
+      height: 10px;
+    }
+
+    .wsale__point-text {
+      font-size: 13px;
+    }
+
+    .wsale__buttons {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .wsale__btn {
+      width: 100%;
+      padding: 16px 24px;
+    }
+
+    .wsale__btn-text {
+      font-size: 13px;
+    }
+
+    .wsale__panel {
+      padding: 22px 20px;
+      border-radius: 14px;
+    }
+
+    .wsale__row {
+      padding-block: 11px;
+      gap: 14px;
+    }
+
+    .wsale__row-key,
+    .wsale__row-value {
+      font-size: 13px;
+    }
+  }
+
+  @media screen and (max-width: 650px) {
+    .wsale__heading {
+      font-size: 28px;
+    }
+  }
+
+  @media screen and (max-width: 450px) {
+    .wsale__inner {
+      padding-inline: 18px;
+      padding-block: 36px;
+    }
+
+    .wsale__card {
+      padding: 26px 20px;
+    }
+
+    .wsale__eyebrow {
+      font-size: 11px;
+    }
+
+    .wsale__heading {
+      font-size: 28px;
+    }
+
+    .wsale__body,
+    .wsale__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .wsale__points {
+      column-gap: 12px;
+    }
+
+    .wsale__point-text {
+      font-size: 12px;
+    }
+
+    .wsale__panel {
+      padding: 20px 18px;
+    }
+
+    .wsale__row-key,
+    .wsale__row-value {
+      font-size: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wsale__btn {
+      transition: none;
+    }
+  }
+</style>
+
+<section
+  class="wsale"
+  style="--ws-font: quasimoda, sans-serif; --ws-bg: {{ section.settings.background_color }}; --ws-shape: {{ section.settings.shape_color }}; --ws-card-bg: {{ section.settings.card_background }}; --ws-card-border: {{ section.settings.card_border_color }}; --ws-eyebrow: {{ section.settings.eyebrow_color }}; --ws-heading: {{ section.settings.heading_color }}; --ws-body: {{ section.settings.body_color }}; --ws-check-one: {{ section.settings.check_gradient_start }}; --ws-check-two: {{ section.settings.check_gradient_end }}; --ws-check-mark: {{ section.settings.check_mark_color }}; --ws-point-text: {{ section.settings.point_text_color }}; --ws-primary-bg: {{ section.settings.primary_button_bg }}; --ws-primary-text: {{ section.settings.primary_button_text }}; --ws-secondary-text: {{ section.settings.secondary_button_text }}; --ws-secondary-border: {{ section.settings.secondary_button_border }}; --ws-panel-bg: {{ section.settings.panel_background }}; --ws-panel-border: {{ section.settings.panel_border_color }}; --ws-panel-label: {{ section.settings.panel_label_color }}; --ws-row-rule: {{ section.settings.row_rule_color }}; --ws-row-key: {{ section.settings.row_key_color }}; --ws-row-value: {{ section.settings.row_value_color }}; --ws-radius: {{ section.settings.card_radius }}px;"
+>
+  <div class="wsale__decor" aria-hidden="true">
+      <svg class="wsale__decor-desktop" viewBox="0 0 1440 480" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 250C130 286 268 366 342 442C368 470 378 480 378 480H150C138 452 96 394 0 358V250Z" fill="var(--ws-shape, #daa273)"/>
+        <path d="M1040 0H1230C1276 88 1352 152 1440 188V330C1268 274 1102 148 1040 0Z" fill="var(--ws-shape, #daa273)"/>
+      </svg>
+      <svg class="wsale__decor-mobile" viewBox="0 0 420 760" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 300C120 380 260 520 340 640C380 700 405 740 420 760H250C238 726 190 646 100 566C64 534 30 512 0 496V300Z" fill="var(--ws-shape, #daa273)"/>
+      </svg>
+  </div>
+
+  <div class="wsale__inner">
+    <div class="wsale__card">
+      <div class="wsale__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="wsale__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="wsale__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+
+        {%- if section.settings.body != blank -%}
+          <div class="wsale__body">{{ section.settings.body }}</div>
+        {%- endif -%}
+
+        {%- assign point_blocks = section.blocks | where: 'type', 'point' -%}
+        {%- if point_blocks.size > 0 -%}
+          <ul class="wsale__points">
+            {%- for block in point_blocks -%}
+              {%- if block.settings.text != blank -%}
+                <li class="wsale__point" {{ block.shopify_attributes }}>
+                  <span class="wsale__point-icon">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 8.5 6.2 11.5 13 4.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <p class="wsale__point-text">{{ block.settings.text }}</p>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if section.settings.primary_label != blank or section.settings.secondary_label != blank -%}
+          <div class="wsale__buttons">
+            {%- if section.settings.primary_label != blank -%}
+              <a class="wsale__btn wsale__btn--primary request_sample" href="{{ section.settings.primary_url | default: '#' }}"><p class="wsale__btn-text">{{ section.settings.primary_label }}</p></a>
+            {%- endif -%}
+            {%- if section.settings.secondary_label != blank -%}
+              <a class="wsale__btn wsale__btn--secondary" href="{{ section.settings.secondary_url | default: '#' }}"><p class="wsale__btn-text">{{ section.settings.secondary_label }}</p></a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- assign detail_blocks = section.blocks | where: 'type', 'detail' -%}
+      {%- if detail_blocks.size > 0 -%}
+        <div class="wsale__panel">
+          {%- if section.settings.panel_label != blank -%}
+            <p class="wsale__panel-label">{{ section.settings.panel_label }}</p>
+          {%- endif -%}
+          {%- for block in detail_blocks -%}
+            <div class="wsale__row" {{ block.shopify_attributes }}>
+              {%- if block.settings.key != blank -%}
+                <p class="wsale__row-key">{{ block.settings.key }}</p>
+              {%- endif -%}
+              {%- if block.settings.value != blank -%}
+                <p class="wsale__row-value">{{ block.settings.value }}</p>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Wholesale enquiry",
+  "class": "custom-wsale",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Wholesale and organisational purchasing" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Purchasing for a healthcare organisation?" },
+    { "type": "richtext", "id": "body", "label": "Body text", "default": "<p>Nutri-Ice is available for healthcare, care home, catering and foodservice enquiries. Our team can help you understand suitable formats, ordering requirements, storage and delivery.</p>" },
+    { "type": "text", "id": "panel_label", "label": "Details panel label", "default": "Purchasing details" },
+    { "type": "text", "id": "primary_label", "label": "Primary button label", "default": "Discuss wholesale supply" },
+    { "type": "url", "id": "primary_url", "label": "Primary button link" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary button label", "default": "Email our healthcare team" },
+    { "type": "url", "id": "secondary_url", "label": "Secondary button link" },
+    { "type": "range", "id": "card_radius", "label": "Corner radius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 18 },
+    { "type": "color", "id": "background_color", "label": "Section background", "default": "#fdeed8" },
+    { "type": "color", "id": "shape_color", "label": "Background shape colour", "default": "#daa273" },
+    { "type": "color", "id": "card_background", "label": "Card background", "default": "#ffffff" },
+    { "type": "color", "id": "card_border_color", "label": "Card border", "default": "#f0e2c8" },
+    { "type": "color", "id": "eyebrow_color", "label": "Eyebrow", "default": "#a9762f" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#1a1a1a" },
+    { "type": "color", "id": "body_color", "label": "Body text", "default": "#4a4540" },
+    { "type": "color", "id": "check_gradient_start", "label": "Checkmark gradient start", "default": "#e6b96a" },
+    { "type": "color", "id": "check_gradient_end", "label": "Checkmark gradient end", "default": "#c08a33" },
+    { "type": "color", "id": "check_mark_color", "label": "Checkmark", "default": "#ffffff" },
+    { "type": "color", "id": "point_text_color", "label": "Point text", "default": "#a9762f" },
+    { "type": "color", "id": "primary_button_bg", "label": "Primary button background", "default": "#f2c778" },
+    { "type": "color", "id": "primary_button_text", "label": "Primary button text", "default": "#1a1a1a" },
+    { "type": "color", "id": "secondary_button_text", "label": "Secondary button text", "default": "#1a1a1a" },
+    { "type": "color", "id": "secondary_button_border", "label": "Secondary button border", "default": "#d9c6a5" },
+    { "type": "color", "id": "panel_background", "label": "Panel background", "default": "#fdedd4" },
+    { "type": "color", "id": "panel_border_color", "label": "Panel dashed border", "default": "#e8c893" },
+    { "type": "color", "id": "panel_label_color", "label": "Panel label", "default": "#a9762f" },
+    { "type": "color", "id": "row_rule_color", "label": "Row dashed divider", "default": "#e0c69b" },
+    { "type": "color", "id": "row_key_color", "label": "Row label", "default": "#1a1a1a" },
+    { "type": "color", "id": "row_value_color", "label": "Row value", "default": "#6b5a44" }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Individual and catering formats" }
+      ]
+    },
+    {
+      "type": "detail",
+      "name": "Detail row",
+      "settings": [
+        { "type": "text", "id": "key", "label": "Label", "default": "Minimum order quantities" },
+        { "type": "text", "id": "value", "label": "Value", "default": "To be confirmed" }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Wholesale enquiry",
+      "blocks": [
+        { "type": "point", "settings": { "text": "Individual and catering formats" } },
+        { "type": "point", "settings": { "text": "Frozen delivery requirements" } },
+        { "type": "point", "settings": { "text": "Organisation-specific ordering" } },
+        { "type": "point", "settings": { "text": "Product and allergen documentation" } },
+        { "type": "detail", "settings": { "key": "Minimum order quantities", "value": "To be confirmed" } },
+        { "type": "detail", "settings": { "key": "Delivery coverage", "value": "To be confirmed" } },
+        { "type": "detail", "settings": { "key": "Lead times", "value": "To be confirmed" } },
+        { "type": "detail", "settings": { "key": "Account setup", "value": "To be confirmed" } },
+        { "type": "detail", "settings": { "key": "Storage requirements", "value": "To be confirmed" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

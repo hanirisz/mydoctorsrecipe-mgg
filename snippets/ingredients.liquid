@@ -1,0 +1,26 @@
+<!-- product ingredients -->
+<section class="ingredients">
+    <div class="ingredients__inner">
+        <div class="ingredients__heading">
+            <h2>Product Ingredients</h2>
+        </div>
+
+        <div class="close">
+            <img src="{{'close_small.svg' | asset_url}}" alt="">
+        </div>
+
+        <div class="ingredients__content">
+            {{product.metafields.custom.ingrdient |  metafield_tag}}
+        </div>
+
+        <div class="ingredients__imgs">
+            <img src="{{'ingre1.png' | asset_url}}" alt="">
+            <img src="{{'ingre.png' | asset_url}}" alt="">
+            <img src="{{'ingre3.png' | asset_url}}" alt="">
+        </div>
+
+
+
+    </div>
+
+</section>

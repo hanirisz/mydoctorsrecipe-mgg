@@ -1,0 +1,677 @@
+/* The Science Behind */
+.science-hero__inner {
+    padding: 72px 0 63px;
+    background-color: #FFEED7;
+}
+
+.science-hero__wrapper {
+    text-align: center;
+}
+
+.science-hero__heading {
+    margin-bottom: 16px;
+}
+
+.science-hero__logo {
+    max-width: 192px;
+    margin: 0 auto 46px;
+}
+
+.science-hero__content {
+    max-width: 842px;
+    margin: 0 auto;
+}
+
+
+
+/* the problem */
+.img-txt__inner {
+    padding: 64px 0 84px;
+}
+
+.img-txt__item {
+    align-items: center;
+    margin-bottom: 86px;
+}
+
+.img-txt__item:last-of-type {
+    margin-bottom: 0;
+}
+
+.flex-reverse {
+    flex-direction: row-reverse;
+}
+
+.img-txt__left {
+    width: 49.4488%;
+}
+
+.img-txt__right {
+    width: 40.4724%;
+}
+
+.img-txt__img img {
+    border-radius: 10px;
+}
+
+.img-txt__img-inside img {
+    border-radius: 20px;
+}
+
+.img-txt__img {
+    position: relative;
+}
+
+.img-txt__img-inside {
+    position: absolute;
+    left: 18px;
+    bottom: 16px;
+    max-width: 275px;
+}
+
+.img-txt__content h6 {
+    font-family: var(--tk-quasimoda);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 25px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+.img-txt__content h4 {
+    line-height: 41px;
+    margin-bottom: 24px;
+}
+
+.img-txt__features {
+    margin-top: 32px;
+}
+
+.img-txt__features h6 {
+    margin-bottom: 20px;
+}
+
+.img-txt__features ul li {
+    position: relative;
+    font-family: var(--tk-quasimoda);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 20px;
+    /* width: 244px; */
+    padding-left: 31px;
+}
+
+.img-txt__features ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 24px;
+}
+
+.img-txt__features ul li::before {
+    content: url(tik.svg);
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+
+
+
+/* Imagined by a doctor and a chef */
+.imagine__inner {
+    padding: 77px 0 75px;
+    background-color: #DA9A6D;
+}
+
+.imagine__left {
+    width: 41.0236%;
+}
+
+.imagine__right {
+    width: 49.4488%;
+}
+
+.imagine__content h4 {
+    /* max-width: 411px; */
+    margin-bottom: 24px;
+}
+
+.imagine__content p {
+    margin-bottom: 32px;
+}
+
+.imagine__content p:last-of-type {
+    margin-bottom: 0;
+}
+
+.imagine__btn {
+    margin-top: 45px;
+    /* padding: 20px 32px 16px; */
+}
+
+.imagine__right-wrap {
+    gap: 16px;
+}
+
+
+.imagine__img-wrap {
+    width: 48.72%;
+    position: relative;
+}
+
+.imagine__img {
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.00) 0%, rgba(0, 0, 0, 0.40) 91%);
+    position: relative;
+}
+
+.imagine__img img {
+    border-radius: 10px;
+}
+
+.imagine__title,
+.imagine__hover-wrap {
+    position: absolute;
+    left: 15px;
+    bottom: 23px;
+    right: 15px;
+}
+
+.imagine__hover {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+}
+
+.imagine__title p {
+    color: #FFF;
+}
+
+.imagine__title p,
+.imagine__top p {
+
+    font-family: var(--tk-quasimoda);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 140%;
+}
+
+.imagine__name {
+    margin-bottom: 4px;
+}
+
+.imagine__top {
+    margin-bottom: 14px;
+}
+
+.imagine__bottom h6 {
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 28px;
+}
+
+.imagine__hover {
+    opacity: 0;
+    webkit-transition: .3s ease-in-out;
+    transition: .3s ease-in-out;
+    border-radius: 10px;
+}
+
+
+
+.imagine__img-wrap:hover>.imagine__hover {
+    opacity: 1;
+    background-color: #FFEED7;
+    webkit-transition: .3s ease-in-out;
+    transition: .3s ease-in-out;
+}
+
+
+/* case */
+.case__inner {
+    padding: 51px 0 100px;
+    background-color: #F6F5F1;
+}
+
+.case__heading {
+    margin-bottom: 48px;
+}
+
+.case__heading h2 {
+    margin-bottom: 16px;
+}
+
+.case__tab {
+    font-family: var(--tk-quasimoda);
+    color: #D9CAAE;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 25px;
+    text-transform: uppercase;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.case__tab.active {
+    color: #000;
+    text-decoration-line: underline;
+}
+
+.case__tab-wrap {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+
+.case__content-wrap {
+    display: none;
+    flex-flow: wrap;
+    gap: 26px 65px;
+}
+
+.case__content-wrap.active {
+    display: flex;
+}
+
+.case__content {
+    flex: 1 0 47%;
+    width: 100%;
+    max-width: calc(50% - 55px);
+    padding: 30px;
+    border-radius: 10px;
+    background-color: #F1EFEA;
+}
+
+.case__content:nth-child(even) {
+    max-width: calc(50% - 10px);
+}
+
+.case__content h6 {
+    color: #000;
+    font-family: var(--tk-quasimoda);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 25px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.case__content p {
+    font-family: var(--tk-quasimoda);
+    font-size: 18px;
+    line-height: 25px;
+    margin-bottom: 24px;
+}
+
+.case__content p:last-of-type {
+    margin-bottom: 0;
+}
+
+.case__content_age p {
+    margin-bottom: 16px;
+}
+
+.case__content_padding {
+    padding: 0;
+    background-color: transparent;
+}
+
+.case__content h4 {
+    line-height: 110%;
+}
+
+
+
+/* additional faq start */
+.additional-faq__inner {
+    padding: 63px 0 64px;
+}
+
+.additional-faq__heading {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.additional-faq__heading h2 {
+    color: var(--primary-black);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 100%;
+}
+
+.additional-faq__img {
+    max-width: 197px;
+    margin: 0 auto;
+}
+
+.additional-faq__side_left {
+    margin-bottom: 21px;
+}
+
+.additional-faq__title h4 {
+    color: var(--primary-black, #000);
+    font-family: var(--tk-quasimoda);
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 25px;
+    text-transform: uppercase;
+}
+
+.additional-faq__item {
+    padding: 15px 0;
+    border-bottom: 1px solid #BD8348;
+}
+
+.additional-faq__content {
+    margin: 21px 0 10px;
+}
+
+.additional-faq__content p {
+    color: var(--primary-black);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 25px;
+}
+
+.additional-faq__title {
+    position: relative;
+    cursor: pointer;
+}
+
+.additional-faq__title::before,
+.faq__item-title::before,
+.product-faq__title::before {
+    content: url(Keyboard\ arrow\ down.svg);
+    line-height: 0;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 0;
+}
+
+.additional-faq__title.active::before,
+.faq__item-title.active::before,
+.product-faq__title.active::before {
+    content: url(Keyboard_arrow_up.svg);
+}
+
+/* additional faq end*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (min-width:1024px) {
+    .additional-faq__inner {
+        padding: 71px 0 85px;
+    }
+
+    .additional-faq__wrapper {
+        display: flex;
+    }
+
+    .additional-faq__side_left {
+        width: 40.883%;
+    }
+
+    .additional-faq__side_right {
+        width: 49.408%;
+        margin-left: 128px;
+    }
+
+    .additional-faq__heading {
+        text-align: left;
+        margin-bottom: 33px;
+    }
+
+    .additional-faq__heading h2 {
+        font-size: 52px;
+        font-weight: 600;
+        line-height: 100%;
+    }
+
+    .additional-faq__img {
+        max-width: 386px;
+        margin: 0 auto;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+.imagine__close {
+    display: none;
+}
+
+
+@media  (max-width: 767px) {
+
+    /* The Science Behind */
+
+    .science-hero__inner {
+        padding: 49px 0 58px;
+    }
+
+    h2.science-hero__heading {
+        font-size: 45px;
+        line-height: 45px;
+    }
+
+    p.science-hero__content {
+        font-size: 18px;
+        line-height: 21px;
+    }
+
+    .science-hero__logo {
+        max-width: 145px;
+        margin: 0 auto 48px;
+    }
+
+
+
+    /* the problem */
+    .img-txt__inner {
+        padding: 51px 0 57px;
+    }
+
+    .img-txt__item {
+        flex-direction: column;
+    }
+
+    .img-txt__left {
+        margin-bottom: 24px;
+    }
+
+    .img-txt__left,
+    .img-txt__right {
+        width: 100%;
+    }
+
+    .img-txt__content h4 {
+        font-size: 28px;
+        line-height: 107%;
+    }
+
+    .img-txt__content p {
+        font-size: 18px;
+        line-height: 23px;
+    }
+
+    .img-txt__item {
+        margin-bottom: 46px;
+    }
+
+    .img-txt__features {
+        margin-top: 20px;
+    }
+
+    .img-txt__features h6 {
+        margin-bottom: 15px;
+    }
+
+    .img-txt__features ul {
+        gap: 13px 24px;
+    }
+
+
+    /* Imagined by a doctor and a chef */
+    .imagine__inner {
+        padding: 64 0;
+    }
+
+    .imagine__left {
+        width: 100%;
+        margin-bottom: 33px;
+    }
+
+    .imagine__right {
+        width: 100%;
+    }
+
+    .imagine__content h4 {
+        font-size: 28px;
+        line-height: 120%;
+        margin-bottom: 19px;
+    }
+
+    .imagine__content p {
+        font-size: 18px;
+        line-height: 21px;
+        margin-bottom: 16px;
+    }
+
+    .imagine__btn {
+        margin-top: 30px;
+        width: 100%;
+    }
+
+    .imagine__img-wrap {
+        width: 100%;
+    }
+
+    /* .imagine__hover,
+    .imagine__hover-wrap {
+        opacity: 1;
+        position: relative;
+        inset: 0;
+    } */
+
+    .imagine__hover-wrap {
+        margin-top: 22px;
+    }
+
+    .imagine__right-wrap {
+        gap: 50px;
+    }
+
+    /* .imagine__img-wrap:hover>.imagine__hover {
+        background-color: transparent;
+    } */
+
+
+
+
+
+    /* case */
+    .case__heading h2 {
+        font-size: 28px;
+        line-height: 107%;
+    }
+
+    .case__tab {
+        font-size: 17px;
+    }
+
+    .case__heading {
+        margin-bottom: 28px;
+    }
+
+    .case__content,
+    .case__content:nth-child(even) {
+        max-width: 100%;
+        padding: 20px;
+    }
+
+    .case__content p {
+        margin-bottom: 15px;
+    }
+
+    .case__content_age p {
+        margin-bottom: 10px;
+    }
+
+    .case__content h4 {
+        font-size: 25px;
+    }
+
+    .case__inner {
+        padding: 51px 0 58px;
+    }
+    .imagine__hover-wrap {
+        position: relative;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        padding: 20px 16px;
+    }
+    .imagine__img-wrap{
+        overflow: hidden;
+    }
+    .imagine__hover {
+        top: inherit;
+        transform: translateY(100%);
+        background-color: #ffeed7;
+    }
+    .imagine__close {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        z-index: 2;
+    }
+    .imagine__icn{
+        z-index: 3;
+    }
+    .show-hover .imagine__hover{
+        transform: translateY(0);
+        opacity: 1;
+    }
+    .subscrive-btn {
+        display: block;
+        width: 100% !important;
+    }
+
+
+
+}

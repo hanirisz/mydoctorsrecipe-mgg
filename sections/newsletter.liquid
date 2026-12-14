@@ -1,0 +1,59 @@
+{% assign s = section.settings %}
+
+<div class="common-wrap clear">
+  <div class="latest-update-inner flex-box">
+    <div class="latest-update-title">
+      <h4>{{ s.heading }}</h4>
+    </div>
+
+
+    <div class="latest-update-form">
+      <div class="update-input">
+        {% form 'customer', class: 'flex-box' %}
+          {% if form.posted_successfully? %}
+            <p class="form--success">Thank you for signing up!</p>
+          {% else %}            
+              <input
+                type="email"
+                placeholder="Email Address"
+                name="contact[email]">
+              {{ form.errors | default_errors }}
+              <div class="subscrive-btn">
+                <input
+                  type="submit"
+                  value="Subscribe"
+                  class="btn-black">
+              </div>
+            
+          {% endif %}
+        {% endform %}
+        {{ s.text }}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Newsletter",
+    "tag": "section",
+    "class": "latest-update",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading"
+      }, {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text"
+      }
+
+    ],
+    "presets": [
+      {
+        "name": "Newsletter"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,962 @@
+<style>
+  .evsec {
+    background: var(--ev-bg, #f7f5f0);
+  }
+
+  .evsec__inner {
+    max-width: 1700px;
+    margin-inline: auto;
+    padding-inline: 60px;
+    padding-block: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .evsec__eyebrow {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--ev-eyebrow, #a9762f);
+  }
+
+  .evsec__heading {
+    margin: 0;
+    font-size: 38px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    overflow-wrap: break-word;
+    color: var(--ev-heading, #1a1a1a);
+  }
+
+  .evsec__body,
+  .evsec__body p {
+    margin: 0;
+    max-width: 82ch;
+    font-size: 17px !important;
+    line-height: 1.6;
+    color: var(--ev-body, #4a4540);
+  }
+
+  .evsec__cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .evsec__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 14px;
+    padding: 28px;
+    border: 1px solid var(--ev-card-border, #eee7da);
+    border-radius: var(--ev-radius, 14px);
+    background: var(--ev-card-bg, #ffffff);
+  }
+
+  .evsec__card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--ev-icon-bg, #f7e6cd);
+    overflow: hidden;
+  }
+
+  .evsec__card-icon img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+  }
+
+  .evsec__card-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ev-card-title, #1a1a1a);
+  }
+
+  .evsec__card-text,
+  .evsec__card-text p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ev-card-text, #4a4540);
+  }
+
+  .evsec__card-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: auto;
+    margin-top: 6px;
+    padding: 13px 26px;
+    border-radius: 999px;
+    text-decoration: none;
+    line-height: 1.2;
+    background: transparent;
+    color: var(--ev-outline-text, #1a1a1a);
+    border: 1px solid var(--ev-outline-border, #b68d40);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .evsec__card-btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+  }
+
+  .evsec__card-btn-text {
+    margin: 0;
+    font-style: normal;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: inherit;
+    white-space: nowrap;
+  }
+
+  .evsec__stats-label {
+    margin: 26px 0 0;
+    align-self: flex-start;
+    text-align: left;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ev-heading, #1a1a1a);
+  }
+
+  .evsec__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    padding: 22px;
+    border: 1px solid var(--ev-card-border, #eee7da);
+    border-radius: var(--ev-radius, 14px);
+    background: var(--ev-card-bg, #ffffff);
+  }
+
+  .evsec__stat {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 18px;
+    min-width: 0;
+    padding-inline: 24px;
+    border-inline-start: 1px solid var(--ev-stat-divider, #eee7da);
+  }
+
+  .evsec__stat:first-child {
+    border-inline-start: 0;
+  }
+
+  .evsec__stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--ev-icon-bg, #f7e6cd);
+    overflow: hidden;
+  }
+
+  .evsec__stat-icon img {
+    display: block;
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+  }
+
+  .evsec__stat-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .evsec__stat-value {
+    margin: 0;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 44px;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    color: var(--ev-stat-value, #a9762f);
+  }
+
+  .evsec__stat-label {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--ev-stat-label, #4a4540);
+  }
+
+  .evsec__refs {
+    width: 100%;
+    margin-top: 20px;
+    border: 1px solid var(--ev-card-border, #eee7da);
+    border-radius: var(--ev-radius, 14px);
+    background: var(--ev-card-bg, #ffffff);
+    overflow: hidden;
+  }
+
+  .evsec__refs-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 26px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .evsec__refs-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .evsec__refs-title {
+    margin: 0;
+    text-align: left;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ev-heading, #1a1a1a);
+  }
+
+  .evsec__refs-caret {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    color: var(--ev-eyebrow, #a9762f);
+    transition: transform 0.2s ease;
+  }
+
+  .evsec__refs[open] .evsec__refs-caret {
+    transform: rotate(180deg);
+  }
+
+  .evsec__refs-list {
+    padding: 0 26px 26px;
+    border-top: 1px solid var(--ev-card-border, #eee7da);
+  }
+
+  .evsec__ref {
+    padding-block: 22px;
+    border-bottom: 1px dashed var(--ev-card-border, #eee7da);
+    text-align: left;
+  }
+
+  .evsec__ref:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .evsec__ref-title {
+    margin: 0 0 10px;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 20px;
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+    color: var(--ev-ref-title, #1a1a1a);
+  }
+
+  .evsec__ref-rows {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 24px;
+    row-gap: 8px;
+  }
+
+  .evsec__ref-key {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ev-ref-key, #1a1a1a);
+  }
+
+  .evsec__ref-value,
+  .evsec__ref-value p {
+    margin: 0;
+    min-width: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--ev-ref-value, #6b5a44);
+    overflow-wrap: break-word;
+  }
+
+  .evsec__ref-value a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media screen and (max-width: 1700px) {
+    .evsec__inner {
+      padding-inline: 48px;
+      padding-block: 64px;
+    }
+
+    .evsec__heading {
+      font-size: 35px;
+    }
+  }
+
+  @media screen and (max-width: 1400px) {
+    .evsec__inner {
+      padding-block: 56px;
+    }
+
+    .evsec__heading {
+      font-size: 31px;
+    }
+
+    .evsec__body,
+    .evsec__body p {
+      font-size: 15px !important;
+    }
+
+    .evsec__card {
+      padding: 24px;
+    }
+
+    .evsec__card-title {
+      font-size: 18px;
+    }
+
+    .evsec__card-text,
+    .evsec__card-text p {
+      font-size: 16px;
+    }
+
+    .evsec__stat-value {
+      font-size: 40px;
+    }
+  }
+
+  @media screen and (max-width: 1350px) {
+    .evsec__inner {
+      padding-inline: 36px;
+    }
+
+    .evsec__heading {
+      font-size: 28px;
+    }
+
+    .evsec__body,
+    .evsec__body p {
+      font-size: 14px !important;
+      max-width: 100%;
+    }
+
+    .evsec__card {
+      padding: 22px;
+    }
+
+    .evsec__card-icon {
+      width: 48px;
+      height: 48px;
+    }
+
+    .evsec__card-icon img {
+      width: 27px;
+      height: 27px;
+    }
+
+    .evsec__card-title {
+      font-size: 17px;
+    }
+
+    .evsec__card-text,
+    .evsec__card-text p {
+      font-size: 15px;
+    }
+
+    .evsec__stat {
+      gap: 14px;
+      padding-inline: 16px;
+    }
+
+    .evsec__stat-icon {
+      width: 50px;
+      height: 50px;
+    }
+
+    .evsec__stat-value {
+      font-size: 36px;
+    }
+
+    .evsec__stat-label {
+      font-size: 14px;
+    }
+  }
+
+  @media screen and (max-width: 1110px) {
+    .evsec__inner {
+      padding-block: 72px;
+    }
+
+    .evsec__heading {
+      font-size: 30px;
+    }
+
+    .evsec__body,
+    .evsec__body p {
+      font-size: 16px !important;
+    }
+
+    .evsec__card-title {
+      font-size: 18px;
+    }
+
+    .evsec__card-text,
+    .evsec__card-text p {
+      font-size: 14px;
+    }
+
+    .evsec__stats {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .evsec__stat {
+      border-inline-start: 0;
+      border-top: 1px solid var(--ev-stat-divider, #eee7da);
+      padding-block: 18px;
+      padding-inline: 6px;
+    }
+
+    .evsec__stat:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .evsec__stat:last-child {
+      padding-bottom: 0;
+    }
+
+    .evsec__stat-value {
+      font-size: 40px;
+    }
+
+    .evsec__stat-label {
+      font-size: 16px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .evsec__inner {
+      padding-inline: 0;
+      padding-block: 52px;
+      gap: 16px;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .evsec__eyebrow,
+    .evsec__heading,
+    .evsec__body,
+    .evsec__stats-label,
+    .evsec__refs {
+      margin-inline: 24px;
+    }
+
+    .evsec__eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .evsec__heading {
+      font-size: 28px;
+    }
+
+    .evsec__body,
+    .evsec__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .evsec__cards {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 14px;
+      margin-top: 16px;
+      padding-inline: 24px;
+      overflow-x: auto;
+      scroll-padding-inline: 24px;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      cursor: grab;
+      touch-action: pan-x;
+    }
+
+    .evsec__cards::-webkit-scrollbar {
+      display: none;
+    }
+
+    .evsec__card {
+      flex: 0 0 74%;
+      scroll-snap-align: start;
+      padding: 20px;
+      gap: 12px;
+    }
+
+    .evsec__card-icon {
+      width: 46px;
+      height: 46px;
+    }
+
+    .evsec__card-icon img {
+      width: 26px;
+      height: 26px;
+    }
+
+    .evsec__card-title {
+      font-size: 17px;
+    }
+
+    .evsec__card-text,
+    .evsec__card-text p {
+      font-size: 15px;
+    }
+
+    .evsec__card-btn {
+      padding: 12px 22px;
+    }
+
+    .evsec__card-btn-text {
+      font-size: 12px;
+    }
+
+    .evsec__stats-label {
+      margin-top: 22px;
+      font-size: 17px;
+    }
+
+    .evsec__stats {
+      width: auto;
+      margin-inline: 24px;
+      padding: 18px;
+      align-self: stretch;
+    }
+
+    .evsec__stat {
+      gap: 16px;
+      padding-block: 16px;
+    }
+
+    .evsec__stat-icon {
+      width: 52px;
+      height: 52px;
+    }
+
+    .evsec__stat-icon img {
+      width: 30px;
+      height: 30px;
+    }
+
+    .evsec__stat-value {
+      font-size: 38px;
+    }
+
+    .evsec__stat-label {
+      font-size: 15px;
+    }
+
+    .evsec__refs {
+      width: auto;
+      align-self: stretch;
+    }
+
+    .evsec__refs-summary {
+      padding: 16px 20px;
+    }
+
+    .evsec__refs-title {
+      font-size: 15px;
+    }
+
+    .evsec__refs-list {
+      padding: 0 20px 20px;
+    }
+
+    .evsec__ref-title {
+      font-size: 18px;
+    }
+
+    .evsec__ref-rows {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 2px;
+    }
+
+    .evsec__ref-key {
+      margin-top: 8px;
+      font-size: 13px;
+    }
+
+    .evsec__ref-value,
+    .evsec__ref-value p {
+      font-size: 13px;
+    }
+  }
+
+  @media screen and (min-width: 651px) and (max-width: 768px) {
+    .evsec__card {
+      flex: 0 0 52%;
+    }
+  }
+
+  @media screen and (max-width: 650px) {
+    .evsec__heading {
+      font-size: 28px;
+    }
+  }
+
+  @media screen and (max-width: 450px) {
+    .evsec__inner {
+      padding-block: 36px;
+    }
+
+    .evsec__eyebrow,
+    .evsec__heading,
+    .evsec__body,
+    .evsec__stats-label,
+    .evsec__refs,
+    .evsec__stats {
+      margin-inline: 18px;
+    }
+
+    .evsec__cards {
+      padding-inline: 18px;
+      scroll-padding-inline: 18px;
+    }
+
+    .evsec__eyebrow {
+      font-size: 11px;
+    }
+
+    .evsec__heading {
+      font-size: 28px;
+    }
+
+    .evsec__body,
+    .evsec__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .evsec__card {
+      flex: 0 0 80%;
+    }
+
+    .evsec__stat-value {
+      font-size: 34px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .evsec__card-btn,
+    .evsec__refs-caret {
+      transition: none;
+    }
+  }
+</style>
+
+<section
+  class="evsec"
+  style="--ev-bg: {{ section.settings.background_color }}; --ev-eyebrow: {{ section.settings.eyebrow_color }}; --ev-heading: {{ section.settings.heading_color }}; --ev-body: {{ section.settings.body_color }}; --ev-card-bg: {{ section.settings.card_background }}; --ev-card-border: {{ section.settings.card_border_color }}; --ev-card-title: {{ section.settings.card_title_color }}; --ev-card-text: {{ section.settings.card_text_color }}; --ev-icon-bg: {{ section.settings.icon_background }}; --ev-outline-text: {{ section.settings.button_text_color }}; --ev-outline-border: {{ section.settings.button_border_color }}; --ev-stat-divider: {{ section.settings.stat_divider_color }}; --ev-stat-value: {{ section.settings.stat_value_color }}; --ev-stat-label: {{ section.settings.stat_label_color }}; --ev-ref-title: {{ section.settings.ref_title_color }}; --ev-ref-key: {{ section.settings.ref_key_color }}; --ev-ref-value: {{ section.settings.ref_value_color }}; --ev-radius: {{ section.settings.card_radius }}px;"
+>
+  <div class="evsec__inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="evsec__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="evsec__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.body != blank -%}
+      <div class="evsec__body">{{ section.settings.body }}</div>
+    {%- endif -%}
+
+    {%- assign card_blocks = section.blocks | where: 'type', 'card' -%}
+    {%- assign stat_blocks = section.blocks | where: 'type', 'stat' -%}
+    {%- assign ref_blocks = section.blocks | where: 'type', 'reference' -%}
+
+    {%- if card_blocks.size > 0 -%}
+      <div class="evsec__cards" data-evsec-track>
+        {%- for block in card_blocks -%}
+          <div class="evsec__card" {{ block.shopify_attributes }}>
+            {%- if block.settings.icon != blank -%}
+              <span class="evsec__card-icon">
+                <img src="{{ block.settings.icon | image_url: width: 120 }}" width="30" height="30" loading="lazy" alt="{{ block.settings.title | default: 'Icon' | escape }}">
+              </span>
+            {%- endif -%}
+            {%- if block.settings.title != blank -%}
+              <p class="evsec__card-title">{{ block.settings.title }}</p>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <div class="evsec__card-text">{{ block.settings.text }}</div>
+            {%- endif -%}
+            {%- if block.settings.button_label != blank -%}
+              <a class="evsec__card-btn" href="{{ block.settings.button_url | default: '#' }}"><p class="evsec__card-btn-text">{{ block.settings.button_label }}</p></a>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if stat_blocks.size > 0 -%}
+      {%- if section.settings.stats_label != blank -%}
+        <p class="evsec__stats-label">{{ section.settings.stats_label }}</p>
+      {%- endif -%}
+      <div class="evsec__stats">
+        {%- for block in stat_blocks -%}
+          <div class="evsec__stat" {{ block.shopify_attributes }}>
+            {%- if block.settings.icon != blank -%}
+              <span class="evsec__stat-icon">
+                <img src="{{ block.settings.icon | image_url: width: 120 }}" width="32" height="32" loading="lazy" alt="">
+              </span>
+            {%- endif -%}
+            <span class="evsec__stat-copy">
+              {%- if block.settings.value != blank -%}
+                <span class="evsec__stat-value">{{ block.settings.value }}</span>
+              {%- endif -%}
+              {%- if block.settings.label != blank -%}
+                <p class="evsec__stat-label">{{ block.settings.label }}</p>
+              {%- endif -%}
+            </span>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if ref_blocks.size > 0 -%}
+      <details class="evsec__refs">
+        <summary class="evsec__refs-summary">
+          <p class="evsec__refs-title">{{ section.settings.refs_title | default: 'Supporting reference list' }}</p>
+          <span class="evsec__refs-caret">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </summary>
+        <div class="evsec__refs-list">
+          {%- for block in ref_blocks -%}
+            <div class="evsec__ref" {{ block.shopify_attributes }}>
+              {%- if block.settings.title != blank -%}
+                <p class="evsec__ref-title">{{ block.settings.title }}</p>
+              {%- endif -%}
+              <div class="evsec__ref-rows">
+                {%- if block.settings.authors != blank -%}
+                  <p class="evsec__ref-key">{{ section.settings.label_authors | default: 'Authors' }}</p>
+                  <p class="evsec__ref-value">{{ block.settings.authors }}</p>
+                {%- endif -%}
+                {%- if block.settings.publication != blank -%}
+                  <p class="evsec__ref-key">{{ section.settings.label_publication | default: 'Publication' }}</p>
+                  <p class="evsec__ref-value">{{ block.settings.publication }}</p>
+                {%- endif -%}
+                {%- if block.settings.year != blank -%}
+                  <p class="evsec__ref-key">{{ section.settings.label_year | default: 'Year' }}</p>
+                  <p class="evsec__ref-value">{{ block.settings.year }}</p>
+                {%- endif -%}
+                {%- if block.settings.doi != blank -%}
+                  <p class="evsec__ref-key">{{ section.settings.label_doi | default: 'DOI/URL' }}</p>
+                  <div class="evsec__ref-value">{{ block.settings.doi }}</div>
+                {%- endif -%}
+                {%- if block.settings.relevance != blank -%}
+                  <p class="evsec__ref-key">{{ section.settings.label_relevance | default: 'Relevance' }}</p>
+                  <div class="evsec__ref-value">{{ block.settings.relevance }}</div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </details>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function () {
+    var tracks = document.querySelectorAll('[data-evsec-track]');
+    tracks.forEach(function (row) {
+      var down = false, startX = 0, startScroll = 0, moved = false;
+      var velocity = 0, lastX = 0, lastT = 0, raf = null;
+
+      row.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'touch') return;
+        if (raf) { cancelAnimationFrame(raf); raf = null; }
+        down = true; moved = false;
+        startX = lastX = e.clientX;
+        lastT = performance.now();
+        velocity = 0;
+        startScroll = row.scrollLeft;
+        row.style.cursor = 'grabbing';
+        row.style.scrollSnapType = 'none';
+        row.style.scrollBehavior = 'auto';
+        row.setPointerCapture(e.pointerId);
+      });
+
+      row.addEventListener('pointermove', function (e) {
+        if (!down) return;
+        var dx = e.clientX - startX;
+        if (Math.abs(dx) > 4) moved = true;
+        row.scrollLeft = startScroll - dx;
+        var now = performance.now();
+        var dt = now - lastT;
+        if (dt > 0) {
+          velocity = 0.8 * ((e.clientX - lastX) / dt) + 0.2 * velocity;
+          lastX = e.clientX;
+          lastT = now;
+        }
+        e.preventDefault();
+      });
+
+      function glide() {
+        velocity *= 0.94;
+        row.scrollLeft -= velocity * 16;
+        if (Math.abs(velocity) > 0.02) {
+          raf = requestAnimationFrame(glide);
+        } else {
+          raf = null;
+          row.style.scrollSnapType = '';
+        }
+      }
+
+      function endDrag(e) {
+        if (!down) return;
+        down = false;
+        row.style.cursor = '';
+        if (e && e.pointerId != null && row.hasPointerCapture(e.pointerId)) {
+          row.releasePointerCapture(e.pointerId);
+        }
+        if (Math.abs(velocity) > 0.05) {
+          raf = requestAnimationFrame(glide);
+        } else {
+          row.style.scrollSnapType = '';
+        }
+      }
+
+      row.addEventListener('pointerup', endDrag);
+      row.addEventListener('pointerleave', endDrag);
+      row.addEventListener('pointercancel', endDrag);
+      row.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      row.addEventListener('click', function (e) {
+        if (moved) { e.preventDefault(); e.stopPropagation(); }
+      }, true);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Evidence and information",
+  "class": "custom-evsec",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Evidence" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Evidence and supporting information" },
+    { "type": "richtext", "id": "body", "label": "Body text", "default": "<p>We are committed to sharing clear product information and relevant supporting evidence with healthcare professionals.</p>" },
+    { "type": "header", "content": "Figures" },
+    { "type": "text", "id": "stats_label", "label": "Figures label", "default": "Product research figures" },
+    { "type": "header", "content": "Reference list" },
+    { "type": "text", "id": "refs_title", "label": "Dropdown title", "default": "Supporting reference list" },
+    { "type": "text", "id": "label_authors", "label": "Authors label", "default": "Authors" },
+    { "type": "text", "id": "label_publication", "label": "Publication label", "default": "Publication" },
+    { "type": "text", "id": "label_year", "label": "Year label", "default": "Year" },
+    { "type": "text", "id": "label_doi", "label": "DOI label", "default": "DOI/URL" },
+    { "type": "text", "id": "label_relevance", "label": "Relevance label", "default": "Relevance" },
+    { "type": "header", "content": "Cards" },
+    { "type": "range", "id": "card_radius", "label": "Corner radius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 14 },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Section background", "default": "#f7f5f0" },
+    { "type": "color", "id": "eyebrow_color", "label": "Eyebrow", "default": "#a9762f" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#1a1a1a" },
+    { "type": "color", "id": "body_color", "label": "Body text", "default": "#4a4540" },
+    { "type": "color", "id": "card_background", "label": "Card background", "default": "#ffffff" },
+    { "type": "color", "id": "card_border_color", "label": "Card border", "default": "#eee7da" },
+    { "type": "color", "id": "card_title_color", "label": "Card title", "default": "#1a1a1a" },
+    { "type": "color", "id": "card_text_color", "label": "Card text", "default": "#4a4540" },
+    { "type": "color", "id": "icon_background", "label": "Icon background", "default": "#f7e6cd" },
+    { "type": "color", "id": "button_text_color", "label": "Button text", "default": "#1a1a1a" },
+    { "type": "color", "id": "button_border_color", "label": "Button border", "default": "#b68d40" },
+    { "type": "color", "id": "stat_divider_color", "label": "Figure divider", "default": "#eee7da" },
+    { "type": "color", "id": "stat_value_color", "label": "Figure value", "default": "#a9762f" },
+    { "type": "color", "id": "stat_label_color", "label": "Figure label", "default": "#4a4540" },
+    { "type": "color", "id": "ref_title_color", "label": "Reference title", "default": "#1a1a1a" },
+    { "type": "color", "id": "ref_key_color", "label": "Reference field label", "default": "#1a1a1a" },
+    { "type": "color", "id": "ref_value_color", "label": "Reference field value", "default": "#6b5a44" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "image_picker", "id": "icon", "label": "Icon" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Product and nutritional rationale" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>An overview of the product format, energy density, protein content and intended use.</p>" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Learn more" },
+        { "type": "url", "id": "button_url", "label": "Button link" }
+      ]
+    },
+    {
+      "type": "stat",
+      "name": "Figure",
+      "settings": [
+        { "type": "image_picker", "id": "icon", "label": "Icon" },
+        { "type": "text", "id": "value", "label": "Value", "default": "100" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Number of participants" }
+      ]
+    },
+    {
+      "type": "reference",
+      "name": "Reference",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Reference title" },
+        { "type": "text", "id": "authors", "label": "Authors", "default": "Author names" },
+        { "type": "text", "id": "publication", "label": "Publication", "default": "Journal or publication name" },
+        { "type": "text", "id": "year", "label": "Year", "default": "Year" },
+        { "type": "richtext", "id": "doi", "label": "DOI/URL", "default": "<p>doi placeholder</p>" },
+        { "type": "richtext", "id": "relevance", "label": "Relevance", "default": "<p>Short summary of how this reference supports the related claim.</p>" }
+      ]
+    }
+  ],
+  "max_blocks": 24,
+  "presets": [
+    {
+      "name": "Evidence and information",
+      "blocks": [
+        { "type": "card", "settings": { "title": "Product and nutritional rationale", "text": "<p>An overview of the product format, energy density, protein content and intended use.</p>" } },
+        { "type": "card", "settings": { "title": "Patient acceptance research", "text": "<p>Approved findings relating to product acceptance and patient preference.</p>" } },
+        { "type": "card", "settings": { "title": "Supporting literature", "text": "<p>External literature relating to reduced appetite, energy-dense nutrition and nutritional care.</p>" } },
+        { "type": "stat", "settings": { "value": "100", "label": "Number of participants" } },
+        { "type": "stat", "settings": { "value": "74%", "label": "Product preference" } },
+        { "type": "stat", "settings": { "value": "100%", "label": "Product acceptance" } },
+        { "type": "reference" },
+        { "type": "reference" }
+      ]
+    }
+  ]
+}
+{% endschema %}

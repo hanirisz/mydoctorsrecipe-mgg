@@ -1,0 +1,136 @@
+<section>
+<div class="fullwidth-with-text">
+
+    <div class="fullwidth__image fullwidth__desktop">
+      {% if section.settings.image != blank %}
+        <img src="{{ section.settings.image | img_url:'master' }}" style="width:100%;">
+        {% else %}
+        <img src="{{ section.settings.image_common | img_url:'master' }}" style="width:100%;">
+        {% endif %}
+    
+      <div class="fullwidth__text">
+        <h3>{{ section.settings.heading }}</h3>
+        {{ section.settings.subheading }}
+
+        <div class="fullwidth__text-context">
+            {% for block in section.blocks %}
+              {% case block.type %}
+                {% when 'text' %}
+                  <div class="fullwidth__grid_content">
+                    <h5>{{ block.settings.title }}</h5>
+                    <div class="fullwidth__check-box">
+                      {% if section.settings.checkbox != blank %}<img src="{{ section.settings.checkbox | img_url:'master' }}">{% endif %}
+                    {{ block.settings.subtitle }}
+                    </div>
+                  </div>
+              {% endcase %}
+            {% endfor %}
+        </div>
+      </div>
+
+    </div>
+
+  <div class="fullwidth__mobile">
+      <div class="fullwidth__text">
+        <h3>{{ section.settings.heading }}</h3>
+        {{ section.settings.subheading }}
+      </div>
+    <div class="fullwidth__mobile-image">
+
+        {% if section.settings.image_mobile != blank %}
+        <img src="{{ section.settings.image_mobile | img_url:'master' }}" style="width:85%;">
+        {% else %}
+        <img src="{{ section.settings.image_common_mobile | img_url:'master' }}" style="width:85%;">
+        {% endif %}
+    </div>
+    <div class="fullwidth__mobile-text">
+        <div class="fullwidth__text-contexts">
+            {% for block in section.blocks %}
+              {% case block.type %}
+                {% when 'text' %}
+                  <div class="fullwidth__grid_content">
+                    <h5>{{ block.settings.title }}</h5>
+                    <div class="fullwidth__check-box">
+                      {% if section.settings.checkbox != blank %}<img src="{{ section.settings.checkbox | img_url:'master' }}">{% endif %}
+                    {{ block.settings.subtitle }}
+                    </div>
+                  </div>
+              {% endcase %}
+            {% endfor %}
+        </div>
+    </div>
+  </div>
+
+</div>
+</section>
+
+{% schema %}
+  {
+    "name": "How",
+    "class": "how",
+    "settings": [
+      {
+        "type":"image_picker",
+        "id":"image",
+        "label":"Image"
+      },
+      {
+        "type":"image_picker",
+        "id":"image_mobile",
+        "label":"Image Mobile"
+      },
+      {
+        "type":"text",
+        "id":"heading",
+        "label":"Heading"
+      },
+      {
+        "type":"richtext",
+        "id":"subheading",
+        "label":"SubHeading"
+      },
+      {
+        "type": "image_picker",
+        "id":"checkbox",
+        "label": "Upload checkbox here"
+      },
+      {
+        "type":"image_picker",
+        "id":"image_common",
+        "label":"Image common",
+        "info": "If no metafield image this will show"
+      },
+      {
+        "type":"image_picker",
+        "id":"image_common_mobile",
+        "label":"Image common mobile",
+        "info": "If no metafield image this will show"
+      }
+    ],
+
+    "blocks": [
+      {
+        "type": "text",
+        "name":"Text",
+        "settings": [
+          {
+            "type": "text",
+            "id":"title",
+            "label":"Title"
+          },
+          {
+            "type": "richtext",
+            "id":"subtitle",
+            "label":"Description"
+          }
+        ]
+      }
+    ],
+
+    "presets": [
+      {
+        "name":"How"
+      }
+    ]
+  }
+{% endschema %}

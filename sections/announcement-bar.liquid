@@ -1,0 +1,35 @@
+{% if section.settings.on %}
+
+  {% comment %} <div class="container-text mobi">
+    {{ section.settings.text_mobile | replace: "<p", "<span" | replace: "</p", "</span" }}
+  </div> {% endcomment %}
+  <div class="container-text">
+    {{ section.settings.text | replace: "<p", "<span" | replace: "</p", "</span" }}
+  </div>
+
+{% endif %}
+
+
+{% schema %}
+  {
+    "name": "t:sections.announcement-bar.name",
+    "tag": "div",
+    "class": "top-header",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "on",
+        "default": true,
+        "label": "Show announcement"
+      }, {
+        "type": "richtext",
+        "id": "text",
+        "label": "Add a text here"
+      }, {
+        "type": "richtext",
+        "id": "text_mobile",
+        "label": "Add a text here for mobile"
+      }
+    ]
+  }
+{% endschema %}

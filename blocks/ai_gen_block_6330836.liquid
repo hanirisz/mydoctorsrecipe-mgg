@@ -1,0 +1,457 @@
+{% doc %}
+  @prompt
+    create an awards logo section with space for 6 logos. Each logo should be clickable so that I can add a url
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-awards-logos-{{ ai_gen_id }} {
+    padding: {{ block.settings.section_padding_top }}px 0 {{ block.settings.section_padding_bottom }}px;
+    background-color: {{ block.settings.background_color }};
+  }
+
+  .ai-awards-logos-container-{{ ai_gen_id }} {
+    max-width: {{ block.settings.container_width }}px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .ai-awards-logos-heading-{{ ai_gen_id }} {
+    text-align: {{ block.settings.heading_alignment }};
+    margin: 0 0 {{ block.settings.heading_spacing }}px;
+    color: {{ block.settings.heading_color }};
+    font-size: {{ block.settings.heading_size }}px;
+  }
+
+  .ai-awards-logos-grid-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat({{ block.settings.logos_per_row }}, 1fr);
+    gap: {{ block.settings.logo_spacing }}px;
+    align-items: center;
+    justify-items: center;
+  }
+
+  .ai-awards-logo-item-{{ ai_gen_id }} {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: {{ block.settings.logo_padding }}px;
+  }
+
+  .ai-awards-logo-link-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    max-width: {{ block.settings.logo_max_width }}px;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .ai-awards-logo-link-{{ ai_gen_id }}:hover {
+    opacity: {{ block.settings.hover_opacity | divided_by: 100.0 }};
+    transform: scale({{ block.settings.hover_scale | divided_by: 100.0 }});
+  }
+
+  .ai-awards-logo-image-{{ ai_gen_id }} {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    max-height: {{ block.settings.logo_height }}px;
+  }
+
+  .ai-awards-logo-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: {{ block.settings.logo_height }}px;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    position: relative;
+  }
+
+  .ai-awards-logo-placeholder-{{ ai_gen_id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+  }
+
+  .ai-awards-empty-state-{{ ai_gen_id }} {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: #999;
+    text-align: center;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  @media screen and (max-width: 989px) {
+    .ai-awards-logos-grid-{{ ai_gen_id }} {
+      grid-template-columns: repeat({{ block.settings.logos_per_row_tablet }}, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-awards-logos-grid-{{ ai_gen_id }} {
+      grid-template-columns: repeat({{ block.settings.logos_per_row_mobile }}, 1fr);
+    }
+
+    .ai-awards-logos-heading-{{ ai_gen_id }} {
+      font-size: {{ block.settings.heading_size | times: 0.8 }}px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-awards-logos-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-awards-logos-container-{{ ai_gen_id }}">
+    {% if block.settings.heading != blank %}
+      <h2 class="ai-awards-logos-heading-{{ ai_gen_id }}">{{ block.settings.heading }}</h2>
+    {% endif %}
+
+    <div class="ai-awards-logos-grid-{{ ai_gen_id }}">
+      {% for i in (1..6) %}
+        {% liquid
+          assign logo_key = 'logo_' | append: i
+          assign url_key = 'logo_' | append: i | append: '_url'
+          assign logo = block.settings[logo_key]
+          assign url = block.settings[url_key]
+        %}
+
+        <div class="ai-awards-logo-item-{{ ai_gen_id }}">
+          {% if url != blank %}
+            <a href="{{ url }}" class="ai-awards-logo-link-{{ ai_gen_id }}" target="_blank" rel="noopener">
+              {% if logo != blank %}
+                <img
+                  src="{{ logo | image_url: width: 400 }}"
+                  alt="{{ logo.alt | escape }}"
+                  class="ai-awards-logo-image-{{ ai_gen_id }}"
+                  loading="lazy"
+                  width="{{ logo.width }}"
+                  height="{{ logo.height }}"
+                >
+              {% else %}
+                <div class="ai-awards-logo-placeholder-{{ ai_gen_id }}">
+                  {{ 'image' | placeholder_svg_tag }}
+                  <div class="ai-awards-empty-state-{{ ai_gen_id }}">Add logo {{ i }}</div>
+                </div>
+              {% endif %}
+            </a>
+          {% else %}
+            {% if logo != blank %}
+              <div class="ai-awards-logo-link-{{ ai_gen_id }}">
+                <img
+                  src="{{ logo | image_url: width: 400 }}"
+                  alt="{{ logo.alt | escape }}"
+                  class="ai-awards-logo-image-{{ ai_gen_id }}"
+                  loading="lazy"
+                  width="{{ logo.width }}"
+                  height="{{ logo.height }}"
+                >
+              </div>
+            {% else %}
+              <div class="ai-awards-logo-placeholder-{{ ai_gen_id }}">
+                {{ 'image' | placeholder_svg_tag }}
+                <div class="ai-awards-empty-state-{{ ai_gen_id }}">Add logo {{ i }}</div>
+              </div>
+            {% endif %}
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Awards logos",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Awards & Recognition"
+    },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Logo 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_1",
+      "label": "Logo image"
+    },
+    {
+      "type": "url",
+      "id": "logo_1_url",
+      "label": "Logo link"
+    },
+    {
+      "type": "header",
+      "content": "Logo 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_2",
+      "label": "Logo image"
+    },
+    {
+      "type": "url",
+      "id": "logo_2_url",
+      "label": "Logo link"
+    },
+    {
+      "type": "header",
+      "content": "Logo 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_3",
+      "label": "Logo image"
+    },
+    {
+      "type": "url",
+      "id": "logo_3_url",
+      "label": "Logo link"
+    },
+    {
+      "type": "header",
+      "content": "Logo 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_4",
+      "label": "Logo image"
+    },
+    {
+      "type": "url",
+      "id": "logo_4_url",
+      "label": "Logo link"
+    },
+    {
+      "type": "header",
+      "content": "Logo 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_5",
+      "label": "Logo image"
+    },
+    {
+      "type": "url",
+      "id": "logo_5_url",
+      "label": "Logo link"
+    },
+    {
+      "type": "header",
+      "content": "Logo 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_6",
+      "label": "Logo image"
+    },
+    {
+      "type": "url",
+      "id": "logo_6_url",
+      "label": "Logo link"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "logos_per_row",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "label": "Logos per row (desktop)",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "logos_per_row_tablet",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "label": "Logos per row (tablet)",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "logos_per_row_mobile",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "label": "Logos per row (mobile)",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "logo_spacing",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Space between logos",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "logo_padding",
+      "min": 0,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "label": "Logo padding",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "min": 600,
+      "max": 1400,
+      "step": 100,
+      "unit": "px",
+      "label": "Container width",
+      "default": 1200
+    },
+    {
+      "type": "header",
+      "content": "Logo style"
+    },
+    {
+      "type": "range",
+      "id": "logo_max_width",
+      "min": 80,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "label": "Maximum logo width",
+      "default": 180
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "min": 40,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Logo height",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "hover_opacity",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Hover opacity",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "hover_scale",
+      "min": 95,
+      "max": 110,
+      "step": 5,
+      "unit": "%",
+      "label": "Hover scale",
+      "default": 105
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading",
+      "default": "#121212"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "heading_spacing",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "label": "Heading bottom spacing",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 50
+    }
+  ],
+  "presets": [
+    {
+      "name": "Awards logos"
+    }
+  ]
+}
+{% endschema %}

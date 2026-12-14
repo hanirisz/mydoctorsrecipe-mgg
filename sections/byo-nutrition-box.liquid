@@ -1,0 +1,2831 @@
+{%- liquid
+  assign range_blocks = section.blocks | where: 'type', 'range'
+  assign size_blocks = section.blocks | where: 'type', 'size'
+  assign freq_blocks = section.blocks | where: 'type', 'frequency'
+  assign faq_blocks = section.blocks | where: 'type', 'faq'
+  assign promise_blocks = section.blocks | where: 'type', 'promise'
+-%}
+
+<style>
+  .byob {
+    --byob-gold-deep: {{ section.settings.gold_deep }};
+    --byob-gold: {{ section.settings.gold }};
+    --byob-gold-light: {{ section.settings.gold_light }};
+    --byob-butter: {{ section.settings.butter }};
+    --byob-butter-soft: {{ section.settings.butter_soft }};
+    --byob-cream: {{ section.settings.cream }};
+    --byob-page: {{ section.settings.page_background }};
+    --byob-rule: {{ section.settings.rule_color }};
+    --byob-rule-soft: {{ section.settings.rule_soft_color }};
+    --byob-ink: {{ section.settings.ink }};
+    --byob-body: {{ section.settings.body_color }};
+    --byob-muted: {{ section.settings.muted_color }};
+    --byob-green: {{ section.settings.success_color }};
+    --byob-green-bg: {{ section.settings.success_background }};
+    --byob-amber-bg: {{ section.settings.warning_background }};
+    --byob-amber: {{ section.settings.warning_color }};
+    --byob-font: quasimoda, sans-serif;
+    --byob-radius: {{ section.settings.corner_radius }}px;
+    --byob-radius-sm: {{ section.settings.corner_radius | minus: 4 }}px;
+    --byob-shadow: 0 1px 2px rgba(23,22,26,.05), 0 8px 18px rgba(23,22,26,.07);
+    --byob-sticky-top: {{ section.settings.sticky_offset }}px;
+    --byob-hero-ratio: {{ section.settings.hero_ratio | default: '1 / 1' }};
+    --byob-save-text: {{ section.settings.save_text_color | default: '#000000' }};
+    background: var(--byob-page);
+  }
+
+  .byob *,
+  .byob *::before,
+  .byob *::after { box-sizing: border-box; }
+
+  .byob *:not(.byob__heading):not(.byob__panel-title):not(.byob__range-name):not(.byob__faq-q) {
+    font-family: var(--byob-font);
+  }
+
+  .byob :where(p) { margin: 0; }
+  .byob :where(ul) { margin: 0; padding: 0; list-style: none; }
+  .byob :where(button) { font-family: inherit; cursor: pointer; }
+  .byob :where(img) { max-width: 100%; display: block; }
+
+  .byob__wrap {
+    max-width: 1700px;
+    margin-inline: auto;
+    padding-inline: 60px;
+  }
+
+  .byob__eyebrow {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--byob-gold-deep);
+  }
+
+  .byob__heading {
+    margin: 0;
+    font-size: 38px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    overflow-wrap: break-word;
+    color: var(--byob-ink);
+  }
+
+  .byob__lede,
+  .byob__lede p {
+    margin: 0;
+    font-size: 17px !important;
+    line-height: 1.6;
+    color: var(--byob-body);
+  }
+
+  .byob__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 36px;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    text-decoration: none;
+    line-height: 1.2;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .byob__btn:hover { transform: translateY(-1px); opacity: 0.93; }
+
+  .byob__btn-text {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: inherit;
+  }
+
+  .byob__btn--primary {
+    background: var(--byob-butter);
+    color: var(--byob-ink);
+    border-color: var(--byob-butter);
+  }
+
+  .byob__btn--dark {
+    background: var(--byob-ink);
+    color: #ffffff;
+    border-color: var(--byob-ink);
+  }
+
+  .byob__btn--full { width: 100%; }
+
+  .byob__btn[aria-disabled="true"] {
+    background: #e9e4dc;
+    border-color: #e9e4dc;
+    color: #9d968c;
+    pointer-events: none;
+    transform: none;
+  }
+
+  .byob__textlink {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--byob-body);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--byob-gold-light);
+  }
+
+  .byob__hero { background: var(--byob-cream); }
+
+  .byob__hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+    gap: 60px;
+    align-items: center;
+    padding-block: 72px;
+  }
+
+  .byob__hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    min-width: 0;
+  }
+
+  .byob__hero .byob__heading { font-size: 56px; line-height: 1.05; }
+
+  .byob__save {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 9px;
+    padding: 11px 20px;
+    border-radius: 999px;
+    background: #000000;
+    color: #ffffff;
+  }
+
+  .byob .byob__save-strong {
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .byob .byob__save-note {
+    font-size: 14px;
+    color: #ffffff;
+  }
+
+  .byob__hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .byob__facts { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+  .byob__fact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--byob-muted);
+  }
+
+  .byob__fact svg { width: 15px; height: 15px; color: var(--byob-gold-deep); flex: 0 0 auto; }
+
+  .byob__hero-media {
+    min-width: 0;
+    width: 100%;
+    display: grid;
+    gap: 14px;
+  }
+
+  .byob__hero-media--1 { grid-template-columns: minmax(0, 1fr); }
+  .byob__hero-media--2 { grid-template-columns: 1.55fr 1fr; }
+  .byob__hero-media--3 { grid-template-columns: 1.55fr 1fr; grid-template-rows: 1fr 1fr; }
+
+  .byob__heading-br { display: inline; }
+
+  .byob__hero-img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    border-radius: var(--byob-radius);
+  }
+
+  .byob__hero-img--main {
+    height: auto;
+    aspect-ratio: var(--byob-hero-ratio, 1 / 1);
+  }
+
+  .byob__hero-img--sub {
+    height: 100%;
+    min-height: 0;
+    border-radius: var(--byob-radius-sm);
+  }
+
+  .byob__hero-media--3 .byob__hero-img--main {
+    grid-row: span 2;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .byob__hero-media--3 .byob__hero-img--sub {
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .byob__strip { background: #ffffff; border-block: 1px solid var(--byob-rule-soft); }
+
+  .byob__strip-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding-block: 22px;
+    flex-wrap: wrap;
+  }
+
+  .byob__strip-item { display: flex; align-items: center; gap: 11px; }
+
+  .byob__strip-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--byob-gold-light) 0%, var(--byob-gold) 100%);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    flex: 0 0 auto;
+  }
+
+  .byob__strip-text { font-size: 15px; font-weight: 500; color: var(--byob-ink); white-space: nowrap; }
+  .byob__strip-arrow { width: 18px; height: 18px; color: var(--byob-gold-light); flex: 0 0 auto; }
+
+  .byob__builder { padding-block: 56px 100px; }
+
+  .byob__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 362px;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .byob__col { min-width: 0; }
+
+  .byob__panel {
+    background: #ffffff;
+    border: 1px solid var(--byob-rule-soft);
+    border-radius: var(--byob-radius);
+    padding: 28px;
+    margin-bottom: 18px;
+  }
+
+  .byob__panel-head { display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap; }
+
+  .byob__panel-step {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--byob-gold-deep);
+  }
+
+  .byob__panel-title {
+    margin: 0;
+    font-size: 27px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--byob-ink);
+  }
+
+  .byob__panel-hint {
+    font-size: 15px;
+    color: var(--byob-muted);
+    margin-top: 6px;
+    margin-bottom: 30px;
+  }
+
+  .byob__sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+
+  .byob__size {
+    position: relative;
+    text-align: left;
+    padding: 20px;
+    border-radius: var(--byob-radius-sm);
+    border: 1.5px solid var(--byob-rule);
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .byob__size:hover { border-color: var(--byob-gold-light); }
+  .byob__size[aria-pressed="true"] { border-color: var(--byob-gold-deep); background: var(--byob-cream); }
+
+  .byob__size-tag {
+    position: absolute;
+    top: -10px;
+    left: 16px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--byob-ink);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .byob__size-count { font-size: 32px; font-weight: 700; color: var(--byob-ink); line-height: 1.05; }
+  .byob__size-label { font-size: 13px; color: var(--byob-muted); }
+  .byob__size-rrp { margin-top: 9px; font-size: 14px; color: var(--byob-muted); }
+  .byob__size-from { font-size: 15px; font-weight: 700; color: var(--byob-ink); }
+  .byob__size-save { font-style: normal; color: var(--byob-green); }
+  .byob__size-basis { margin-top: 5px; font-size: 11px; line-height: 1.35; color: var(--byob-muted); }
+
+  .byob__pricing-note { margin-top: 14px; font-size: 13px; color: var(--byob-muted); line-height: 1.5; }
+
+  .byob__filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+
+  .byob__filter {
+    padding: 10px 17px;
+    border-radius: 999px;
+    border: 1px solid var(--byob-rule);
+    background: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--byob-body);
+    transition: all 0.15s ease;
+  }
+
+  .byob__filter:hover { border-color: var(--byob-gold-light); }
+  .byob__filter[aria-pressed="true"] { background: var(--byob-ink); border-color: var(--byob-ink); color: #ffffff; }
+  .byob__filter-n { opacity: 0.55; margin-left: 5px; font-size: 12px; }
+
+  /* Sits in the flow above the grid by default. The sticky right hand
+     summary already carries the running count and total on desktop, and
+     the bottom bar does the same job on mobile. */
+  .byob__tracker {
+    position: static;
+    background: #ffffff;
+    border: 1px solid var(--byob-rule-soft);
+    border-radius: var(--byob-radius-sm);
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+
+  .byob--tracker-sticky .byob__tracker {
+    position: sticky;
+    top: var(--byob-sticky-top);
+    z-index: 20;
+    box-shadow: 0 1px 2px rgba(23,22,26,.05), 0 4px 10px rgba(23,22,26,.05);
+  }
+
+  .byob__tracker-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 9px;
+  }
+
+  .byob__tracker-count { font-size: 15px; font-weight: 700; color: var(--byob-ink); }
+  .byob__tracker-count em { font-style: normal; color: var(--byob-gold-deep); }
+  .byob__tracker-money { font-size: 15px; font-weight: 700; color: var(--byob-ink); }
+  .byob__tracker-money small { font-weight: 500; color: var(--byob-muted); font-size: 13px; }
+
+  .byob__track { height: 7px; border-radius: 999px; background: var(--byob-rule-soft); overflow: hidden; }
+
+  .byob__track-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--byob-gold-light), var(--byob-gold));
+    transition: width 0.25s ease;
+  }
+
+  .byob__track-fill.is-full { background: linear-gradient(90deg, #5aa877, var(--byob-green)); }
+  .byob__track-fill.is-over { background: linear-gradient(90deg, #e2a04b, #b8521f); }
+
+  .byob__notice {
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    padding: 13px 15px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+
+  .byob__notice svg { flex: 0 0 auto; width: 17px; height: 17px; margin-top: 2px; }
+  .byob__notice--warn { background: var(--byob-amber-bg); color: var(--byob-amber); }
+  .byob__notice--ok { background: var(--byob-green-bg); color: var(--byob-green); }
+
+  .byob__notice-cta {
+    margin-left: auto;
+    flex: 0 0 auto;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    background: none;
+    border: 0;
+    color: inherit;
+    font-size: 13px;
+    padding: 0;
+  }
+
+  .byob__flavours { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+
+  .byob__flavour {
+    display: flex;
+    flex-direction: column;
+    border: 1.5px solid var(--byob-rule-soft);
+    border-radius: var(--byob-radius-sm);
+    overflow: hidden;
+    background: #ffffff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .byob__flavour.is-chosen {
+    border-color: var(--byob-gold-deep);
+    box-shadow: 0 0 0 3px rgba(169, 118, 47, 0.1);
+  }
+
+  .byob__flavour.is-clickable { cursor: pointer; }
+
+  .byob__flavour.is-clickable:hover { border-color: var(--byob-gold-light); }
+
+  .byob__flavour.is-clickable:hover .byob__step-btn--add {
+    background: var(--byob-gold-light);
+    border-color: var(--byob-gold-light);
+  }
+
+  .byob__flavour-media {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: var(--byob-cream);
+    overflow: hidden;
+  }
+
+  .byob__flavour-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .byob__flavour-ph {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 38%;
+    max-width: 72px;
+    opacity: 0.22;
+    color: var(--byob-gold-deep);
+  }
+
+  .byob__flavour-range {
+    position: absolute;
+    top: 11px;
+    left: 11px;
+    z-index: 2;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--byob-gold-deep);
+  }
+
+  .byob__flavour-badge {
+    position: absolute;
+    top: 11px;
+    right: 11px;
+    z-index: 2;
+    min-width: 28px;
+    height: 28px;
+    padding-inline: 8px;
+    border-radius: 999px;
+    background: var(--byob-gold-deep);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .byob__flavour.is-chosen .byob__flavour-badge { display: inline-flex; }
+
+  .byob__flavour-info {
+    padding: 15px 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1 1 auto;
+  }
+
+  .byob__flavour-name { font-size: 19px; font-weight: 700; color: var(--byob-ink); line-height: 1.2; }
+  .byob__flavour-spec { font-size: 13px; color: var(--byob-muted); }
+  .byob__flavour-price { margin-top: 7px; font-size: 14px; font-weight: 700; color: var(--byob-ink); }
+  .byob__flavour-sold { margin-top: 7px; font-size: 13px; font-weight: 700; color: var(--byob-muted); }
+
+  .byob__stepper { display: flex; align-items: center; gap: 10px; padding: 14px 16px 16px; }
+
+  .byob__step-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid var(--byob-rule);
+    background: #ffffff;
+    color: var(--byob-ink);
+    font-size: 21px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    transition: all 0.15s ease;
+  }
+
+  .byob__step-btn:hover:not([disabled]) { border-color: var(--byob-gold-deep); background: var(--byob-cream); }
+  .byob__step-btn[disabled] { opacity: 0.3; cursor: not-allowed; }
+  .byob__step-btn--add { background: var(--byob-butter); border-color: var(--byob-butter); }
+
+  .byob__step-value { flex: 1 1 auto; text-align: center; font-size: 17px; font-weight: 700; color: var(--byob-ink); }
+
+  .byob__step-add {
+    flex: 1 1 auto;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--byob-muted);
+  }
+
+  .byob__freqs { display: flex; flex-direction: column; gap: 11px; }
+
+  .byob__freq {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    text-align: left;
+    padding: 18px 20px;
+    border-radius: var(--byob-radius-sm);
+    border: 1.5px solid var(--byob-rule);
+    background: #ffffff;
+    transition: all 0.15s ease;
+  }
+
+  .byob__freq:hover { border-color: var(--byob-gold-light); }
+  .byob__freq[aria-pressed="true"] { border-color: var(--byob-gold-deep); background: var(--byob-cream); }
+
+  .byob__freq-radio {
+    flex: 0 0 auto;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    border: 1.5px solid var(--byob-rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .byob__freq[aria-pressed="true"] .byob__freq-radio { border-color: var(--byob-gold-deep); }
+
+  .byob__freq[aria-pressed="true"] .byob__freq-radio::after {
+    content: "";
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--byob-gold-deep);
+  }
+
+  .byob__freq-text { flex: 1 1 auto; min-width: 0; }
+  .byob__freq-title { display: block; font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--byob-ink); }
+  .byob__freq-sub { display: block; margin-top: 3px; font-size: 14px; line-height: 1.4; color: var(--byob-muted); }
+  .byob__freq-right { flex: 0 0 auto; text-align: right; }
+
+  .byob__freq-off {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--byob-butter-soft);
+    color: var(--byob-amber);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .byob__freq-total { display: block; margin-top: 6px; font-size: 15px; font-weight: 700; color: var(--byob-ink); }
+  .byob__freq-total small { display: block; font-size: 12px; font-weight: 500; color: var(--byob-muted); }
+
+  .byob__summary { position: sticky; top: var(--byob-sticky-top); }
+
+  .byob__summary-card {
+    background: #ffffff;
+    border: 1px solid var(--byob-rule-soft);
+    border-radius: var(--byob-radius);
+    overflow: hidden;
+    box-shadow: var(--byob-shadow);
+  }
+
+  .byob__summary-top { padding: 20px 22px; background: var(--byob-cream); border-bottom: 1px solid var(--byob-rule-soft); }
+  .byob__summary-title { font-size: 21px; font-weight: 700; color: var(--byob-ink); }
+  .byob__summary-sub { font-size: 13px; color: var(--byob-muted); margin-top: 2px; }
+  .byob__summary-body { padding: 20px 22px; }
+  .byob__summary-empty { font-size: 14px; color: var(--byob-muted); }
+
+  .byob__summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+    max-height: 210px;
+    overflow-y: auto;
+  }
+
+  .byob__summary-item { display: flex; align-items: center; gap: 11px; font-size: 14px; }
+
+  .byob__summary-thumb {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--byob-cream);
+  }
+
+  .byob__summary-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .byob__summary-name { flex: 1 1 auto; min-width: 0; color: var(--byob-ink); font-weight: 500; }
+  .byob__summary-range { color: var(--byob-muted); font-weight: 400; }
+  .byob__summary-qty { flex: 0 0 auto; color: var(--byob-muted); font-weight: 700; }
+
+  .byob__summary-rows {
+    border-top: 1px solid var(--byob-rule-soft);
+    padding-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .byob__summary-row { display: flex; justify-content: space-between; gap: 14px; font-size: 14px; }
+  .byob__summary-row--save { color: var(--byob-green); font-weight: 700; }
+
+  .byob__summary-row--total {
+    border-top: 1px solid var(--byob-rule-soft);
+    margin-top: 6px;
+    padding-top: 13px;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--byob-ink);
+  }
+
+  .byob__summary-row--total small {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--byob-muted);
+    text-align: right;
+  }
+
+  .byob__summary-cta { margin-top: 18px; }
+  .byob__summary-todo { margin-top: 11px; font-size: 13px; color: var(--byob-muted); text-align: center; line-height: 1.5; }
+
+  .byob__promises {
+    margin-top: 16px;
+    padding-top: 15px;
+    border-top: 1px solid var(--byob-rule-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .byob__promise {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: var(--byob-muted);
+    line-height: 1.45;
+  }
+
+  .byob__promise svg { flex: 0 0 auto; width: 15px; height: 15px; margin-top: 2px; color: var(--byob-gold-deep); }
+
+  .byob__bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 55;
+    display: none;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px calc(11px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--byob-rule);
+    transform: translateY(110%);
+    transition: transform 0.25s ease;
+  }
+
+  .byob__bar.is-visible { transform: translateY(0); }
+  .byob__bar-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .byob__bar-main { font-size: 14px; font-weight: 700; color: var(--byob-ink); line-height: 1.25; }
+
+  .byob__bar-sub {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-size: 12px;
+    color: var(--byob-muted);
+    line-height: 1.3;
+  }
+
+  .byob__bar-review {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--byob-gold-deep);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .byob__bar .byob__btn { flex: 0 0 auto; padding: 14px 20px; }
+  .byob__bar .byob__btn-text { font-size: 11px; white-space: nowrap; }
+
+  .byob__sheet-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 74;
+    background: rgba(23, 22, 26, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .byob__sheet-overlay.is-open { opacity: 1; pointer-events: auto; }
+
+  .byob__sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 75;
+    max-height: 78vh;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: 20px 20px 0 0;
+    transform: translateY(104%);
+    transition: transform 0.28s ease;
+  }
+
+  .byob__sheet.is-open { transform: translateY(0); }
+
+  .byob__sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 20px 14px;
+    border-bottom: 1px solid var(--byob-rule-soft);
+  }
+
+  .byob__sheet-title { font-size: 21px; font-weight: 700; color: var(--byob-ink); }
+  .byob__sheet-sub { font-size: 13px; color: var(--byob-muted); }
+  .byob__sheet-body { flex: 1 1 auto; overflow-y: auto; padding: 16px 20px; }
+
+  .byob__sheet-foot {
+    padding: 14px 20px calc(16px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--byob-rule-soft);
+    background: var(--byob-cream);
+  }
+
+  .byob__sheet-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--byob-rule-soft);
+  }
+
+  .byob__sheet-row:last-child { border-bottom: 0; }
+
+  .byob__sheet-thumb {
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--byob-cream);
+  }
+
+  .byob__sheet-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .byob__sheet-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .byob__sheet-name { display: block; font-size: 15px; font-weight: 700; color: var(--byob-ink); line-height: 1.25; }
+  .byob__sheet-meta { display: block; font-size: 12px; color: var(--byob-muted); line-height: 1.3; }
+  .byob__sheet-ctrl { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+
+  .byob__sheet-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid var(--byob-rule);
+    background: #ffffff;
+    font-size: 18px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .byob__sheet-btn[disabled] { opacity: 0.3; }
+  .byob__sheet-qty { min-width: 22px; text-align: center; font-size: 15px; font-weight: 700; color: var(--byob-ink); }
+  .byob__close { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--byob-rule); background: #ffffff; display: flex; align-items: center; justify-content: center; }
+
+  .byob__section { padding-block: 76px; }
+  .byob__section--cream { background: var(--byob-cream); }
+  .byob__section-head { display: flex; flex-direction: column; gap: 13px; margin-bottom: 36px; max-width: 60ch; }
+
+  .byob__ranges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+
+  .byob__range {
+    border: 1px solid var(--byob-rule-soft);
+    border-radius: var(--byob-radius);
+    overflow: hidden;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .byob__range-media {
+    position: relative;
+    aspect-ratio: 5 / 4;
+    background: var(--byob-cream);
+    overflow: hidden;
+  }
+
+  .byob__range-media img,
+  .byob__range-media svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .byob__range-body {
+    padding: 22px 24px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex: 1 1 auto;
+  }
+
+  .byob__range-name { margin: 0; font-size: 23px; line-height: 1.2; letter-spacing: -0.01em; color: var(--byob-ink); }
+  .byob__range-text, .byob__range-text p { margin: 0; font-size: 15px !important; line-height: 1.6; color: var(--byob-body); }
+  .byob__range-specs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+
+  .byob__range-spec {
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--byob-cream);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--byob-gold-deep);
+  }
+
+  .byob__range-link { margin-top: auto; padding-top: 14px; }
+
+  .byob__range-link button {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--byob-gold-deep);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .byob__range-link svg { width: 15px; height: 15px; }
+
+  .byob__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+
+  .byob__card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 24px;
+    border-radius: var(--byob-radius);
+    background: #ffffff;
+    border: 1px solid var(--byob-rule-soft);
+  }
+
+  .byob__card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--byob-butter-soft);
+    color: var(--byob-gold-deep);
+    overflow: hidden;
+  }
+
+  .byob__card-icon img { width: 20px; height: 20px; object-fit: contain; }
+  .byob__card-icon svg { width: 20px; height: 20px; }
+  .byob__card-title { font-size: 18px; font-weight: 700; color: var(--byob-ink); line-height: 1.3; }
+  .byob__card-text, .byob__card-text p { margin: 0; font-size: 14px !important; line-height: 1.55; color: var(--byob-body); }
+
+  .byob__carer {
+    margin-top: 20px;
+    padding: 24px 26px;
+    border-radius: var(--byob-radius);
+    background: var(--byob-butter-soft);
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+
+  .byob__carer svg { flex: 0 0 auto; width: 25px; height: 25px; color: var(--byob-amber); margin-top: 2px; }
+  .byob__carer-title { font-size: 19px; font-weight: 700; color: var(--byob-ink); margin-bottom: 6px; }
+  .byob__carer-text, .byob__carer-text p { margin: 0; font-size: 15px !important; line-height: 1.6; color: #5c4620; }
+  .byob__carer-text a { color: var(--byob-amber); font-weight: 700; }
+
+  .byob__section--center .byob__section-head { align-items: center; text-align: center; margin-inline: auto; }
+  .byob__section--center .byob__faqs { margin-inline: auto; }
+
+  .byob__faqs { display: flex; flex-direction: column; gap: 9px; max-width: 880px; width: 100%; }
+
+  .byob__faq {
+    border: 1px solid var(--byob-rule-soft);
+    border-radius: var(--byob-radius-sm);
+    background: #ffffff;
+    overflow: hidden;
+  }
+
+  .byob__faq-q {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    text-align: left;
+    padding: 19px 22px;
+    background: none;
+    border: 0;
+    font-family: var(--byob-font);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    line-height: 1.35;
+    color: var(--byob-ink);
+  }
+
+  .byob__faq-icon { flex: 0 0 auto; width: 19px; height: 19px; color: var(--byob-gold-deep); transition: transform 0.2s ease; }
+  .byob__faq.is-open .byob__faq-icon { transform: rotate(45deg); }
+  .byob__faq-a { padding: 0 22px 20px; font-size: 15px; display: none; }
+  .byob__faq.is-open .byob__faq-a { display: block; }
+  .byob__faq-a p { margin: 0 0 10px; font-size: 15px !important; line-height: 1.6; color: var(--byob-body); }
+  .byob__faq-a p:last-child { margin-bottom: 0; }
+
+  .byob__toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    z-index: 95;
+    transform: translate(-50%, 160%);
+    background: var(--byob-ink);
+    color: #ffffff;
+    padding: 14px 24px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    max-width: calc(100% - 40px);
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+
+  .byob__toast.is-visible { transform: translate(-50%, 0); }
+
+  .byob__setup {
+    margin: 0 auto;
+    max-width: 760px;
+    padding: 28px;
+    border-radius: var(--byob-radius);
+    border: 1px dashed var(--byob-gold);
+    background: var(--byob-cream);
+    color: var(--byob-ink);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .byob__setup strong { display: block; margin-bottom: 8px; font-size: 17px; }
+  .byob__setup ol { margin: 10px 0 0; padding-left: 20px; }
+  .byob__setup li { margin-bottom: 6px; }
+
+  @media screen and (max-width: 1700px) {
+    .byob__wrap { padding-inline: 48px; }
+    .byob__hero .byob__heading { font-size: 48px; }
+    .byob__heading { font-size: 35px; }
+  }
+
+  @media screen and (max-width: 1400px) {
+    .byob__hero .byob__heading { font-size: 42px; }
+    .byob__heading { font-size: 31px; }
+    .byob__lede, .byob__lede p { font-size: 15px !important; }
+    .byob__layout { grid-template-columns: minmax(0, 1fr) 330px; gap: 28px; }
+  }
+
+  @media screen and (max-width: 1350px) {
+    .byob__wrap { padding-inline: 36px; }
+    .byob__hero .byob__heading { font-size: 38px; }
+    .byob__heading { font-size: 28px; }
+    .byob__lede, .byob__lede p { font-size: 14px !important; }
+    .byob__flavours { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .byob__ranges { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .byob__range { flex-direction: row; align-items: stretch; }
+
+    .byob__range-media {
+      flex: 0 0 30%;
+      max-width: 260px;
+      aspect-ratio: 1 / 1;
+      align-self: center;
+    }
+
+    .byob__range-body {
+      justify-content: center;
+      padding: 24px 28px;
+      gap: 8px;
+    }
+
+    .byob__range-link { margin-top: 6px; padding-top: 6px; }
+  }
+
+  @media screen and (max-width: 1110px) {
+    .byob__hero-inner { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 44px 52px; }
+    .byob__hero-media { order: -1; }
+    .byob__hero .byob__heading { font-size: 34px; }
+    .byob__lede, .byob__lede p { font-size: 16px !important; }
+    .byob__layout { grid-template-columns: minmax(0, 1fr); }
+    .byob__summary { position: static; }
+    .byob__summary-card { box-shadow: none; }
+    .byob__bar { display: flex; }
+    .byob__builder { padding-bottom: 120px; }
+    .byob__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .byob--tracker-sticky .byob__tracker { position: static; box-shadow: none; }
+  }
+
+  @media screen and (max-width: 768px) {
+    .byob__wrap { padding-inline: 24px; }
+    .byob__section { padding-block: 40px; }
+    .byob__section-head { margin-bottom: 22px; }
+    .byob__eyebrow { font-size: 12px; letter-spacing: 0.1em; }
+    .byob__heading { font-size: 28px; }
+
+    .byob__hero-inner { padding-block: 0 40px; gap: 24px; }
+    .byob__hero-media,
+    .byob__hero-media--1,
+    .byob__hero-media--2,
+    .byob__hero-media--3 {
+      margin-inline: -24px;
+      width: calc(100% + 48px);
+      max-width: none;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+      gap: 0;
+    }
+    .byob .byob__hero-img--sub { display: none; }
+    .byob__hero-media--3 .byob__hero-img--main { grid-row: auto; }
+    .byob__hero-img--main {
+      aspect-ratio: var(--byob-hero-ratio-mobile, 16 / 10);
+      max-height: 280px;
+      border-radius: 0;
+    }
+    .byob__hero-content {
+      gap: 14px;
+      align-items: center;
+      text-align: center;
+    }
+    .byob__facts { justify-content: center; }
+    .byob__section-head {
+      align-items: center;
+      text-align: center;
+      margin-inline: auto;
+    }
+    .byob__hero .byob__heading { font-size: 32px; line-height: 1.1; }
+    .byob__lede, .byob__lede p { font-size: 15px !important; line-height: 1.55; }
+    .byob .byob__facts { display: none; }
+    .byob__hero-actions { width: 100%; flex-direction: column; align-items: stretch; gap: 14px; }
+    .byob__hero-actions .byob__btn { width: 100%; }
+    .byob__fact { font-size: 13px; }
+
+    .byob__strip-inner {
+      padding-block: 16px;
+      gap: 7px;
+      justify-content: flex-start;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      scrollbar-width: none;
+    }
+    .byob__strip-inner::-webkit-scrollbar { display: none; }
+    .byob__strip-text { font-size: 13px; }
+    .byob__strip-num { width: 22px; height: 22px; font-size: 11px; }
+    .byob__strip-arrow { width: 14px; height: 14px; }
+
+    .byob__builder { padding-block: 36px 88px; }
+    .byob__panel { padding: 18px; border-radius: var(--byob-radius-sm); margin-bottom: 14px; }
+    .byob__panel-title { font-size: 22px; }
+    .byob__panel-hint { font-size: 14px; margin-bottom: 26px; }
+
+    .byob__sizes { grid-template-columns: minmax(0, 1fr); gap: 28px 10px; }
+    .byob__size { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 4px 14px; padding: 16px; }
+    .byob__size-count { font-size: 26px; }
+    .byob__size-label { flex: 1 1 auto; }
+    .byob__size-rrp { margin-top: 0; width: 100%; font-size: 13px; }
+    .byob__size-basis { width: 100%; margin-top: 2px; }
+
+    .byob__flavours { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .byob__flavour-media { aspect-ratio: 4 / 3; }
+    .byob__flavour-info { padding: 11px 11px 0; gap: 1px; }
+    .byob__flavour-name { font-size: 15px; }
+    .byob__flavour-spec { font-size: 11px; }
+    .byob__flavour-price { font-size: 13px; margin-top: 4px; }
+    .byob__flavour-range { font-size: 9px; padding: 4px 8px; top: 8px; left: 8px; }
+    .byob__flavour-badge { min-width: 24px; height: 24px; font-size: 12px; top: 8px; right: 8px; }
+    .byob__stepper { padding: 9px 10px 10px; gap: 6px; }
+    .byob__step-btn { width: 34px; height: 34px; font-size: 18px; }
+    .byob__step-value { font-size: 15px; }
+    .byob__step-add { font-size: 10px; letter-spacing: 0.04em; }
+    .byob__tracker { padding: 11px 12px; margin-bottom: 14px; }
+    .byob__tracker-row { margin-bottom: 8px; gap: 8px; }
+    .byob__tracker-count, .byob__tracker-money { font-size: 13px; }
+    .byob__tracker-money small { font-size: 11px; }
+    .byob__filters { gap: 6px; margin-bottom: 14px; }
+    .byob__filter { padding: 6px 11px; font-size: 12px; }
+    .byob__filter-n { font-size: 11px; margin-left: 4px; }
+    .byob__bar-main { font-size: 13px; line-height: 1.3; }
+    .byob__bar-sub { font-size: 11px; gap: 2px 8px; }
+    .byob__bar-review { font-size: 11px; }
+    .byob__bar {
+      gap: 12px;
+      align-items: center;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    }
+    .byob__bar-text { gap: 1px; }
+    .byob__bar .byob__btn { padding: 12px 15px; max-width: 46vw; }
+    .byob__bar .byob__btn-text { font-size: 10px; letter-spacing: 0.05em; }
+    .byob__notice { padding: 11px 12px; font-size: 13px; margin-bottom: 14px; gap: 9px; }
+    .byob__summary-top { padding: 16px 18px; }
+    .byob__summary-body { padding: 16px 18px; }
+    .byob__faq-q { font-size: 15px; }
+
+    .byob__freq { padding: 15px; gap: 12px; }
+    .byob__freq-title { font-size: 16px; }
+    .byob__freq-sub { font-size: 13px; }
+
+    .byob__ranges { gap: 14px; }
+    .byob__range { flex-direction: column; }
+    .byob__range-media {
+      flex: none;
+      aspect-ratio: 16 / 10;
+      align-self: stretch;
+      max-width: none;
+      width: 100%;
+    }
+    .byob__range-body { padding: 18px 20px 22px; justify-content: flex-start; }
+    .byob__range-name { font-size: 21px; }
+
+    .byob__cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .byob__card { padding: 20px; }
+    .byob__carer { flex-direction: column; gap: 12px; padding: 20px; }
+    .byob__faq-q { font-size: 17px; padding: 16px 18px; }
+    .byob__faq-a { padding: 0 18px 18px; }
+  }
+
+  @media screen and (max-width: 450px) {
+    .byob__wrap { padding-inline: 18px; }
+    .byob__hero-media {
+      margin-inline: -18px;
+      width: calc(100% + 36px);
+    }
+    .byob__eyebrow { font-size: 11px; }
+    .byob__flavours { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .byob__flavour-media { aspect-ratio: 1 / 1; }
+    .byob__flavour-name { font-size: 14px; }
+    .byob__step-btn { width: 32px; height: 32px; }
+    .byob__panel { padding: 15px; }
+    .byob__panel-title { font-size: 20px; }
+    .byob__bar { gap: 9px; padding-inline: 13px; }
+    .byob__bar .byob__btn { padding: 13px 15px; }
+    .byob__bar .byob__btn-text { font-size: 10px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .byob__btn,
+    .byob__track-fill,
+    .byob__bar,
+    .byob__sheet,
+    .byob__toast { transition: none; }
+  }
+</style>
+
+{%- liquid
+  assign flavour_blocks = section.blocks | where: 'type', 'flavour'
+  assign byob_product_count = 0
+  for block in range_blocks
+    if block.settings.products != blank
+      assign byob_product_count = byob_product_count | plus: block.settings.products.size
+    elsif block.settings.collection != blank
+      assign byob_product_count = byob_product_count | plus: block.settings.collection.products.size
+    endif
+  endfor
+  assign byob_demo = false
+  if byob_product_count == 0 and flavour_blocks.size > 0
+    assign byob_demo = true
+  endif
+-%}
+
+{%- capture byob_products -%}
+[
+{%- assign first_item = true -%}
+{%- if byob_demo -%}
+  {%- for block in flavour_blocks -%}
+    {%- assign range_key = block.settings.range_name | handle | prepend: 'range-' -%}
+    {%- assign demo_cents = block.settings.price | times: 100 | round -%}
+    {%- unless first_item -%},{%- endunless -%}
+    {%- assign first_item = false -%}
+    {
+      "id": {{ block.id | json }},
+      "handle": {{ block.settings.name | handle | json }},
+      "range": {{ range_key | json }},
+      "rangeName": {{ block.settings.range_name | json }},
+      "name": {{ block.settings.name | json }},
+      "spec": {{ block.settings.unit_label | json }},
+      "price": {{ demo_cents | json }},
+      "available": true,
+      "demo": true,
+      "image": {%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 500 | json }}{%- else -%}""{%- endif -%}
+    }
+  {%- endfor -%}
+{%- endif -%}
+{%- for block in range_blocks -%}
+  {%- assign range_key = block.settings.range_name | handle | prepend: 'range-' -%}
+  {%- if block.settings.products != blank -%}
+    {%- for product in block.settings.products limit: 50 -%}
+      {%- assign variant = product.selected_or_first_available_variant -%}
+      {%- if variant != blank -%}
+        {%- assign flavour_name = product.title -%}
+        {%- if section.settings.shorten_names -%}
+          {%- assign flavour_name = flavour_name | remove: block.settings.range_name -%}
+          {%- assign remove_tokens = section.settings.name_remove | split: ',' -%}
+          {%- for token in remove_tokens -%}
+            {%- assign tok = token | strip -%}
+            {%- if tok != blank -%}
+              {%- assign flavour_name = flavour_name | remove: tok -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- assign flavour_name = flavour_name | strip -%}
+          {%- if flavour_name == blank -%}
+            {%- assign flavour_name = product.title -%}
+          {%- endif -%}
+        {%- endif -%}
+        {%- unless first_item -%},{%- endunless -%}
+        {%- assign first_item = false -%}
+        {
+          "id": {{ variant.id | json }},
+          "handle": {{ product.handle | json }},
+          "range": {{ range_key | json }},
+          "rangeName": {{ block.settings.range_name | json }},
+          "name": {{ flavour_name | json }},
+          "spec": {{ block.settings.unit_label | json }},
+          "price": {{ variant.price | json }},
+          "available": {{ variant.available | json }},
+          "demo": false,
+          "image": {{ product.featured_image | image_url: width: 500 | json }}
+        }
+      {%- endif -%}
+    {%- endfor -%}
+  {%- elsif block.settings.collection != blank -%}
+    {%- for product in block.settings.collection.products limit: 50 -%}
+      {%- assign variant = product.selected_or_first_available_variant -%}
+      {%- if variant != blank -%}
+        {%- assign flavour_name = product.title -%}
+        {%- if section.settings.shorten_names -%}
+          {%- assign flavour_name = flavour_name | remove: block.settings.range_name -%}
+          {%- assign remove_tokens = section.settings.name_remove | split: ',' -%}
+          {%- for token in remove_tokens -%}
+            {%- assign tok = token | strip -%}
+            {%- if tok != blank -%}
+              {%- assign flavour_name = flavour_name | remove: tok -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- assign flavour_name = flavour_name | strip -%}
+          {%- if flavour_name == blank -%}
+            {%- assign flavour_name = product.title -%}
+          {%- endif -%}
+        {%- endif -%}
+        {%- unless first_item -%},{%- endunless -%}
+        {%- assign first_item = false -%}
+        {
+          "id": {{ variant.id | json }},
+          "handle": {{ product.handle | json }},
+          "range": {{ range_key | json }},
+          "rangeName": {{ block.settings.range_name | json }},
+          "name": {{ flavour_name | json }},
+          "spec": {{ block.settings.unit_label | json }},
+          "price": {{ variant.price | json }},
+          "available": {{ variant.available | json }},
+          "demo": false,
+          "image": {{ product.featured_image | image_url: width: 500 | json }}
+        }
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}
+]
+{%- endcapture -%}
+
+{%- capture byob_sizes -%}
+[
+{%- for block in size_blocks -%}
+  {%- unless forloop.first -%},{%- endunless -%}
+  { "tubs": {{ block.settings.tubs | json }}, "tag": {{ block.settings.tag | json }} }
+{%- endfor -%}
+]
+{%- endcapture -%}
+
+{%- capture byob_freqs -%}
+[
+{%- for block in freq_blocks -%}
+  {%- unless forloop.first -%},{%- endunless -%}
+  {
+    "id": {{ block.id | json }},
+    "title": {{ block.settings.title | json }},
+    "sub": {{ block.settings.subtitle | json }},
+    "discount": {{ block.settings.discount_percent | json }},
+    "sellingPlan": {{ block.settings.selling_plan_id | strip | json }}
+  }
+{%- endfor -%}
+]
+{%- endcapture -%}
+
+<section
+  class="byob byob--tracker-{{ section.settings.tracker_position | default: 'inline' }}"
+  id="byob-{{ section.id }}"
+  data-byob
+  data-currency="{{ cart.currency.iso_code }}"
+  data-cart-behaviour="{{ section.settings.cart_behaviour }}"
+  data-redirect-url="{{ section.settings.redirect_url | default: routes.cart_url }}"
+  data-cart-drawer-selector="{{ section.settings.cart_drawer_selector | escape }}"
+  data-cart-trigger-selector="{{ section.settings.cart_trigger_selector | escape }}"
+  data-cart-section-id="{{ section.settings.cart_section_id | default: 'cart-drawer' | escape }}"
+  data-cart-refresh-fn="{{ section.settings.cart_refresh_fn | default: 'get_cart_details' | escape }}"
+>
+  <script type="application/json" data-byob-products>{{ byob_products }}</script>
+  <script type="application/json" data-byob-sizes>{{ byob_sizes }}</script>
+  <script type="application/json" data-byob-freqs>{{ byob_freqs }}</script>
+
+  {%- comment -%} Hero {%- endcomment -%}
+  <div class="byob__hero">
+    <div class="byob__wrap byob__hero-inner">
+      <div class="byob__hero-content">
+        {%- if section.settings.save_label != blank -%}
+          <p class="byob__save">
+            <span class="byob__save-strong">{{ section.settings.save_label }}</span>
+            {%- if section.settings.save_note != blank -%}
+              <span class="byob__save-note">{{ section.settings.save_note }}</span>
+            {%- endif -%}
+          </p>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h1 class="byob__heading">
+            {%- assign heading_lines = section.settings.heading | split: '|' -%}
+            {%- for line in heading_lines -%}
+              {{ line | strip }}
+              {%- unless forloop.last -%}<br class="byob__heading-br"> {%- endunless -%}
+            {%- endfor -%}
+          </h1>
+        {%- endif -%}
+
+        {%- if section.settings.hero_text != blank -%}
+          <div class="byob__lede">{{ section.settings.hero_text }}</div>
+        {%- endif -%}
+
+        <div class="byob__hero-actions">
+          <a class="byob__btn byob__btn--primary" href="#byob-builder-{{ section.id }}" data-byob-jump="panelSize">
+            <span class="byob__btn-text">{{ section.settings.cta_label | default: 'Build my box' }}</span>
+          </a>
+          {%- if section.settings.secondary_label != blank -%}
+            <a class="byob__textlink" href="#byob-steps-{{ section.id }}">{{ section.settings.secondary_label }}</a>
+          {%- endif -%}
+        </div>
+
+        {%- if promise_blocks.size > 0 -%}
+          <div class="byob__facts">
+            {%- for block in promise_blocks limit: 3 -%}
+              {%- if block.settings.short_label != blank -%}
+                <span class="byob__fact">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  {{ block.settings.short_label }}
+                </span>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- liquid
+        assign hero_count = 1
+        if section.settings.hero_image_two != blank
+          assign hero_count = hero_count | plus: 1
+        endif
+        if section.settings.hero_image_three != blank
+          assign hero_count = hero_count | plus: 1
+        endif
+      -%}
+      <div class="byob__hero-media byob__hero-media--{{ hero_count }}">
+        {%- if section.settings.hero_image != blank -%}
+          {{ section.settings.hero_image | image_url: width: 1400 | image_tag: class: 'byob__hero-img byob__hero-img--main', loading: 'eager', widths: '500, 700, 900, 1100, 1400', sizes: '(min-width: 1111px) 46vw, 100vw', alt: section.settings.hero_image.alt | default: section.settings.heading }}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'byob__hero-img byob__hero-img--main' }}
+        {%- endif -%}
+
+        {%- if section.settings.hero_image_two != blank -%}
+          {{ section.settings.hero_image_two | image_url: width: 700 | image_tag: class: 'byob__hero-img byob__hero-img--sub', loading: 'lazy', widths: '300, 500, 700', sizes: '(min-width: 1111px) 18vw, 100vw', alt: section.settings.hero_image_two.alt | default: '' }}
+        {%- endif -%}
+
+        {%- if section.settings.hero_image_three != blank -%}
+          {{ section.settings.hero_image_three | image_url: width: 700 | image_tag: class: 'byob__hero-img byob__hero-img--sub', loading: 'lazy', widths: '300, 500, 700', sizes: '(min-width: 1111px) 18vw, 100vw', alt: section.settings.hero_image_three.alt | default: '' }}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Three step strip {%- endcomment -%}
+  <div class="byob__strip" id="byob-steps-{{ section.id }}">
+    <div class="byob__wrap byob__strip-inner">
+      <span class="byob__strip-item">
+        <span class="byob__strip-num">1</span>
+        <span class="byob__strip-text">{{ section.settings.step_one | default: 'Pick a size' }}</span>
+      </span>
+      <svg class="byob__strip-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h15M14 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="byob__strip-item">
+        <span class="byob__strip-num">2</span>
+        <span class="byob__strip-text">{{ section.settings.step_two | default: 'Mix your flavours' }}</span>
+      </span>
+      <svg class="byob__strip-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h15M14 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="byob__strip-item">
+        <span class="byob__strip-num">3</span>
+        <span class="byob__strip-text">{{ section.settings.step_three | default: 'Choose delivery' }}</span>
+      </span>
+    </div>
+  </div>
+
+  {%- comment -%} Builder {%- endcomment -%}
+  <div class="byob__builder" id="byob-builder-{{ section.id }}">
+    <div class="byob__wrap">
+      {%- if size_blocks.size == 0 or freq_blocks.size == 0 or byob_product_count == 0 and flavour_blocks.size == 0 -%}
+        <div class="byob__setup">
+          <strong>Builder setup needed</strong>
+          This section needs its blocks configured before the builder will run. In the theme editor, add:
+          <ol>
+            <li>One <b>Box size</b> block per size (12, 15 and 20 tubs).</li>
+            <li>One <b>Delivery frequency</b> block per schedule, each with the matching Shopify Subscriptions selling plan ID.</li>
+            <li>Products for the box: either a <b>Range</b> block pointing at real products, or <b>Display flavour</b> blocks for a presentation.</li>
+          </ol>
+        </div>
+      {%- else -%}
+        {%- if byob_demo and request.design_mode -%}
+          <div class="byob__setup" style="margin-bottom: 20px;">
+            <strong>Display mode</strong>
+            The builder is running on <b>Display flavour</b> blocks, so the full flow works for a presentation without
+            touching the catalogue. Add to cart is disabled while in this mode. To go live, open each <b>Range</b> block
+            and choose real products or a collection, and the builder switches over automatically.
+          </div>
+        {%- endif -%}
+        <div class="byob__layout">
+          <div class="byob__col">
+
+            <div class="byob__panel" data-byob-panel="panelSize">
+              <div class="byob__panel-head">
+                <span class="byob__panel-step">{{ section.settings.step_one_label | default: 'Step 1' }}</span>
+                <h2 class="byob__panel-title">{{ section.settings.size_heading | default: 'Choose your box size' }}</h2>
+              </div>
+              {%- if section.settings.size_hint != blank -%}
+                <p class="byob__panel-hint">{{ section.settings.size_hint }}</p>
+              {%- endif -%}
+              <div class="byob__sizes" data-byob-sizes-grid></div>
+              {%- if section.settings.pricing_note != blank -%}
+                <p class="byob__pricing-note">{{ section.settings.pricing_note }}</p>
+              {%- endif -%}
+            </div>
+
+            <div class="byob__panel" data-byob-panel="panelFlavours">
+              <div class="byob__panel-head">
+                <span class="byob__panel-step">{{ section.settings.step_two_label | default: 'Step 2' }}</span>
+                <h2 class="byob__panel-title">{{ section.settings.flavour_heading | default: 'Mix your flavours' }}</h2>
+              </div>
+              {%- if section.settings.flavour_hint != blank -%}
+                <p class="byob__panel-hint">{{ section.settings.flavour_hint }}</p>
+              {%- endif -%}
+
+              <div class="byob__filters" data-byob-filters></div>
+
+              <div class="byob__tracker">
+                <div class="byob__tracker-row">
+                  <p class="byob__tracker-count" data-byob-count></p>
+                  <p class="byob__tracker-money" data-byob-money></p>
+                </div>
+                <div class="byob__track"><div class="byob__track-fill" data-byob-fill></div></div>
+              </div>
+
+              <div data-byob-notice></div>
+              <div class="byob__flavours" data-byob-grid></div>
+            </div>
+
+            <div class="byob__panel" data-byob-panel="panelDelivery">
+              <div class="byob__panel-head">
+                <span class="byob__panel-step">{{ section.settings.step_three_label | default: 'Step 3' }}</span>
+                <h2 class="byob__panel-title">{{ section.settings.delivery_heading | default: 'Choose your delivery' }}</h2>
+              </div>
+              {%- if section.settings.delivery_hint != blank -%}
+                <p class="byob__panel-hint">{{ section.settings.delivery_hint }}</p>
+              {%- endif -%}
+              <div class="byob__freqs" data-byob-freqs-grid></div>
+            </div>
+
+          </div>
+
+          <aside class="byob__summary">
+            <div class="byob__summary-card">
+              <div class="byob__summary-top">
+                <p class="byob__summary-title">{{ section.settings.summary_title | default: 'Your box' }}</p>
+                <p class="byob__summary-sub" data-byob-summary-sub></p>
+              </div>
+              <div class="byob__summary-body">
+                <div data-byob-summary-list></div>
+                <div class="byob__summary-rows" data-byob-summary-rows></div>
+                <div class="byob__summary-cta">
+                  <button class="byob__btn byob__btn--dark byob__btn--full" type="button" data-byob-add aria-disabled="true">
+                    <span class="byob__btn-text" data-byob-add-label>{{ section.settings.add_label | default: 'Add box to cart' }}</span>
+                  </button>
+                  <p class="byob__summary-todo" data-byob-todo></p>
+                </div>
+
+                {%- if promise_blocks.size > 0 -%}
+                  <div class="byob__promises">
+                    {%- for block in promise_blocks -%}
+                      {%- if block.settings.text != blank -%}
+                        <span class="byob__promise" {{ block.shopify_attributes }}>
+                          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          {{ block.settings.text }}
+                        </span>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          </aside>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- comment -%} Ranges {%- endcomment -%}
+  {%- if range_blocks.size > 0 -%}
+    <div class="byob__section">
+      <div class="byob__wrap">
+        <div class="byob__section-head">
+          {%- if section.settings.ranges_eyebrow != blank -%}
+            <p class="byob__eyebrow">{{ section.settings.ranges_eyebrow }}</p>
+          {%- endif -%}
+          {%- if section.settings.ranges_heading != blank -%}
+            <h2 class="byob__heading">{{ section.settings.ranges_heading }}</h2>
+          {%- endif -%}
+          {%- if section.settings.ranges_text != blank -%}
+            <div class="byob__lede">{{ section.settings.ranges_text }}</div>
+          {%- endif -%}
+        </div>
+
+        <div class="byob__ranges">
+          {%- for block in range_blocks -%}
+            <article class="byob__range" {{ block.shopify_attributes }}>
+              <div class="byob__range-media">
+                {%- liquid
+                  assign range_img = blank
+                  if block.settings.image != blank
+                    assign range_img = block.settings.image
+                  elsif block.settings.collection != blank and block.settings.collection.featured_image != blank
+                    assign range_img = block.settings.collection.featured_image
+                  elsif block.settings.products != blank
+                    for p in block.settings.products limit: 1
+                      assign range_img = p.featured_image
+                    endfor
+                  elsif block.settings.collection != blank
+                    for p in block.settings.collection.products limit: 1
+                      assign range_img = p.featured_image
+                    endfor
+                  endif
+                -%}
+                {%- if range_img != blank -%}
+                  {{ range_img | image_url: width: 800 | image_tag: loading: 'lazy', alt: block.settings.range_name }}
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: '' }}
+                {%- endif -%}
+              </div>
+              <div class="byob__range-body">
+                <h3 class="byob__range-name">{{ block.settings.range_name }}</h3>
+                {%- if block.settings.description != blank -%}
+                  <div class="byob__range-text">{{ block.settings.description }}</div>
+                {%- endif -%}
+                {%- if block.settings.specs != blank -%}
+                  <div class="byob__range-specs">
+                    {%- assign spec_items = block.settings.specs | split: ',' -%}
+                    {%- for spec in spec_items -%}
+                      <span class="byob__range-spec">{{ spec | strip }}</span>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+                {%- if block.settings.link_label != blank -%}
+                  <div class="byob__range-link">
+                    <button type="button" data-byob-range-jump="range-{{ block.settings.range_name | handle }}">
+                      {{ block.settings.link_label }}
+                      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h15M14 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                  </div>
+                {%- endif -%}
+              </div>
+            </article>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} Delivery reassurance {%- endcomment -%}
+  {%- assign info_blocks = section.blocks | where: 'type', 'info' -%}
+  {%- if info_blocks.size > 0 or section.settings.carer_text != blank -%}
+    <div class="byob__section byob__section--cream">
+      <div class="byob__wrap">
+        <div class="byob__section-head">
+          {%- if section.settings.info_eyebrow != blank -%}
+            <p class="byob__eyebrow">{{ section.settings.info_eyebrow }}</p>
+          {%- endif -%}
+          {%- if section.settings.info_heading != blank -%}
+            <h2 class="byob__heading">{{ section.settings.info_heading }}</h2>
+          {%- endif -%}
+        </div>
+
+        {%- if info_blocks.size > 0 -%}
+          <div class="byob__cards">
+            {%- for block in info_blocks -%}
+              <div class="byob__card" {{ block.shopify_attributes }}>
+                <span class="byob__card-icon">
+                  {%- if block.settings.icon != blank -%}
+                    <img src="{{ block.settings.icon | image_url: width: 80 }}" width="20" height="20" loading="lazy" alt="">
+                  {%- else -%}
+                    {%- case block.settings.icon_preset -%}
+                      {%- when 'snowflake' -%}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 2v20M4.2 7l15.6 10M19.8 7 4.2 17"/><path d="M12 5.5 9.5 3.2M12 5.5l2.5-2.3M12 18.5 9.5 20.8M12 18.5l2.5 2.3M6.6 9.3 3.4 9M6.6 9.3 5.6 6.2M17.4 14.7l3.2.3M17.4 14.7l1 3.1M17.4 9.3l3.2-.3M17.4 9.3l1-3.1M6.6 14.7l-3.2.3M6.6 14.7l-1 3.1"/></svg>
+                      {%- when 'clock' -%}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      {%- when 'swap' -%}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h13l-3.5-3.5M21 16H8l3.5 3.5"/></svg>
+                      {%- when 'heart' -%}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 1 0-7.4 7.4L12 21l8.8-8a5.2 5.2 0 0 0 0-7.4Z"/></svg>
+                      {%- when 'truck' -%}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 7h11v10H2zM13 10h4.5l3.5 3.5V17h-8z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+                      {%- when 'calendar' -%}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+                      {%- when 'shield' -%}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5.5c0 4.3-2.9 8.1-7 9.5-4.1-1.4-7-5.2-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg>
+                      {%- when 'leaf' -%}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20c0-8 5-14 16-15 0 10-5 15-12 15H4z"/><path d="M8 17c2.5-4 5.5-6.5 9-8"/></svg>
+                      {%- else -%}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+                    {%- endcase -%}
+                  {%- endif -%}
+                </span>
+                {%- if block.settings.title != blank -%}
+                  <p class="byob__card-title">{{ block.settings.title }}</p>
+                {%- endif -%}
+                {%- if block.settings.text != blank -%}
+                  <div class="byob__card-text">{{ block.settings.text }}</div>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.carer_text != blank -%}
+          <div class="byob__carer">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 1 0-7.4 7.4L12 21l8.8-8a5.2 5.2 0 0 0 0-7.4Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div>
+              {%- if section.settings.carer_title != blank -%}
+                <p class="byob__carer-title">{{ section.settings.carer_title }}</p>
+              {%- endif -%}
+              <div class="byob__carer-text">{{ section.settings.carer_text }}</div>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} FAQs {%- endcomment -%}
+  {%- if faq_blocks.size > 0 -%}
+    <div class="byob__section byob__section--{{ section.settings.faq_alignment }}">
+      <div class="byob__wrap">
+        <div class="byob__section-head">
+          {%- if section.settings.faq_eyebrow != blank -%}
+            <p class="byob__eyebrow">{{ section.settings.faq_eyebrow }}</p>
+          {%- endif -%}
+          {%- if section.settings.faq_heading != blank -%}
+            <h2 class="byob__heading">{{ section.settings.faq_heading }}</h2>
+          {%- endif -%}
+        </div>
+
+        <div class="byob__faqs" data-byob-faqs>
+          {%- for block in faq_blocks -%}
+            <div class="byob__faq" {{ block.shopify_attributes }}>
+              <button class="byob__faq-q" type="button" aria-expanded="false">
+                {{ block.settings.question }}
+                <svg class="byob__faq-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </button>
+              <div class="byob__faq-a">{{ block.settings.answer }}</div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} Mobile sticky bar and review sheet {%- endcomment -%}
+  <div class="byob__bar" data-byob-bar>
+    <div class="byob__bar-text">
+      <p class="byob__bar-main" data-byob-bar-main></p>
+      <p class="byob__bar-sub">
+        <span data-byob-bar-sub></span>
+        <button class="byob__bar-review" type="button" data-byob-open-sheet hidden>{{ section.settings.review_label | default: 'Review box' }}</button>
+      </p>
+    </div>
+    <button class="byob__btn byob__btn--primary" type="button" data-byob-bar-action>
+      <span class="byob__btn-text" data-byob-bar-action-label></span>
+    </button>
+  </div>
+
+  <div class="byob__sheet-overlay" data-byob-sheet-overlay></div>
+  <aside class="byob__sheet" data-byob-sheet aria-hidden="true" aria-label="{{ section.settings.summary_title | default: 'Your box' | escape }}">
+    <div class="byob__sheet-head">
+      <div>
+        <p class="byob__sheet-title">{{ section.settings.summary_title | default: 'Your box' }}</p>
+        <p class="byob__sheet-sub" data-byob-sheet-sub></p>
+      </div>
+      <button class="byob__close" type="button" data-byob-close-sheet aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="byob__sheet-body" data-byob-sheet-body></div>
+    <div class="byob__sheet-foot" data-byob-sheet-foot></div>
+  </aside>
+
+  <div class="byob__toast" data-byob-toast role="status" aria-live="polite"></div>
+</section>
+
+<script>
+  (function () {
+    function initByob(scope) {
+      var roots = (scope || document).querySelectorAll('[data-byob]');
+
+      roots.forEach(function (root) {
+        if (root.dataset.byobInit === '1') return;
+        root.dataset.byobInit = '1';
+
+        function read(sel) {
+          var node = root.querySelector(sel);
+          if (!node) return [];
+          try { return JSON.parse(node.textContent); } catch (e) { return []; }
+        }
+
+        var PRODUCTS = read('[data-byob-products]');
+        var SIZES = read('[data-byob-sizes]');
+        var FREQS = read('[data-byob-freqs]');
+        var CURRENCY = root.dataset.currency || 'GBP';
+        var BEHAVIOUR = root.dataset.cartBehaviour || 'drawer';
+        var REDIRECT = root.dataset.redirectUrl || '/cart';
+
+        if (!SIZES.length || !FREQS.length) return;
+
+        var state = { size: null, filter: 'all', picks: {}, frequency: null, busy: false };
+
+        var fmt = new Intl.NumberFormat(document.documentElement.lang || 'en-GB', {
+          style: 'currency',
+          currency: CURRENCY
+        });
+
+        function money(cents) { return fmt.format(cents / 100); }
+
+        function el(sel) { return root.querySelector(sel); }
+
+        function productById(id) {
+          for (var i = 0; i < PRODUCTS.length; i++) {
+            if (String(PRODUCTS[i].id) === String(id)) return PRODUCTS[i];
+          }
+          return null;
+        }
+
+        function chosenIds() {
+          return Object.keys(state.picks).filter(function (k) { return state.picks[k] > 0; });
+        }
+
+        function totalTubs() {
+          var t = 0;
+          for (var k in state.picks) { if (state.picks[k] > 0) t += state.picks[k]; }
+          return t;
+        }
+
+        function subtotal() {
+          var s = 0;
+          chosenIds().forEach(function (id) {
+            var p = productById(id);
+            if (p) s += p.price * state.picks[id];
+          });
+          return s;
+        }
+
+        function currentFreq() {
+          for (var i = 0; i < FREQS.length; i++) {
+            if (FREQS[i].id === state.frequency) return FREQS[i];
+          }
+          return null;
+        }
+
+        function isComplete() {
+          return state.size !== null && totalTubs() === state.size && state.frequency !== null;
+        }
+
+        function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+
+        function esc(str) {
+          return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+          });
+        }
+
+        function thumb(p, cls) {
+          if (p && p.image) {
+            return '<span class="' + cls + '"><img src="' + esc(p.image) + '" alt="" loading="lazy"></span>';
+          }
+          return '<span class="' + cls + '"></span>';
+        }
+
+        function bestFreq() {
+          return FREQS.reduce(function (a, b) {
+            return (b.discount || 0) > (a.discount || 0) ? b : a;
+          }, FREQS[0]);
+        }
+
+        function unitPrice() {
+          var available = PRODUCTS.filter(function (p) { return p.available; });
+          var pool = available.length ? available : PRODUCTS;
+          if (!pool.length) return { min: 0, max: 0, uniform: true };
+          var min = pool[0].price, max = pool[0].price;
+          pool.forEach(function (p) {
+            if (p.price < min) min = p.price;
+            if (p.price > max) max = p.price;
+          });
+          return { min: min, max: max, uniform: min === max };
+        }
+
+        function renderSizes() {
+          var best = bestFreq();
+          var unit = unitPrice();
+          el('[data-byob-sizes-grid]').innerHTML = SIZES.map(function (s) {
+            var rrp = s.tubs * unit.min;
+            var per = rrp * (1 - (best.discount || 0) / 100);
+            var fromWord = unit.uniform ? '' : 'From ';
+            return '<button class="byob__size" type="button" data-size="' + s.tubs + '" aria-pressed="' + (state.size === s.tubs) + '">' +
+              (s.tag ? '<span class="byob__size-tag">' + esc(s.tag) + '</span>' : '') +
+              '<span class="byob__size-count">' + s.tubs + '</span>' +
+              '<span class="byob__size-label">tubs</span>' +
+              '<span class="byob__size-rrp">' + fromWord + money(rrp) + ' of tubs</span>' +
+              '<span class="byob__size-from">From ' + money(per) + ' <em class="byob__size-save">save ' + money(rrp - per) + '</em></span>' +
+              '<span class="byob__size-basis">per delivery, ' + esc(best.title || '').toLowerCase() + ' at ' + (best.discount || 0) + '% off</span>' +
+            '</button>';
+          }).join('');
+        }
+
+        function renderFilters() {
+          var counts = { all: 0 };
+          var ranges = [];
+          PRODUCTS.forEach(function (p) {
+            if (counts[p.range] === undefined) {
+              counts[p.range] = 0;
+              ranges.push({ id: p.range, name: p.rangeName });
+            }
+          });
+          chosenIds().forEach(function (id) {
+            var p = productById(id);
+            if (!p) return;
+            counts[p.range] += state.picks[id];
+            counts.all += state.picks[id];
+          });
+
+          var items = [{ id: 'all', name: 'All ranges' }].concat(ranges);
+          el('[data-byob-filters]').innerHTML = items.map(function (r) {
+            var n = counts[r.id] || 0;
+            return '<button class="byob__filter" type="button" data-filter="' + esc(r.id) + '" aria-pressed="' + (state.filter === r.id) + '">' +
+              esc(r.name) + (n > 0 ? '<span class="byob__filter-n">' + n + '</span>' : '') +
+            '</button>';
+          }).join('');
+        }
+
+        function renderGrid() {
+          var total = totalTubs();
+          var atCap = state.size !== null && total >= state.size;
+          var list = PRODUCTS.filter(function (p) {
+            return state.filter === 'all' || p.range === state.filter;
+          });
+
+          if (!list.length) {
+            el('[data-byob-grid]').innerHTML = '<p class="byob__summary-empty">' +
+              (PRODUCTS.length
+                ? 'No products in this range yet.'
+                : 'No products have been added to the builder yet. Choose a collection or product list on each Range block in the theme editor.') +
+              '</p>';
+            return;
+          }
+
+          el('[data-byob-grid]').innerHTML = list.map(function (p) {
+            var qty = state.picks[p.id] || 0;
+            var canAdd = state.size !== null && !atCap && p.available;
+            return '<article class="byob__flavour' + (qty > 0 ? ' is-chosen' : '') +
+              (p.available ? ' is-clickable' : '') + '"' +
+              (p.available ? ' data-card="' + p.id + '"' : '') + '>' +
+              '<div class="byob__flavour-media">' +
+                '<span class="byob__flavour-range">' + esc(p.rangeName) + '</span>' +
+                '<span class="byob__flavour-badge">' + qty + '</span>' +
+                (p.image
+                  ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">'
+                  : '<svg class="byob__flavour-ph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 9h12l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H8.7a1.5 1.5 0 0 1-1.5-1.3Z" stroke-linejoin="round"/><path d="M5 9c0-3.3 3.1-6 7-6s7 2.7 7 6" stroke-linecap="round"/></svg>') +
+              '</div>' +
+              '<div class="byob__flavour-info">' +
+                '<p class="byob__flavour-name">' + esc(p.name) + '</p>' +
+                '<p class="byob__flavour-spec">' + esc(p.rangeName) + (p.spec ? ', ' + esc(p.spec) : '') + '</p>' +
+                (p.available
+                  ? '<p class="byob__flavour-price">' + money(p.price) + '</p>'
+                  : '<p class="byob__flavour-sold">Sold out</p>') +
+              '</div>' +
+              (p.available
+                ? '<div class="byob__stepper">' +
+                    '<button class="byob__step-btn" type="button" data-act="minus" data-id="' + p.id + '" aria-label="Remove one ' + esc(p.name) + '"' + (qty === 0 ? ' disabled' : '') + '>&minus;</button>' +
+                    (qty > 0
+                      ? '<span class="byob__step-value" aria-live="polite">' + qty + '</span>'
+                      : '<span class="byob__step-add">' + (state.size === null ? 'Pick a size' : (atCap ? 'Box full' : 'Add')) + '</span>') +
+                    '<button class="byob__step-btn byob__step-btn--add" type="button" data-act="plus" data-id="' + p.id + '" aria-label="Add one ' + esc(p.name) + '"' + (canAdd ? '' : ' disabled') + '>+</button>' +
+                  '</div>'
+                : '') +
+            '</article>';
+          }).join('');
+        }
+
+        function renderTracker() {
+          var total = totalTubs();
+          var fill = el('[data-byob-fill]');
+          var freq = currentFreq();
+
+          if (state.size === null) {
+            el('[data-byob-count]').textContent = 'Choose a box size to start';
+            el('[data-byob-money]').textContent = '';
+            fill.style.width = '0%';
+            fill.className = 'byob__track-fill';
+          } else {
+            var left = state.size - total;
+            el('[data-byob-count]').innerHTML = total + ' of ' + state.size + ' tubs selected' +
+              (left > 0 ? ' <em>&middot; ' + plural(left, 'tub') + ' to go</em>'
+                : left === 0 ? ' <em>&middot; box full</em>'
+                : ' <em>&middot; ' + Math.abs(left) + ' too many</em>');
+
+            var sub = subtotal();
+            el('[data-byob-money]').innerHTML = freq
+              ? money(sub * (1 - freq.discount / 100)) + ' <small>per delivery</small>'
+              : money(sub) + ' <small>before discount</small>';
+
+            fill.style.width = Math.min(100, (total / state.size) * 100) + '%';
+            fill.className = 'byob__track-fill' + (total === state.size ? ' is-full' : total > state.size ? ' is-over' : '');
+          }
+
+          var notice = '';
+          if (state.size !== null && total > state.size) {
+            var over = total - state.size;
+            notice = '<div class="byob__notice byob__notice--warn">' +
+              '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5v5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1" fill="currentColor"/></svg>' +
+              '<span>Your box holds ' + state.size + ' tubs and you have picked ' + total + '. Nothing has been removed. Take out ' + plural(over, 'tub') + ', or choose a bigger box.</span>' +
+            '</div>';
+          } else if (state.size !== null && total === state.size) {
+            notice = '<div class="byob__notice byob__notice--ok">' +
+              '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+              '<span>Your box is full.</span>' +
+              '<button class="byob__notice-cta" type="button" data-jump="panelDelivery">Choose delivery</button>' +
+            '</div>';
+          }
+          el('[data-byob-notice]').innerHTML = notice;
+        }
+
+        function renderFreqs() {
+          var ready = state.size !== null && totalTubs() === state.size;
+          var base = ready ? subtotal() : (state.size !== null ? state.size * unitPrice().min : 0);
+
+          el('[data-byob-freqs-grid]').innerHTML = FREQS.map(function (f) {
+            var total = base * (1 - f.discount / 100);
+            var saved = base - total;
+            var label = ready ? 'per delivery, saving ' + money(saved)
+              : state.size !== null ? 'estimated for a full ' + state.size + ' tub box'
+              : 'choose a box size first';
+            return '<button class="byob__freq" type="button" data-freq="' + esc(f.id) + '" aria-pressed="' + (state.frequency === f.id) + '">' +
+              '<span class="byob__freq-radio"></span>' +
+              '<span class="byob__freq-text">' +
+                '<span class="byob__freq-title">' + esc(f.title) + '</span>' +
+                '<span class="byob__freq-sub">' + esc(f.sub) + '</span>' +
+              '</span>' +
+              '<span class="byob__freq-right">' +
+                '<span class="byob__freq-off">' + f.discount + '% off</span>' +
+                '<span class="byob__freq-total">' + (base > 0 ? money(total) : '&mdash;') + '<small>' + label + '</small></span>' +
+              '</span>' +
+            '</button>';
+          }).join('');
+        }
+
+        function renderSummary() {
+          var total = totalTubs();
+          var sub = subtotal();
+          var freq = currentFreq();
+          var discounted = freq ? sub * (1 - freq.discount / 100) : sub;
+          var saved = sub - discounted;
+
+          el('[data-byob-summary-sub]').textContent = state.size === null
+            ? 'No size chosen yet'
+            : total + ' of ' + state.size + ' tubs';
+
+          var ids = chosenIds();
+          if (!ids.length) {
+            el('[data-byob-summary-list]').innerHTML = '<p class="byob__summary-empty">Nothing added yet. Pick a size, then start adding flavours.</p>';
+          } else {
+            el('[data-byob-summary-list]').innerHTML = '<ul class="byob__summary-list">' + ids.map(function (id) {
+              var p = productById(id);
+              return '<li class="byob__summary-item">' +
+                thumb(p, 'byob__summary-thumb') +
+                '<span class="byob__summary-name">' + esc(p.name) + ' <span class="byob__summary-range">' + esc(p.rangeName) + '</span></span>' +
+                '<span class="byob__summary-qty">&times; ' + state.picks[id] + '</span>' +
+              '</li>';
+            }).join('') + '</ul>';
+          }
+
+          var rows = '';
+          if (ids.length) {
+            rows += '<div class="byob__summary-row"><span>' + plural(total, 'tub') + '</span><span>' + money(sub) + '</span></div>';
+            if (freq) {
+              rows += '<div class="byob__summary-row"><span>' + esc(freq.title) + '</span><span>' + freq.discount + '% off</span></div>';
+              rows += '<div class="byob__summary-row byob__summary-row--save"><span>You save</span><span>' + money(saved) + '</span></div>';
+              rows += '<div class="byob__summary-row byob__summary-row--total"><span>Total</span><span>' + money(discounted) + '<small>per delivery</small></span></div>';
+            } else {
+              rows += '<div class="byob__summary-row"><span>Discount</span><span>Choose a schedule</span></div>';
+            }
+          }
+          el('[data-byob-summary-rows]').innerHTML = rows;
+
+          var todo;
+          if (state.size === null) todo = 'Choose a box size to begin.';
+          else if (total < state.size) todo = 'Add ' + plural(state.size - total, 'more tub') + ' to fill your box.';
+          else if (total > state.size) todo = 'Remove ' + plural(total - state.size, 'tub') + ' to match your box size.';
+          else if (!state.frequency) todo = 'Choose how often you want it delivered.';
+          else todo = 'Ready to go.';
+
+          el('[data-byob-todo]').textContent = todo;
+          el('[data-byob-add]').setAttribute('aria-disabled', isComplete() && !state.busy ? 'false' : 'true');
+        }
+
+        function renderBar() {
+          var total = totalTubs();
+          var main = el('[data-byob-bar-main]');
+          var sub = el('[data-byob-bar-sub]');
+          var action = el('[data-byob-bar-action]');
+          var actionLabel = el('[data-byob-bar-action-label]');
+          var review = el('[data-byob-open-sheet]');
+
+          review.hidden = total === 0;
+
+          if (state.size === null) {
+            main.textContent = 'Choose a box size';
+            sub.textContent = SIZES.map(function (s) { return s.tubs; }).join(', ') + ' tubs';
+            actionLabel.textContent = 'Choose size';
+            action.dataset.target = 'panelSize';
+            action.className = 'byob__btn byob__btn--primary';
+          } else if (total < state.size) {
+            main.textContent = total + ' of ' + state.size + ' tubs';
+            sub.textContent = plural(state.size - total, 'tub') + ' to go';
+            actionLabel.textContent = 'Add flavours';
+            action.dataset.target = 'panelFlavours';
+            action.className = 'byob__btn byob__btn--primary';
+          } else if (total > state.size) {
+            main.textContent = total + ' of ' + state.size + ' tubs';
+            sub.textContent = (total - state.size) + ' too many';
+            actionLabel.textContent = 'Review box';
+            action.dataset.target = 'sheet';
+            action.className = 'byob__btn byob__btn--primary';
+          } else if (!state.frequency) {
+            main.textContent = 'Box full, ' + money(subtotal());
+            sub.textContent = 'Pick how often it arrives';
+            actionLabel.textContent = 'Choose delivery';
+            action.dataset.target = 'panelDelivery';
+            action.className = 'byob__btn byob__btn--primary';
+          } else {
+            var f = currentFreq();
+            main.textContent = money(subtotal() * (1 - f.discount / 100)) + ' per delivery';
+            sub.textContent = state.size + ' tubs, ' + f.title.toLowerCase();
+            actionLabel.textContent = 'Add to cart';
+            action.dataset.target = 'add';
+            action.className = 'byob__btn byob__btn--dark';
+          }
+        }
+
+        function renderSheet() {
+          var ids = chosenIds();
+          var total = totalTubs();
+          el('[data-byob-sheet-sub]').textContent = state.size === null
+            ? 'No size chosen'
+            : total + ' of ' + state.size + ' tubs, ' + money(subtotal());
+
+          if (!ids.length) {
+            el('[data-byob-sheet-body]').innerHTML = '<p class="byob__summary-empty">Nothing in your box yet.</p>';
+          } else {
+            var atCap = state.size !== null && total >= state.size;
+            el('[data-byob-sheet-body]').innerHTML = ids.map(function (id) {
+              var p = productById(id);
+              return '<div class="byob__sheet-row">' +
+                thumb(p, 'byob__sheet-thumb') +
+                '<span class="byob__sheet-info">' +
+                  '<span class="byob__sheet-name">' + esc(p.name) + '</span>' +
+                  '<span class="byob__sheet-meta">' + esc(p.rangeName) + (p.spec ? ', ' + esc(p.spec) : '') + ', ' + money(p.price) + '</span>' +
+                '</span>' +
+                '<span class="byob__sheet-ctrl">' +
+                  '<button class="byob__sheet-btn" type="button" data-act="minus" data-id="' + id + '" aria-label="Remove one">&minus;</button>' +
+                  '<span class="byob__sheet-qty">' + state.picks[id] + '</span>' +
+                  '<button class="byob__sheet-btn" type="button" data-act="plus" data-id="' + id + '" aria-label="Add one"' + (atCap ? ' disabled' : '') + '>+</button>' +
+                '</span>' +
+              '</div>';
+            }).join('');
+          }
+
+          var label, target, cls;
+          if (state.size !== null && total === state.size && !state.frequency) {
+            label = 'Choose delivery'; target = 'panelDelivery'; cls = 'byob__btn--primary';
+          } else if (isComplete()) {
+            label = 'Add box to cart'; target = 'add'; cls = 'byob__btn--dark';
+          } else {
+            label = 'Back to flavours'; target = 'panelFlavours'; cls = 'byob__btn--primary';
+          }
+          el('[data-byob-sheet-foot]').innerHTML =
+            '<button class="byob__btn ' + cls + ' byob__btn--full" type="button" data-sheet-go="' + target + '">' +
+              '<span class="byob__btn-text">' + label + '</span>' +
+            '</button>';
+        }
+
+        function renderAll() {
+          renderSizes(); renderFilters(); renderGrid(); renderTracker();
+          renderFreqs(); renderSummary(); renderBar(); renderSheet();
+        }
+
+        var toastTimer;
+        function toast(msg) {
+          var t = el('[data-byob-toast]');
+          t.textContent = msg;
+          t.classList.add('is-visible');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { t.classList.remove('is-visible'); }, 3000);
+        }
+
+        function scrollToPanel(name) {
+          var target = root.querySelector('[data-byob-panel="' + name + '"]');
+          if (!target) return;
+          var offset = window.innerWidth <= 768 ? 80 : 100;
+          window.scrollTo({
+            top: target.getBoundingClientRect().top + window.pageYOffset - offset,
+            behavior: 'smooth'
+          });
+        }
+
+        function adjust(id, dir) {
+          var qty = state.picks[id] || 0;
+          if (dir === 'plus') {
+            if (state.size === null) { toast('Choose a box size first.'); return; }
+            if (totalTubs() >= state.size) { toast('Your box is full. Remove a tub to swap one in.'); return; }
+            state.picks[id] = qty + 1;
+          } else {
+            if (qty <= 0) return;
+            state.picks[id] = qty - 1;
+            if (state.picks[id] === 0) delete state.picks[id];
+          }
+          renderAll();
+        }
+
+        function openSheet() {
+          renderSheet();
+          root.querySelector('[data-byob-sheet]').classList.add('is-open');
+          root.querySelector('[data-byob-sheet]').setAttribute('aria-hidden', 'false');
+          root.querySelector('[data-byob-sheet-overlay]').classList.add('is-open');
+        }
+
+        function closeSheet() {
+          root.querySelector('[data-byob-sheet]').classList.remove('is-open');
+          root.querySelector('[data-byob-sheet]').setAttribute('aria-hidden', 'true');
+          root.querySelector('[data-byob-sheet-overlay]').classList.remove('is-open');
+        }
+
+        var CART_SECTION = root.dataset.cartSectionId || 'cart-drawer';
+
+        function findCartDrawer() {
+          var custom = root.dataset.cartDrawerSelector;
+          var list = (custom ? custom + ',' : '') +
+            '#shopify-section-' + CART_SECTION + ',' +
+            'cart-drawer,cart-notification,#CartDrawer,#cart-drawer,' +
+            '.cart-drawer,[data-cart-drawer],section.cart';
+          try { return document.querySelector(list); } catch (e) { return null; }
+        }
+
+        // Pull a freshly rendered cart drawer from Shopify and swap it in,
+        // so the drawer shows the new box without a page reload.
+        function refreshCartSection() {
+          var base = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+          return fetch(base + '?sections=' + encodeURIComponent(CART_SECTION), {
+            headers: { 'Accept': 'application/json' }
+          })
+            .then(function (res) { return res.json(); })
+            .then(function (sections) {
+              var html = sections && sections[CART_SECTION];
+              if (!html) return false;
+
+              var host = document.getElementById('shopify-section-' + CART_SECTION) || findCartDrawer();
+              if (!host) return false;
+
+              var parsed = new DOMParser().parseFromString(html, 'text/html');
+              var fresh = parsed.getElementById('shopify-section-' + CART_SECTION);
+              host.innerHTML = fresh ? fresh.innerHTML : html;
+              return true;
+            })
+            .catch(function () { return false; });
+        }
+
+        function revealCart() {
+          // 1. The theme's own cart button, if we know or can guess it
+          var trigger = root.dataset.cartTriggerSelector ||
+            '[data-cart-drawer-toggle],[data-cart-toggle],[data-cart-trigger],' +
+            '.cart-trigger,.cart-icon,.cart-link,.header-cart,.js-cart-trigger,' +
+            'a[href$="/cart"],a[href="/cart"]';
+          var btn = null;
+          try { btn = document.querySelector(trigger); } catch (e) {}
+
+          if (btn) {
+            btn.click();
+            return true;
+          }
+
+          // 2. Class toggles used by jQuery themes of this shape
+          var drawer = findCartDrawer();
+          var backdrop = document.querySelector('.cart-backdrop');
+          var opened = false;
+
+          if (drawer) {
+            drawer.classList.add('active', 'open', 'is-open', 'cart-open');
+            opened = true;
+          }
+          if (backdrop) {
+            backdrop.classList.add('active', 'open', 'is-open');
+            backdrop.style.display = 'block';
+            opened = true;
+          }
+          document.body.classList.add('cartShown', 'cart-open', 'open-cart', 'cart-drawer-open');
+          document.documentElement.classList.add('scrollOff');
+
+          return opened;
+        }
+
+        function openThemeCart(data) {
+          var drawer = findCartDrawer();
+
+          // 1. The theme's own routine. On this theme get_cart_details() re-renders
+          // .cart-inner, refreshes the header count and opens the drawer. Calling it
+          // directly avoids the .cart-trigger toggle closing an already open drawer.
+          var themeFn = root.dataset.cartRefreshFn || 'get_cart_details';
+          if (typeof window[themeFn] === 'function') {
+            try {
+              window[themeFn]();
+              document.documentElement.classList.add('scrollOff');
+              return;
+            } catch (e) {}
+          }
+
+          // Dawn-family drawers, kept for portability to other themes
+          if (drawer && typeof drawer.renderContents === 'function' && data && data.sections) {
+            try {
+              drawer.renderContents(data);
+              if (typeof drawer.open === 'function') drawer.open();
+              return;
+            } catch (e) {}
+          }
+
+          var names = ['cart:refresh', 'cart:updated', 'cart:change', 'cart:build',
+                       'cart-drawer:open', 'cart:open', 'ajaxProduct:added', 'product:added'];
+          names.forEach(function (n) {
+            document.dispatchEvent(new CustomEvent(n, { bubbles: true, detail: { cart: data } }));
+            document.body.dispatchEvent(new CustomEvent(n, { bubbles: true, detail: { cart: data } }));
+          });
+          if (window.jQuery) {
+            try { window.jQuery(document).trigger('cart:refresh', [data]); } catch (e) {}
+          }
+
+          // Re-render the drawer, then open it
+          refreshCartSection().then(function () {
+            if (drawer && typeof drawer.open === 'function') {
+              try { drawer.open(); return; } catch (e) {}
+            }
+            if (!revealCart()) toast('Box added to your cart.');
+          });
+        }
+
+        function addToCart() {
+          if (!isComplete() || state.busy) return;
+          var freq = currentFreq();
+          var boxId = 'box-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+
+          var isDemo = chosenIds().some(function (id) {
+            var p = productById(id);
+            return p && p.demo;
+          });
+
+          if (isDemo) {
+            var sum = subtotal() * (1 - freq.discount / 100);
+            toast('Display mode: a real box of ' + state.size + ' tubs at ' + money(sum) + ' per delivery would be added here.');
+            state.picks = {};
+            state.frequency = null;
+            state.size = null;
+            renderAll();
+            closeSheet();
+            return;
+          }
+
+          var items = chosenIds().map(function (id) {
+            var item = {
+              id: Number(id),
+              quantity: state.picks[id],
+              properties: {
+                _byob_box: boxId,
+                _byob_size: String(state.size),
+                _byob_schedule: freq.title
+              }
+            };
+            if (freq.sellingPlan) item.selling_plan = Number(freq.sellingPlan);
+            return item;
+          });
+
+          state.busy = true;
+          var addLabel = el('[data-byob-add-label]');
+          var original = addLabel.textContent;
+          addLabel.textContent = 'Adding...';
+          renderSummary();
+
+          var drawer = findCartDrawer();
+          var payload = { items: items };
+
+          if (drawer && typeof drawer.getSectionsToRender === 'function') {
+            try {
+              payload.sections = drawer.getSectionsToRender().map(function (s) { return s.id; });
+              payload.sections_url = window.location.pathname;
+            } catch (e) {}
+          }
+
+          fetch(window.Shopify && window.Shopify.routes && window.Shopify.routes.root
+            ? window.Shopify.routes.root + 'cart/add.js'
+            : '/cart/add.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify(payload)
+          })
+            .then(function (res) {
+              return res.json().then(function (data) {
+                if (!res.ok) throw new Error(data.description || data.message || 'Could not add this box to your cart.');
+                return data;
+              });
+            })
+            .then(function (data) {
+              state.busy = false;
+              addLabel.textContent = original;
+              state.picks = {};
+              state.frequency = null;
+              state.size = null;
+              renderAll();
+              closeSheet();
+
+              document.dispatchEvent(new CustomEvent('byob:added', {
+                bubbles: true,
+                detail: { boxId: boxId, response: data }
+              }));
+
+              if (BEHAVIOUR === 'redirect') {
+                window.location.href = REDIRECT;
+                return;
+              }
+
+              openThemeCart(data);
+            })
+            .catch(function (err) {
+              state.busy = false;
+              addLabel.textContent = original;
+              renderSummary();
+              toast(err.message || 'Something went wrong. Please try again.');
+            });
+        }
+
+        root.addEventListener('click', function (e) {
+          var sizeBtn = e.target.closest('[data-size]');
+          if (sizeBtn && root.contains(sizeBtn)) {
+            var next = parseInt(sizeBtn.dataset.size, 10);
+            var total = totalTubs();
+            state.size = next;
+            if (total > next) toast('Your flavours have been kept. Remove ' + (total - next) + ' to fit a ' + next + ' tub box.');
+            renderAll();
+            return;
+          }
+
+          var filterBtn = e.target.closest('[data-filter]');
+          if (filterBtn && root.contains(filterBtn)) {
+            state.filter = filterBtn.dataset.filter;
+            renderFilters(); renderGrid();
+            return;
+          }
+
+          var stepBtn = e.target.closest('[data-act]');
+          if (stepBtn && root.contains(stepBtn)) {
+            adjust(stepBtn.dataset.id, stepBtn.dataset.act);
+            return;
+          }
+
+          var card = e.target.closest('[data-card]');
+          if (card && root.contains(card)) {
+            adjust(card.dataset.card, 'plus');
+            return;
+          }
+
+          var freqBtn = e.target.closest('[data-freq]');
+          if (freqBtn && root.contains(freqBtn)) {
+            state.frequency = freqBtn.dataset.freq;
+            renderFreqs(); renderSummary(); renderTracker(); renderBar(); renderSheet();
+            return;
+          }
+
+          var jumpBtn = e.target.closest('[data-jump]');
+          if (jumpBtn && root.contains(jumpBtn)) { scrollToPanel(jumpBtn.dataset.jump); return; }
+
+          var rangeJump = e.target.closest('[data-byob-range-jump]');
+          if (rangeJump && root.contains(rangeJump)) {
+            state.filter = rangeJump.dataset.byobRangeJump;
+            renderFilters(); renderGrid();
+            scrollToPanel(state.size === null ? 'panelSize' : 'panelFlavours');
+            return;
+          }
+
+          if (e.target.closest('[data-byob-add]')) { addToCart(); return; }
+          if (e.target.closest('[data-byob-open-sheet]')) { openSheet(); return; }
+          if (e.target.closest('[data-byob-close-sheet]') || e.target.closest('[data-byob-sheet-overlay]')) { closeSheet(); return; }
+
+          var barAction = e.target.closest('[data-byob-bar-action]');
+          if (barAction && root.contains(barAction)) {
+            var target = barAction.dataset.target;
+            if (target === 'add') addToCart();
+            else if (target === 'sheet') openSheet();
+            else scrollToPanel(target);
+            return;
+          }
+
+          var sheetGo = e.target.closest('[data-sheet-go]');
+          if (sheetGo && root.contains(sheetGo)) {
+            var go = sheetGo.dataset.sheetGo;
+            if (go === 'add') { addToCart(); return; }
+            closeSheet();
+            scrollToPanel(go);
+            return;
+          }
+
+          var faqBtn = e.target.closest('.byob__faq-q');
+          if (faqBtn && root.contains(faqBtn)) {
+            var open = faqBtn.parentNode.classList.toggle('is-open');
+            faqBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeSheet();
+        });
+
+        var builder = root.querySelector('[data-byob-builder], .byob__builder');
+        var bar = root.querySelector('[data-byob-bar]');
+
+        function checkBar() {
+          if (!builder || !bar) return;
+          if (window.innerWidth > 1110) { bar.classList.remove('is-visible'); return; }
+          var r = builder.getBoundingClientRect();
+          bar.classList.toggle('is-visible', r.top < window.innerHeight * 0.65 && r.bottom > 140);
+        }
+
+        window.addEventListener('scroll', checkBar, { passive: true });
+        window.addEventListener('resize', checkBar);
+
+        renderAll();
+        checkBar();
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { initByob(document); });
+    } else {
+      initByob(document);
+    }
+
+    document.addEventListener('shopify:section:load', function (e) { initByob(e.target); });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Build your own box",
+  "class": "custom-byob",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "Hero" },
+    { "type": "text", "id": "save_label", "label": "Saving badge", "info": "Sits above the heading", "default": "Save up to 15%" },
+    { "type": "text", "id": "save_note", "label": "Saving badge note", "default": "on every delivery" },
+    { "type": "color", "id": "save_text_color", "label": "Saving badge text", "default": "#000000" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Use a | where the line should break. The break applies at every screen size.", "default": "Build Your Own | Nutrition Box" },
+    { "type": "richtext", "id": "hero_text", "label": "Hero text", "default": "<p>Mix Nutri-Ice, Nutri-Scoop and Smile Heroes in one box. Choose 12, 15 or 20 tubs, pick the flavours you actually want, and set how often it arrives.</p>" },
+    { "type": "text", "id": "cta_label", "label": "Primary button label", "default": "Build my box" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary text link", "default": "How it works" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero image (main)", "info": "The only image shown on mobile. Use a scoop, serving or packed box shot so it reads as food." },
+    { "type": "image_picker", "id": "hero_image_two", "label": "Hero image (small, top)", "info": "Desktop and tablet only" },
+    { "type": "image_picker", "id": "hero_image_three", "label": "Hero image (small, bottom)", "info": "Desktop and tablet only" },
+    {
+      "type": "select",
+      "id": "hero_ratio",
+      "label": "Main image shape",
+      "options": [
+        { "value": "1 / 1", "label": "Square" },
+        { "value": "4 / 5", "label": "Portrait" },
+        { "value": "3 / 2", "label": "Landscape" },
+        { "value": "16 / 10", "label": "Wide" }
+      ],
+      "default": "1 / 1"
+    },
+
+    { "type": "header", "content": "Three step strip" },
+    { "type": "text", "id": "step_one", "label": "Step 1", "default": "Pick a size" },
+    { "type": "text", "id": "step_two", "label": "Step 2", "default": "Mix your flavours" },
+    { "type": "text", "id": "step_three", "label": "Step 3", "default": "Choose delivery" },
+
+    { "type": "header", "content": "Builder copy" },
+    { "type": "text", "id": "step_one_label", "label": "Step 1 label", "default": "Step 1" },
+    { "type": "text", "id": "size_heading", "label": "Step 1 heading", "default": "Choose your box size" },
+    { "type": "text", "id": "size_hint", "label": "Step 1 hint", "default": "Prices below assume the schedule with the biggest saving. You can pick a different schedule in step 3." },
+    { "type": "text", "id": "pricing_note", "label": "Pricing note", "default": "Delivery charges are added at checkout." },
+    { "type": "text", "id": "step_two_label", "label": "Step 2 label", "default": "Step 2" },
+    { "type": "text", "id": "flavour_heading", "label": "Step 2 heading", "default": "Mix your flavours" },
+    { "type": "text", "id": "flavour_hint", "label": "Step 2 hint", "default": "Add as many of any flavour as you like. Your choices are kept when you switch filters." },
+    {
+      "type": "select",
+      "id": "tracker_position",
+      "label": "Progress bar",
+      "info": "Sits above the flavours and scrolls away by default. Sticky pins it below the header on desktop only.",
+      "options": [
+        { "value": "inline", "label": "Scrolls with the page" },
+        { "value": "sticky", "label": "Sticky on desktop" }
+      ],
+      "default": "inline"
+    },
+    { "type": "checkbox", "id": "shorten_names", "label": "Shorten flavour names", "default": true, "info": "Strips the range name and the words below from each product title, so tiles read Vanilla rather than Nutri-Ice Vanilla 100ml." },
+    { "type": "text", "id": "name_remove", "label": "Words to strip", "info": "Comma separated. Longest phrases first.", "default": "Kids Fortified Ice Cream, Ice Cream, 100ml, ®" },
+    { "type": "text", "id": "step_three_label", "label": "Step 3 label", "default": "Step 3" },
+    { "type": "text", "id": "delivery_heading", "label": "Step 3 heading", "default": "Choose your delivery" },
+    { "type": "text", "id": "delivery_hint", "label": "Step 3 hint", "default": "The discount applies to the whole box on every delivery, for as long as the subscription is active." },
+    { "type": "text", "id": "summary_title", "label": "Summary title", "default": "Your box" },
+    { "type": "text", "id": "add_label", "label": "Add to cart label", "default": "Add box to cart" },
+    { "type": "text", "id": "review_label", "label": "Mobile review link label", "default": "Review box" },
+
+    { "type": "header", "content": "Cart behaviour" },
+    {
+      "type": "select",
+      "id": "cart_behaviour",
+      "label": "After adding to cart",
+      "info": "Drawer fires cart:refresh and cart:open events for the theme's own drawer. Switch to redirect if the drawer does not open.",
+      "options": [
+        { "value": "drawer", "label": "Stay on the page and open the cart drawer" },
+        { "value": "redirect", "label": "Redirect to the cart page" }
+      ],
+      "default": "drawer"
+    },
+    { "type": "url", "id": "redirect_url", "label": "Redirect URL", "info": "Used only when redirect is selected. Defaults to the cart page." },
+    { "type": "text", "id": "cart_refresh_fn", "label": "Theme cart function", "info": "Global JS function the theme uses to refresh and open the cart drawer. On this theme it is get_cart_details.", "default": "get_cart_details" },
+    { "type": "text", "id": "cart_section_id", "label": "Cart drawer section id", "info": "Fallback only. The cart drawer section filename, without .liquid.", "default": "cart-drawer" },
+    { "type": "text", "id": "cart_drawer_selector", "label": "Cart drawer selector", "info": "Fallback only. CSS selector for the drawer element." },
+    { "type": "text", "id": "cart_trigger_selector", "label": "Cart trigger selector", "info": "Fallback only. CSS selector for the header cart button, for example .cart-trigger.", "default": ".cart-trigger" },
+
+    { "type": "header", "content": "Ranges section" },
+    { "type": "text", "id": "ranges_eyebrow", "label": "Eyebrow", "default": "Our ranges" },
+    { "type": "text", "id": "ranges_heading", "label": "Heading", "default": "Three ranges, one box" },
+    { "type": "richtext", "id": "ranges_text", "label": "Text" },
+
+    { "type": "header", "content": "Delivery section" },
+    { "type": "text", "id": "info_eyebrow", "label": "Eyebrow", "default": "Delivery and flexibility" },
+    { "type": "text", "id": "info_heading", "label": "Heading", "default": "What to expect once you order" },
+    { "type": "text", "id": "carer_title", "label": "Carer note title", "default": "Ordering or managing a box for someone else" },
+    { "type": "richtext", "id": "carer_text", "label": "Carer note text", "default": "<p>Many boxes are bought by family and friends, and you can have the box delivered straight to their address. If you later need to skip, change or stop a delivery, email <a href=\"mailto:hello@mydoctorsrecipe.com\">hello@mydoctorsrecipe.com</a> and the team will talk you through what they need in order to help.</p>" },
+
+    { "type": "header", "content": "FAQ section" },
+    { "type": "text", "id": "faq_eyebrow", "label": "Eyebrow", "default": "FAQs" },
+    { "type": "text", "id": "faq_heading", "label": "Heading", "default": "Before you build" },
+    {
+      "type": "select",
+      "id": "faq_alignment",
+      "label": "FAQ alignment",
+      "options": [
+        { "value": "center", "label": "Centered" },
+        { "value": "left", "label": "Left" }
+      ],
+      "default": "center"
+    },
+
+    { "type": "header", "content": "Appearance" },
+    { "type": "range", "id": "corner_radius", "label": "Corner radius", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 18 },
+    { "type": "range", "id": "sticky_offset", "label": "Sticky offset", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 100, "info": "Increase if a sticky header covers the box summary" },
+
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "page_background", "label": "Builder background", "default": "#faf7f1" },
+    { "type": "color", "id": "cream", "label": "Cream panel", "default": "#fdf6ea" },
+    { "type": "color", "id": "ink", "label": "Headings", "default": "#17161a" },
+    { "type": "color", "id": "body_color", "label": "Body text", "default": "#4a4540" },
+    { "type": "color", "id": "muted_color", "label": "Muted text", "default": "#716a60" },
+    { "type": "color", "id": "gold_deep", "label": "Gold deep", "default": "#a9762f" },
+    { "type": "color", "id": "gold", "label": "Gold", "default": "#c08a33" },
+    { "type": "color", "id": "gold_light", "label": "Gold light", "default": "#e6b96a" },
+    { "type": "color", "id": "butter", "label": "Button background", "default": "#f0bf6d" },
+    { "type": "color", "id": "butter_soft", "label": "Butter soft", "default": "#fbe4c0" },
+    { "type": "color", "id": "rule_color", "label": "Borders", "default": "#ece0cb" },
+    { "type": "color", "id": "rule_soft_color", "label": "Soft borders", "default": "#f3ece0" },
+    { "type": "color", "id": "success_color", "label": "Success text", "default": "#2f6b44" },
+    { "type": "color", "id": "success_background", "label": "Success background", "default": "#eaf4ec" },
+    { "type": "color", "id": "warning_color", "label": "Warning text", "default": "#8a5a16" },
+    { "type": "color", "id": "warning_background", "label": "Warning background", "default": "#fdf0db" }
+  ],
+  "blocks": [
+    {
+      "type": "range",
+      "name": "Range",
+      "settings": [
+        { "type": "text", "id": "range_name", "label": "Range name", "default": "Nutri-Ice" },
+        { "type": "product_list", "id": "products", "label": "Products", "limit": 50, "info": "Pick the tub products for this range. Each one becomes a flavour tile. Takes priority over the collection below." },
+        { "type": "collection", "id": "collection", "label": "Or a collection", "info": "Used only when no products are picked above. Handy if the range already has its own collection." },
+        { "type": "text", "id": "unit_label", "label": "Unit label", "default": "100ml tub" },
+        { "type": "image_picker", "id": "image", "label": "Range photo" },
+        { "type": "richtext", "id": "description", "label": "Description" },
+        { "type": "text", "id": "specs", "label": "Spec pills", "info": "Comma separated", "default": "No refined sugars, Higher in fibre" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Browse these flavours" }
+      ]
+    },
+    {
+      "type": "flavour",
+      "name": "Display flavour",
+      "settings": [
+        { "type": "paragraph", "content": "For presentations only. Used when no Range block has real products chosen. Add to cart is disabled while these are in use." },
+        { "type": "text", "id": "name", "label": "Flavour name", "default": "Vanilla" },
+        { "type": "text", "id": "range_name", "label": "Range name", "info": "Must match the Range block name exactly so filters and links line up", "default": "Nutri-Ice" },
+        { "type": "text", "id": "unit_label", "label": "Unit label", "default": "100ml tub" },
+        { "type": "text", "id": "price", "label": "Price", "info": "Numbers only, for example 5.50", "default": "5.50" },
+        { "type": "image_picker", "id": "image", "label": "Packshot" }
+      ]
+    },
+    {
+      "type": "size",
+      "name": "Box size",
+      "settings": [
+        { "type": "number", "id": "tubs", "label": "Number of tubs", "default": 12 },
+        { "type": "text", "id": "tag", "label": "Tag", "info": "Optional, for example Most popular" }
+      ]
+    },
+    {
+      "type": "frequency",
+      "name": "Delivery frequency",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Every 4 weeks" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Around three tubs a week" },
+        { "type": "number", "id": "discount_percent", "label": "Discount shown", "default": 15, "info": "Display only. The real discount must be set on the matching selling plan in Shopify Subscriptions so checkout matches." },
+        { "type": "text", "id": "selling_plan_id", "label": "Selling plan ID", "info": "Numeric ID from the Shopify Subscriptions plan. Leave empty to add as a one-off purchase while testing." }
+      ]
+    },
+    {
+      "type": "promise",
+      "name": "Reassurance line",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Summary text", "default": "Delivered frozen in dry ice, stays frozen for 24 to 36 hours." },
+        { "type": "text", "id": "short_label", "label": "Short hero label", "info": "First three are shown under the hero CTA" }
+      ]
+    },
+    {
+      "type": "info",
+      "name": "Delivery card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon_preset",
+          "label": "Icon",
+          "options": [
+            { "value": "snowflake", "label": "Snowflake (frozen)" },
+            { "value": "clock", "label": "Clock (skip or pause)" },
+            { "value": "swap", "label": "Arrows (swap or change)" },
+            { "value": "heart", "label": "Heart (care)" },
+            { "value": "truck", "label": "Truck (delivery)" },
+            { "value": "calendar", "label": "Calendar (schedule)" },
+            { "value": "shield", "label": "Shield (quality)" },
+            { "value": "leaf", "label": "Leaf (natural)" },
+            { "value": "check", "label": "Tick" }
+          ],
+          "default": "check"
+        },
+        { "type": "image_picker", "id": "icon", "label": "Custom icon", "info": "Overrides the preset above" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Delivered frozen" },
+        { "type": "richtext", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "How do I skip a delivery?" },
+        { "type": "richtext", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Build your own box",
+      "blocks": [
+        { "type": "range", "settings": { "range_name": "Nutri-Ice", "unit_label": "100ml tub", "specs": "No refined sugars, Higher in fibre", "link_label": "Browse Nutri-Ice flavours" } },
+        { "type": "range", "settings": { "range_name": "Nutri-Scoop", "unit_label": "100ml tub", "specs": "Double cream base, Whey protein", "link_label": "Browse Nutri-Scoop flavours" } },
+        { "type": "range", "settings": { "range_name": "Smile Heroes", "unit_label": "100ml tub", "specs": "For children, 300+ calories, 10g+ protein", "link_label": "Browse Smile Heroes flavours" } },
+        { "type": "size", "settings": { "tubs": 12 } },
+        { "type": "size", "settings": { "tubs": 15, "tag": "Most popular" } },
+        { "type": "size", "settings": { "tubs": 20, "tag": "Best value" } },
+        { "type": "frequency", "settings": { "title": "Every 4 weeks", "subtitle": "Around three tubs a week", "discount_percent": 15 } },
+        { "type": "frequency", "settings": { "title": "Every 8 weeks", "subtitle": "A steadier pace", "discount_percent": 10 } },
+        { "type": "frequency", "settings": { "title": "Every 12 weeks", "subtitle": "For a slower pace or a full freezer", "discount_percent": 5 } },
+        { "type": "promise", "settings": { "text": "Delivered frozen in dry ice, stays frozen for 24 to 36 hours.", "short_label": "Delivered frozen in dry ice" } },
+        { "type": "promise", "settings": { "text": "Skip a delivery or cancel when you need to. No minimum number of boxes.", "short_label": "Hand whisked in Kent" } },
+        { "type": "promise", "settings": { "text": "Delivery charges are added at checkout.", "short_label": "Mix all three ranges" } },
+        { "type": "info", "settings": { "title": "Delivered frozen" } },
+        { "type": "info", "settings": { "title": "Skip or cancel" } },
+        { "type": "info", "settings": { "title": "Changing your flavours" } },
+        { "type": "faq", "settings": { "question": "Can I mix the three ranges in one box?" } },
+        { "type": "faq", "settings": { "question": "How do I skip a delivery?" } },
+        { "type": "faq", "settings": { "question": "How do I cancel?" } },
+        { "type": "faq", "settings": { "question": "Can I change the flavours in my box?" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

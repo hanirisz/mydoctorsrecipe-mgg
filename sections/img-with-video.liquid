@@ -1,0 +1,91 @@
+{% assign s = section.settings %}
+
+<div class="common-wrap clear">
+  <div class="inside-kitchen-inner flex-box">
+    <div class="inside-kitchen-content-wrap">
+      <div class="inside-kitchen-illustrator">
+        <img src="{{ 'illustrator.svg' |  asset_url }}" alt="">
+      </div>
+      <div class="inside-kitchen-content">
+        {{ s.text | replace: '<strong', '<span' | replace: '</strong', '</span' }}
+        <div class="co-founder">
+          <div class="co-founder-pic">
+            {% render 'responsive-image' image: s.founder_img %}
+            <span>{{ s.founder_designation }}</span>
+          </div>
+        </div>
+        
+        <p class="bottom-text">{{ s.bottom_text }}</p>
+        </div>
+    </div>
+    <div class="inside-kitchen-video">
+      <div class="video-wrap">
+        <img
+          class="video-thumbnail"
+          src="{{ s.video_thumb |  image_url }}"
+          alt="Video Thumbnail">
+          {% if s.video != blank %}
+            <video
+              class="video-player"
+              playsinline="playsinline"
+              autoplay="autoplay"
+              muted="muted"
+              loop="loop">
+              <source src="{{ s.video }}" type="video/mp4">
+            </video>
+          {% endif %}
+        
+
+
+      {% comment %} <div class="play-icn">
+                  <img src="{{'play-icn.svg' |  asset_url}}" alt="play">
+              </div> {% endcomment %}
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Image with Video",
+    "tag": "section",
+    "class": "inside-kitchen-wrap",
+    "settings": [
+      {
+        "type": "url",
+        "id": "video",
+        "label": "Video URL"
+      },
+      {
+        "type": "image_picker",
+        "id": "video_thumb",
+        "label": "Video Thumbnail"
+      },
+      {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text"
+      },
+      {
+        "type": "image_picker",
+        "id": "founder_img",
+        "label": "Founder Image"
+      }, {
+        "type": "text",
+        "id": "founder_designation",
+        "label": "Founder Designation"
+      }, {
+        "type": "text",
+        "id": "bottom_text",
+        "label": "Bottom Text"
+      }
+
+    ],
+    "presets": [
+      {
+        "name": "Image with Video"
+      }
+    ]
+  }
+{% endschema %}

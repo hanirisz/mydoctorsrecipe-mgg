@@ -1,0 +1,47 @@
+{% assign s = section.settings %}
+
+<div class="hero-collection__inner">
+  <div class="hero-collection__bg">
+    {% render 'smart-image'
+      , image: s.img
+      , image_mob: s.img_mobi %}
+  </div>
+  <div class="common-wrap clear">
+    <div class="hero-collection__wrapper">
+      {% if s.text != blank %}
+        <div class="hero-collection__content">
+          {{ s.text }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Hero Collection",
+    "tag": "section",
+    "class": "hero-collection",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "img",
+        "label": "Image"
+      }, {
+        "type": "image_picker",
+        "id": "img_mobi",
+        "label": "Image Mobile"
+      }, {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Hero Collection"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,649 @@
+<style>
+  .hcphero {
+    background: var(--hcp-bg, #fdf8f1);
+  }
+
+  .hcphero__bar {
+    background: var(--hcp-bar-bg, #d08a52);
+    color: var(--hcp-bar-text, #ffffff);
+  }
+
+  .hcphero__bar-inner {
+    max-width: 1700px;
+    margin-inline: auto;
+    padding-inline: 60px;
+    padding-block: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .hcphero__bar-text {
+    margin: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .hcphero__bar-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-shrink: 0;
+  }
+
+  .hcphero__bar-link {
+    color: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+
+  .hcphero__bar-link:hover {
+    opacity: 0.82;
+  }
+
+  .hcphero__inner {
+    max-width: 1700px;
+    margin-inline: auto;
+    padding-inline: 60px;
+    padding-block: 72px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 80px;
+    align-items: center;
+  }
+
+  .hcphero__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    min-width: 0;
+  }
+
+  .hcphero__badge {
+    --hcp-logo-size: 88px;
+    --hcp-logo-out: 44px;
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-inline-start: var(--hcp-logo-out);
+    padding-block: 12px;
+    padding-inline-end: 24px;
+    padding-inline-start: calc(var(--hcp-logo-size) - var(--hcp-logo-out) + 18px);
+    border: 1px solid var(--hcp-badge-border, #e2c48d);
+    border-radius: 999px;
+    background: #ffffff;
+    margin-bottom: 14px;
+  }
+
+  .hcphero__badge-logo {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: calc(-1 * var(--hcp-logo-out));
+    transform: translateY(-50%);
+    display: block;
+    width: var(--hcp-logo-size);
+    height: var(--hcp-logo-size);
+    object-fit: contain;
+  }
+
+  .hcphero__badge-text {
+    margin: 0;
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: var(--hcp-badge-text, #a9762f);
+    white-space: nowrap;
+  }
+
+  .hcphero__heading {
+    margin: 0;
+    font-size: 46px;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    text-transform: none;
+    overflow-wrap: break-word;
+    color: var(--hcp-heading, #1a1a1a);
+    max-width: 20ch;
+  }
+
+  .hcphero__body {
+    margin: 0;
+    width: 100%;
+    max-width: 82ch;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--hcp-body, #4a4540);
+  }
+
+  .hcphero__body p {
+    margin: 0;
+  }
+
+  .hcphero__buttons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 16px;
+    width: auto;
+  }
+
+  .hcphero__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: auto;
+    text-align: center;
+    padding: 17px 38px;
+    border-radius: 999px;
+    text-decoration: none;
+    line-height: 1.2;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .hcphero__btn-text {
+    margin: 0;
+    font-style: normal;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: inherit;
+    white-space: nowrap;
+  }
+
+  .hcphero__btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+  }
+
+  .hcphero__btn--primary {
+    background: var(--hcp-primary-bg, #f0c073);
+    color: var(--hcp-primary-text, #1a1a1a);
+    border: 1px solid var(--hcp-primary-bg, #f0c073);
+  }
+
+  .hcphero__btn--secondary {
+    background: transparent;
+    color: var(--hcp-secondary-text, #1a1a1a);
+    border: 1px solid var(--hcp-secondary-border, #cbb08a);
+  }
+
+  .hcphero__usps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .hcphero__usp {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 6px;
+    padding: 7px 15px;
+    border: 1px solid var(--hcp-usp-border, #ded5c6);
+    border-radius: 999px;
+    background: #ffffff;
+    line-height: 1.2;
+    color: var(--hcp-usp-text, #3a3530);
+    white-space: nowrap;
+  }
+
+  .hcphero__usp-text {
+    margin: 0;
+    min-width: 0;
+    font-style: normal;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.2;
+    color: inherit;
+  }
+
+  .hcphero__usp-icon {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    color: var(--hcp-usp-icon, #3a3530);
+  }
+
+  .hcphero__media {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hcphero__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--hcp-radius, 18px);
+  }
+
+  .hcphero__image--placeholder {
+    background: rgba(0, 0, 0, 0.03);
+  }
+
+  @media screen and (max-width: 1700px) {
+    .hcphero__bar-inner,
+    .hcphero__inner {
+      padding-inline: 48px;
+    }
+
+    .hcphero__inner {
+      gap: 64px;
+      padding-block: 64px;
+    }
+
+    .hcphero__heading {
+      font-size: 42px;
+    }
+  }
+
+  @media screen and (max-width: 1400px) {
+    .hcphero__inner {
+      gap: 48px;
+      padding-block: 56px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+
+    .hcphero__badge {
+      --hcp-logo-size: 72px;
+      --hcp-logo-out: 36px;
+    }
+
+    .hcphero__badge-text {
+      font-size: 11px;
+    }
+
+    .hcphero__heading {
+      font-size: 36px;
+    }
+
+    .hcphero__body {
+      font-size: 15px;
+    }
+
+    .hcphero__btn {
+      padding: 13px 26px;
+    }
+
+    .hcphero__btn-text {
+      font-size: 12px;
+    }
+  }
+
+  @media screen and (max-width: 1350px) {
+    .hcphero__bar-inner,
+    .hcphero__inner {
+      padding-inline: 36px;
+    }
+
+    .hcphero__heading {
+      font-size: 32px;
+      max-width: 22ch;
+    }
+
+    .hcphero__body {
+      font-size: 14px;
+    }
+
+    .hcphero__usp {
+      padding: 6px 13px;
+    }
+
+    .hcphero__usp-text {
+      font-size: 12px;
+    }
+  }
+
+  @media screen and (max-width: 1110px) {
+    .hcphero__inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+      padding-block: 72px;
+    }
+
+    .hcphero__content {
+      align-items: center;
+      text-align: center;
+    }
+
+    .hcphero__badge {
+      --hcp-logo-size: 64px;
+      --hcp-logo-out: 32px;
+
+      margin-inline: auto;
+    }
+
+    .hcphero__heading {
+      font-size: 34px;
+      max-width: 20ch;
+    }
+
+    .hcphero__body {
+      font-size: 16px;
+      max-width: 100%;
+    }
+
+    .hcphero__buttons,
+    .hcphero__usps {
+      justify-content: center;
+    }
+
+    .hcphero__btn {
+      padding: 17px 38px;
+    }
+
+    .hcphero__btn-text {
+      font-size: 15px;
+    }
+
+    .hcphero__image {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .hcphero__bar-inner {
+      padding-inline: 24px;
+    }
+
+    .hcphero__bar-text,
+    .hcphero__bar-link {
+      font-size: 12px;
+    }
+
+    .hcphero__bar-link--secondary {
+      display: none;
+    }
+
+    .hcphero__inner {
+      padding-inline: 24px;
+      padding-block: 52px;
+      gap: 28px;
+    }
+
+    .hcphero__content {
+      align-items: flex-start;
+      text-align: left;
+      gap: 18px;
+    }
+
+    .hcphero__badge {
+      --hcp-logo-size: 68px;
+      --hcp-logo-out: 32px;
+
+      margin-inline-start: var(--hcp-logo-out);
+      margin-inline-end: 0;
+      margin-bottom: 4px;
+      padding-block: 8px;
+      padding-inline-end: 22px;
+    }
+
+    .hcphero__badge-text {
+      font-size: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .hcphero__heading {
+      font-size: 28px;
+      max-width: 100%;
+    }
+
+    .hcphero__body,
+    .hcphero__body p {
+      font-size: 18px !important;
+      line-height: 1.55;
+    }
+
+    .hcphero__buttons {
+      flex-direction: column;
+      flex-wrap: wrap;
+      width: 100%;
+      gap: 12px;
+    }
+
+    .hcphero__btn-text {
+      font-size: 15px;
+    }
+
+    .hcphero__btn {
+      width: 100%;
+      flex: 1 1 auto;
+    }
+
+    .hcphero__usps {
+      display: none;
+    }
+
+    .hcphero__image {
+      aspect-ratio: 1 / 1;
+    }
+  }
+
+  @media screen and (min-width: 651px) and (max-width: 768px) {
+    .hcphero__content {
+      align-items: center;
+      text-align: center;
+    }
+
+    .hcphero__badge {
+      margin-inline: auto;
+    }
+
+    .hcphero__buttons {
+      align-items: center;
+    }
+  }
+
+  @media screen and (max-width: 650px) {
+    .hcphero__heading {
+      font-size: 28px;
+    }
+  }
+
+  @media screen and (max-width: 450px) {
+    .hcphero__bar-inner,
+    .hcphero__inner {
+      padding-inline: 18px;
+    }
+
+    .hcphero__badge {
+      --hcp-logo-size: 66px;
+      --hcp-logo-out: 31px;
+    }
+
+    .hcphero__badge-text {
+      font-size: 11px;
+    }
+
+    .hcphero__heading {
+      font-size: 28px;
+    }
+
+    .hcphero__body,
+    .hcphero__body p {
+      font-size: 18px !important;
+      line-height: 1.55;
+    }
+
+    .hcphero__btn {
+      padding: 13px 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hcphero__btn {
+      transition: none;
+    }
+  }
+</style>
+
+<section
+  class="hcphero"
+  style="--hcp-bar-bg: {{ section.settings.bar_background }}; --hcp-bar-text: {{ section.settings.bar_text_color }}; --hcp-bg: {{ section.settings.background_color }}; --hcp-heading: {{ section.settings.heading_color }}; --hcp-body: {{ section.settings.body_color }}; --hcp-badge-border: {{ section.settings.badge_border_color }}; --hcp-badge-text: {{ section.settings.badge_text_color }}; --hcp-primary-bg: {{ section.settings.primary_button_bg }}; --hcp-primary-text: {{ section.settings.primary_button_text }}; --hcp-secondary-text: {{ section.settings.secondary_button_text }}; --hcp-secondary-border: {{ section.settings.secondary_button_border }}; --hcp-usp-border: {{ section.settings.usp_border_color }}; --hcp-usp-text: {{ section.settings.usp_text_color }}; --hcp-usp-icon: {{ section.settings.usp_icon_color }}; --hcp-radius: {{ section.settings.image_radius }}px;"
+>
+  {%- if section.settings.show_bar -%}
+    <div class="hcphero__bar">
+      <div class="hcphero__bar-inner">
+        {%- if section.settings.bar_text != blank -%}
+          <p class="hcphero__bar-text">{{ section.settings.bar_text }}</p>
+        {%- endif -%}
+        <div class="hcphero__bar-links">
+          {%- if section.settings.bar_link_one_label != blank -%}
+            <a class="hcphero__bar-link hcphero__bar-link--primary request_sample" href="{{ section.settings.bar_link_one_url | default: '#' }}">{{ section.settings.bar_link_one_label }}</a>
+          {%- endif -%}
+          {%- if section.settings.bar_link_two_label != blank -%}
+            {%- assign hcp_two = section.settings.bar_link_two_url | default: '#' -%}
+            <a class="hcphero__bar-link hcphero__bar-link--secondary" href="{{ hcp_two }}"{% if hcp_two contains '.pdf' %} target="_blank" rel="noopener"{% endif %}>{{ section.settings.bar_link_two_label }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="hcphero__inner">
+    <div class="hcphero__content">
+      {%- if section.settings.badge_logo != blank or section.settings.badge_text != blank -%}
+        <div class="hcphero__badge">
+          {%- if section.settings.badge_logo != blank -%}
+            <img class="hcphero__badge-logo" src="{{ section.settings.badge_logo | image_url: width: 264 }}" width="88" height="88" loading="eager" alt="{{ section.settings.badge_text | default: shop.name | escape }}">
+          {%- endif -%}
+          {%- if section.settings.badge_text != blank -%}
+            <p class="hcphero__badge-text">{{ section.settings.badge_text }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h1 class="hcphero__heading">{{ section.settings.heading }}</h1>
+      {%- endif -%}
+
+      {%- if section.settings.body != blank -%}
+        <div class="hcphero__body">{{ section.settings.body }}</div>
+      {%- endif -%}
+
+      {%- if section.settings.primary_label != blank or section.settings.secondary_label != blank -%}
+        <div class="hcphero__buttons">
+          {%- if section.settings.primary_label != blank -%}
+            <a class="hcphero__btn hcphero__btn--primary request_sample" href="{{ section.settings.primary_url | default: '#' }}"><p class="hcphero__btn-text">{{ section.settings.primary_label }}</p></a>
+          {%- endif -%}
+          {%- if section.settings.secondary_label != blank -%}
+            {%- assign hcp_sec = section.settings.secondary_url | default: '#' -%}
+            <a class="hcphero__btn hcphero__btn--secondary" href="{{ hcp_sec }}"{% if hcp_sec contains '.pdf' %} target="_blank" rel="noopener"{% endif %}><p class="hcphero__btn-text">{{ section.settings.secondary_label }}</p></a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="hcphero__usps">
+          {%- for block in section.blocks -%}
+            {%- if block.settings.text != blank -%}
+              <li class="hcphero__usp" {{ block.shopify_attributes }}>
+                <svg class="hcphero__usp-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 8.5 6.2 11.5 13 4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <p class="hcphero__usp-text">{{ block.settings.text }}</p>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="hcphero__media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1400 | image_tag: class: 'hcphero__image', loading: 'eager', fetchpriority: 'high', alt: section.settings.image.alt | default: section.settings.heading, widths: '400, 600, 800, 1000, 1200, 1400', sizes: '(min-width: 1111px) 46vw, 100vw' }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'hcphero__image hcphero__image--placeholder' }}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Healthcare hero",
+  "class": "custom-hcphero",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "Top bar" },
+    { "type": "checkbox", "id": "show_bar", "label": "Show top bar", "default": true },
+    { "type": "text", "id": "bar_text", "label": "Bar text", "default": "For healthcare professionals and care providers" },
+    { "type": "text", "id": "bar_link_one_label", "label": "Link 1 label", "default": "Request Samples" },
+    { "type": "text", "id": "bar_link_one_url", "label": "Link 1 URL", "info": "Full URL, /pages/... path, or #anchor" },
+    { "type": "text", "id": "bar_link_two_label", "label": "Link 2 label", "default": "Download Resources" },
+    { "type": "text", "id": "bar_link_two_url", "label": "Link 2 URL", "info": "Paste the full CDN file URL for a PDF" },
+    { "type": "header", "content": "Badge" },
+    { "type": "image_picker", "id": "badge_logo", "label": "Badge logo" },
+    { "type": "text", "id": "badge_text", "label": "Badge text", "default": "For healthcare professionals" },
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Nutrition support when eating becomes difficult" },
+    { "type": "richtext", "id": "body", "label": "Body text", "default": "<p>Nutri-Ice is a high-calorie, high-protein fortified ice cream for people with reduced appetites. Developed by a Consultant Oncologist and made in the UK, it helps make nutrition easier when every mouthful matters.</p>" },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "primary_label", "label": "Primary button label", "default": "Request a sample pack" },
+    { "type": "url", "id": "primary_url", "label": "Primary button link" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary button label", "default": "Speak to our team" },
+    { "type": "text", "id": "secondary_url", "label": "Secondary button link" },
+    { "type": "header", "content": "Image" },
+    { "type": "image_picker", "id": "image", "label": "Hero image" },
+    { "type": "range", "id": "image_radius", "label": "Image corner radius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 18 },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bar_background", "label": "Bar background", "default": "#d08a52" },
+    { "type": "color", "id": "bar_text_color", "label": "Bar text", "default": "#ffffff" },
+    { "type": "color", "id": "background_color", "label": "Section background", "default": "#fdf8f1" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#1a1a1a" },
+    { "type": "color", "id": "body_color", "label": "Body text", "default": "#4a4540" },
+    { "type": "color", "id": "badge_border_color", "label": "Badge border", "default": "#e2c48d" },
+    { "type": "color", "id": "badge_text_color", "label": "Badge text", "default": "#a9762f" },
+    { "type": "color", "id": "primary_button_bg", "label": "Primary button background", "default": "#f0c073" },
+    { "type": "color", "id": "primary_button_text", "label": "Primary button text", "default": "#1a1a1a" },
+    { "type": "color", "id": "secondary_button_text", "label": "Secondary button text", "default": "#1a1a1a" },
+    { "type": "color", "id": "secondary_button_border", "label": "Secondary button border", "default": "#cbb08a" },
+    { "type": "color", "id": "usp_border_color", "label": "USP border", "default": "#ded5c6" },
+    { "type": "color", "id": "usp_text_color", "label": "USP text", "default": "#3a3530" },
+    { "type": "color", "id": "usp_icon_color", "label": "USP checkmark", "default": "#3a3530" }
+  ],
+  "blocks": [
+    {
+      "type": "usp",
+      "name": "USP",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Made in the UK" }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Healthcare hero",
+      "blocks": [
+        { "type": "usp", "settings": { "text": "Developed by a Consultant Oncologist" } },
+        { "type": "usp", "settings": { "text": "Made in the UK" } },
+        { "type": "usp", "settings": { "text": "Designed for reduced appetites" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

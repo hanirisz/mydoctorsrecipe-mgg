@@ -1,0 +1,418 @@
+{% doc %}
+  @prompt
+    please create a final shop now section, please create a shop now section that fits with the rest of the page
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-final-shop-section-{{ ai_gen_id }} {
+    padding: {{ block.settings.section_padding }}px 20px;
+    background: {{ block.settings.background_color }};
+    text-align: center;
+    position: relative;
+  }
+
+  .ai-final-shop-container-{{ ai_gen_id }} {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .ai-final-shop-heading-{{ ai_gen_id }} {
+    font-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+    font-size: calc({{ block.settings.heading_size }}px * {{ settings.heading_scale | divided_by: 100.0 }});
+    color: {{ block.settings.text_color }};
+    margin: 0 0 {{ block.settings.spacing }}px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .ai-final-shop-subheading-{{ ai_gen_id }} {
+    font-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    font-size: calc({{ block.settings.subheading_size }}px * {{ settings.body_scale | divided_by: 100.0 }});
+    color: {{ block.settings.text_color }};
+    margin: 0 0 {{ block.settings.spacing | times: 1.5 }}px;
+    opacity: 0.8;
+    line-height: 1.5;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ai-final-shop-button-{{ ai_gen_id }} {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: {{ block.settings.button_padding }}px {{ block.settings.button_padding | times: 1.8 }}px;
+    background-color: {{ block.settings.button_color }};
+    color: {{ block.settings.button_text_color }};
+    text-decoration: none;
+    border-radius: {{ settings.buttons_radius }}px;
+    font-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    font-size: calc({{ block.settings.button_text_size }}px * {{ settings.body_scale | divided_by: 100.0 }});
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: {{ settings.buttons_border_thickness }}px solid {{ block.settings.button_color }};
+    box-shadow: {{ settings.buttons_shadow_horizontal_offset }}px {{ settings.buttons_shadow_vertical_offset }}px {{ settings.buttons_shadow_blur }}px rgba(0, 0, 0, {{ settings.buttons_shadow_opacity | divided_by: 100.0 }});
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ai-final-shop-button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_hover_color }};
+    border-color: {{ block.settings.button_hover_color }};
+    transform: translateY(-1px);
+  }
+
+  .ai-final-shop-button-{{ ai_gen_id }}:focus {
+    outline: 2px solid {{ block.settings.button_color }};
+    outline-offset: 2px;
+  }
+
+  .ai-final-shop-button-icon-{{ ai_gen_id }} {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.3s ease;
+  }
+
+  .ai-final-shop-button-{{ ai_gen_id }}:hover .ai-final-shop-button-icon-{{ ai_gen_id }} {
+    transform: translateX(3px);
+  }
+
+  .ai-final-shop-features-{{ ai_gen_id }} {
+    display: flex;
+    justify-content: center;
+    gap: {{ block.settings.spacing | times: 2 }}px;
+    margin-top: {{ block.settings.spacing | times: 1.5 }}px;
+    flex-wrap: wrap;
+  }
+
+  .ai-final-shop-feature-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    font-size: calc(14px * {{ settings.body_scale | divided_by: 100.0 }});
+    color: {{ block.settings.text_color }};
+    opacity: 0.9;
+  }
+
+  .ai-final-shop-feature-icon-{{ ai_gen_id }} {
+    width: 16px;
+    height: 16px;
+    color: {{ block.settings.feature_icon_color }};
+  }
+
+  .ai-final-shop-urgency-{{ ai_gen_id }} {
+    display: inline-block;
+    background-color: {{ block.settings.urgency_bg_color }};
+    color: {{ block.settings.urgency_text_color }};
+    padding: 6px 12px;
+    border-radius: {{ settings.buttons_radius }}px;
+    font-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    font-size: calc(12px * {{ settings.body_scale | divided_by: 100.0 }});
+    font-weight: 600;
+    margin-bottom: {{ block.settings.spacing }}px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-final-shop-section-{{ ai_gen_id }} {
+      padding: {{ block.settings.section_padding | times: 0.7 }}px 16px;
+    }
+
+    .ai-final-shop-heading-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.heading_size | times: 0.8 }}px * {{ settings.heading_scale | divided_by: 100.0 }});
+    }
+
+    .ai-final-shop-subheading-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.subheading_size | times: 0.9 }}px * {{ settings.body_scale | divided_by: 100.0 }});
+    }
+
+    .ai-final-shop-button-{{ ai_gen_id }} {
+      padding: {{ block.settings.button_padding | times: 0.8 }}px {{ block.settings.button_padding | times: 1.4 }}px;
+      font-size: calc({{ block.settings.button_text_size | times: 0.9 }}px * {{ settings.body_scale | divided_by: 100.0 }});
+    }
+
+    .ai-final-shop-features-{{ ai_gen_id }} {
+      gap: {{ block.settings.spacing }}px;
+      margin-top: {{ block.settings.spacing }}px;
+    }
+  }
+{% endstyle %}
+
+<section class="ai-final-shop-section-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-final-shop-container-{{ ai_gen_id }}">
+    {% if block.settings.urgency_text != blank %}
+      <div class="ai-final-shop-urgency-{{ ai_gen_id }}">
+        {{ block.settings.urgency_text }}
+      </div>
+    {% endif %}
+
+    {% if block.settings.heading != blank %}
+      <h2 class="ai-final-shop-heading-{{ ai_gen_id }}">
+        {{ block.settings.heading }}
+      </h2>
+    {% endif %}
+
+    {% if block.settings.subheading != blank %}
+      <p class="ai-final-shop-subheading-{{ ai_gen_id }}">
+        {{ block.settings.subheading }}
+      </p>
+    {% endif %}
+
+    {% if block.settings.button_text != blank %}
+      <a 
+        href="{{ block.settings.button_link | default: '/collections/all' }}"
+        class="ai-final-shop-button-{{ ai_gen_id }}"
+      >
+        {{ block.settings.button_text }}
+        {% if block.settings.show_arrow %}
+          <svg
+            class="ai-final-shop-button-icon-{{ ai_gen_id }}"
+            xmlns="http://www.w3.org/2000/svg" 
+            fill="none" 
+            viewBox="0 0 24 24" 
+            stroke="currentColor"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        {% endif %}
+      </a>
+    {% endif %}
+
+    {% if block.settings.show_features %}
+      <div class="ai-final-shop-features-{{ ai_gen_id }}">
+        {% if block.settings.feature_1_text != blank %}
+          <div class="ai-final-shop-feature-{{ ai_gen_id }}">
+            <svg class="ai-final-shop-feature-icon-{{ ai_gen_id }}" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            {{ block.settings.feature_1_text }}
+          </div>
+        {% endif %}
+
+        {% if block.settings.feature_2_text != blank %}
+          <div class="ai-final-shop-feature-{{ ai_gen_id }}">
+            <svg class="ai-final-shop-feature-icon-{{ ai_gen_id }}" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            {{ block.settings.feature_2_text }}
+          </div>
+        {% endif %}
+
+        {% if block.settings.feature_3_text != blank %}
+          <div class="ai-final-shop-feature-{{ ai_gen_id }}">
+            <svg class="ai-final-shop-feature-icon-{{ ai_gen_id }}" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+            {{ block.settings.feature_3_text }}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop now section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "urgency_text",
+      "label": "Urgency text",
+      "default": "Limited time"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Ready to Transform Your Health?"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Join thousands of satisfied customers who have already experienced the benefits of our premium health products."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrow",
+      "label": "Show arrow icon",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Features"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_features",
+      "label": "Show feature list",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "feature_1_text",
+      "label": "Feature 1",
+      "default": "Free shipping"
+    },
+    {
+      "type": "text",
+      "id": "feature_2_text",
+      "label": "Feature 2",
+      "default": "30-day guarantee"
+    },
+    {
+      "type": "text",
+      "id": "feature_3_text",
+      "label": "Feature 3",
+      "default": "Premium quality"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button color",
+      "default": "#f8cb79"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_color",
+      "label": "Button hover color",
+      "default": "#334FB4"
+    },
+    {
+      "type": "color",
+      "id": "urgency_bg_color",
+      "label": "Urgency background color",
+      "default": "#334FB4"
+    },
+    {
+      "type": "color",
+      "id": "urgency_text_color",
+      "label": "Urgency text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "feature_icon_color",
+      "label": "Feature icon color",
+      "default": "#334FB4"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "subheading_size",
+      "label": "Subheading size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "button_text_size",
+      "label": "Button text size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "label": "Section padding",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "spacing",
+      "label": "Element spacing",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "button_padding",
+      "label": "Button padding",
+      "min": 8,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop now section"
+    }
+  ],
+  "tag": null
+}
+{% endschema %}

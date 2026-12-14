@@ -1,0 +1,781 @@
+<style>
+  .sreq {
+    background: var(--sq-bg, #ffffff);
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .sreq__inner {
+    max-width: 1700px;
+    margin-inline: auto;
+    padding-inline: 60px;
+    padding-block: 72px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: 72px;
+  }
+
+  .sreq__intro {
+    position: sticky;
+    top: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .sreq__eyebrow {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--sq-eyebrow, #a9762f);
+  }
+
+  .sreq__heading {
+    margin: 0;
+    font-size: 34px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+    color: var(--sq-heading, #1a1a1a);
+  }
+
+  .sreq__body,
+  .sreq__body p {
+    margin: 0;
+    max-width: 46ch;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--sq-body, #4a4540);
+  }
+
+  .sreq__panel {
+    min-width: 0;
+    padding: 34px 36px;
+    border: 1px solid var(--sq-panel-border, #e8dcc6);
+    border-radius: var(--sq-radius, 16px);
+    background: var(--sq-panel-bg, #fdfbf6);
+  }
+
+  .sreq__panel form {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    margin: 0 !important;
+    width: 100%;
+  }
+
+  .sreq__group {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .sreq__group-label {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--sq-group-label, #a9762f);
+  }
+
+  .sreq__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 22px;
+  }
+
+  .sreq__field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .sreq__field--full {
+    grid-column: 1 / -1;
+  }
+
+  .sreq__label {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--sq-label, #1a1a1a);
+  }
+
+  .sreq__optional {
+    font-weight: 400;
+    color: var(--sq-optional, #7d7268);
+  }
+
+  .sreq__input,
+  .sreq__select,
+  .sreq__textarea {
+    width: 100% !important;
+    padding: 12px 20px !important;
+    border: 1px solid var(--sq-input-border, #ddd0b8) !important;
+    border-radius: 999px !important;
+    background: var(--sq-input-bg, #ffffff) !important;
+    box-shadow: none !important;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--sq-input-text, #1a1a1a);
+  }
+
+  .sreq__textarea {
+    min-height: 108px;
+    border-radius: 18px !important;
+    resize: vertical;
+  }
+
+  .sreq__input:focus,
+  .sreq__select:focus,
+  .sreq__textarea:focus {
+    outline: 2px solid var(--sq-focus, #c08a33);
+    outline-offset: 1px;
+  }
+
+  .sreq__input::placeholder,
+  .sreq__textarea::placeholder {
+    color: var(--sq-placeholder, #a2968a);
+    opacity: 1;
+  }
+
+  .sreq__select:has(option[value=""]:checked) {
+    color: var(--sq-placeholder, #a2968a);
+  }
+
+  .sreq__select option {
+    color: var(--sq-input-text, #1a1a1a);
+  }
+
+  .sreq__options {
+    display: grid;
+    grid-template-columns: repeat(var(--sq-option-cols, 3), minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .sreq__options--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sreq__option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 11px 16px;
+    border: 1px solid var(--sq-option-border, #ddd0b8);
+    border-radius: 999px;
+    background: var(--sq-option-bg, #ffffff);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .sreq__option:has(input:checked) {
+    border-color: var(--sq-option-active, #d8a34a);
+    background: var(--sq-option-active-bg, #fdf1dc);
+  }
+
+  .sreq__option input {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: var(--sq-accent, #c08a33);
+    cursor: pointer;
+  }
+
+  .sreq__option span {
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--sq-option-text, #3a3530);
+  }
+
+  .sreq__consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: -14px;
+    padding: 15px 20px;
+    border: 2px dashed var(--sq-consent-border, #e0c69b);
+    border-radius: 16px;
+    background: var(--sq-consent-bg, #ffffff);
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .sreq__consent:has(input:checked) {
+    border-color: var(--sq-consent-border-on, #d8a34a);
+    background: var(--sq-consent-bg-on, #fdf1dc);
+  }
+
+  .sreq__consent input {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+    accent-color: var(--sq-accent, #c08a33);
+    cursor: pointer;
+  }
+
+  .sreq__consent label,
+  .sreq__consent label p {
+    margin: 0;
+    min-width: 0;
+    font-size: 14px !important;
+    line-height: 1.5;
+    color: var(--sq-consent-text, #4a4540);
+    cursor: pointer;
+  }
+
+  .sreq__consent a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .sreq__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 15px 26px;
+    border: 1px solid var(--sq-submit-bg, #f2c778);
+    border-radius: 999px;
+    background: var(--sq-submit-bg, #f2c778);
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: var(--sq-submit-text, #1a1a1a);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .sreq__submit:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+  }
+
+  .sreq__success {
+    margin: 0;
+    padding: 16px 20px;
+    border: 1px solid var(--sq-input-border, #ddd0b8);
+    border-radius: 10px;
+    background: var(--sq-consent-bg, #ffffff);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--sq-body, #4a4540);
+  }
+
+  .sreq__errors {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--sq-error, #a33a1f);
+  }
+
+  .sreq,
+  .sreq__panel,
+  .sreq__panel *,
+  .sreq__body,
+  .sreq__body *,
+  .sreq__input,
+  .sreq__select,
+  .sreq__textarea,
+  .sreq__submit {
+    font-family: var(--sq-font) !important;
+  }
+
+  .sreq__heading {
+    font-family: gelica, sans-serif !important;
+  }
+
+  @media screen and (max-width: 1700px) {
+    .sreq__inner {
+      padding-inline: 48px;
+      padding-block: 64px;
+      gap: 60px;
+    }
+
+    .sreq__heading {
+      font-size: 32px;
+    }
+  }
+
+  @media screen and (max-width: 1400px) {
+    .sreq__inner {
+      padding-block: 56px;
+      gap: 48px;
+    }
+
+    .sreq__heading {
+      font-size: 30px;
+    }
+
+    .sreq__body,
+    .sreq__body p {
+      font-size: 15px;
+    }
+
+    .sreq__panel {
+      padding: 30px 30px;
+    }
+  }
+
+  @media screen and (max-width: 1350px) {
+    .sreq__inner {
+      padding-inline: 36px;
+      gap: 40px;
+    }
+
+    .sreq__heading {
+      font-size: 28px;
+    }
+
+    .sreq__body,
+    .sreq__body p {
+      font-size: 14px;
+      max-width: 100%;
+    }
+
+    .sreq__panel {
+      padding: 26px 26px;
+    }
+
+    .sreq__options {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sreq__option span {
+      font-size: 12px;
+    }
+  }
+
+  @media screen and (max-width: 1110px) {
+    .sreq__inner {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 72px;
+      gap: 32px;
+    }
+
+    .sreq__intro {
+      position: static;
+      top: auto;
+    }
+
+    .sreq__heading {
+      font-size: 30px;
+    }
+
+    .sreq__body,
+    .sreq__body p {
+      font-size: 16px;
+      max-width: 72ch;
+    }
+
+    .sreq__panel {
+      padding: 32px 32px;
+    }
+
+    .sreq__options {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .sreq__option span {
+      font-size: 13px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .sreq__inner {
+      padding-inline: 24px;
+      padding-block: 52px;
+      gap: 24px;
+    }
+
+    .sreq__intro {
+      gap: 12px;
+    }
+
+    .sreq__eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .sreq__heading {
+      font-size: 28px;
+    }
+
+    .sreq__body,
+    .sreq__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .sreq__panel {
+      padding: 24px 20px;
+      border-radius: 14px;
+    }
+
+    .sreq__panel form {
+      gap: 22px;
+    }
+
+    .sreq__input,
+    .sreq__select,
+    .sreq__textarea {
+      font-size: 16px !important;
+    }
+
+    .sreq__fields {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .sreq__options {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .sreq__option {
+      padding: 10px 13px;
+    }
+
+    .sreq__option span {
+      font-size: 12px;
+    }
+
+    .sreq__label {
+      font-size: 13px;
+    }
+  }
+
+  @media screen and (max-width: 650px) {
+    .sreq__heading {
+      font-size: 28px;
+    }
+  }
+
+  @media screen and (max-width: 450px) {
+    .sreq__inner {
+      padding-inline: 18px;
+      padding-block: 36px;
+    }
+
+    .sreq__eyebrow {
+      font-size: 11px;
+    }
+
+    .sreq__heading {
+      font-size: 28px;
+    }
+
+    .sreq__body,
+    .sreq__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .sreq__panel {
+      padding: 20px 16px;
+    }
+
+    .sreq__options {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .sreq__option {
+      align-items: center;
+      padding: 10px 12px;
+    }
+
+    .sreq__option input {
+      margin-top: 0;
+    }
+
+    .sreq__option span {
+      font-size: 12px;
+      overflow-wrap: break-word;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sreq__submit,
+    .sreq__option,
+    .sreq__consent {
+      transition: none;
+    }
+  }
+</style>
+
+<section
+  class="sreq"
+  style="--sq-font: quasimoda, sans-serif; --sq-bg: {{ section.settings.background_color }}; --sq-eyebrow: {{ section.settings.eyebrow_color }}; --sq-heading: {{ section.settings.heading_color }}; --sq-body: {{ section.settings.body_color }}; --sq-panel-bg: {{ section.settings.panel_background }}; --sq-panel-border: {{ section.settings.panel_border_color }}; --sq-group-label: {{ section.settings.group_label_color }}; --sq-label: {{ section.settings.label_color }}; --sq-optional: {{ section.settings.optional_color }}; --sq-input-bg: {{ section.settings.input_background }}; --sq-input-border: {{ section.settings.input_border_color }}; --sq-input-text: {{ section.settings.input_text_color }}; --sq-placeholder: {{ section.settings.placeholder_color }}; --sq-option-bg: {{ section.settings.option_background }}; --sq-option-border: {{ section.settings.option_border_color }}; --sq-option-active: {{ section.settings.option_active_border }}; --sq-option-active-bg: {{ section.settings.option_active_background }}; --sq-option-text: {{ section.settings.option_text_color }}; --sq-accent: {{ section.settings.accent_color }}; --sq-focus: {{ section.settings.accent_color }}; --sq-consent-bg: {{ section.settings.consent_background }}; --sq-consent-border: {{ section.settings.consent_border_color }}; --sq-consent-border-on: {{ section.settings.consent_border_on }}; --sq-consent-bg-on: {{ section.settings.consent_background_on }}; --sq-consent-text: {{ section.settings.consent_text_color }}; --sq-submit-bg: {{ section.settings.submit_background }}; --sq-submit-text: {{ section.settings.submit_text_color }}; --sq-error: {{ section.settings.error_color }}; --sq-radius: {{ section.settings.panel_radius }}px;"
+>
+  <div class="sreq__inner">
+    <div class="sreq__intro">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="sreq__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="sreq__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.body != blank -%}
+        <div class="sreq__body">{{ section.settings.body }}</div>
+      {%- endif -%}
+    </div>
+
+    <div class="sreq__panel">
+      {% form 'contact' %}
+        {% if form.posted_successfully? %}
+          <p class="sreq__success">{{ section.settings.success_message }}</p>
+        {% else %}
+
+          <div class="sreq__group">
+            <p class="sreq__group-label">{{ section.settings.about_label }}</p>
+            <div class="sreq__fields">
+              <div class="sreq__field">
+                <label class="sreq__label" for="sreq-first-{{ section.id }}">{{ section.settings.first_name_label }}</label>
+                <input class="sreq__input" id="sreq-first-{{ section.id }}" type="text" name="contact[first name]" placeholder="{{ section.settings.first_name_placeholder }}" required>
+              </div>
+              <div class="sreq__field">
+                <label class="sreq__label" for="sreq-last-{{ section.id }}">{{ section.settings.last_name_label }}</label>
+                <input class="sreq__input" id="sreq-last-{{ section.id }}" type="text" name="contact[last name]" placeholder="{{ section.settings.last_name_placeholder }}" required>
+              </div>
+              <div class="sreq__field">
+                <label class="sreq__label" for="sreq-email-{{ section.id }}">{{ section.settings.email_label }}</label>
+                <input class="sreq__input" id="sreq-email-{{ section.id }}" type="email" name="contact[email]" placeholder="{{ section.settings.email_placeholder }}" required>
+              </div>
+              <div class="sreq__field">
+                <label class="sreq__label" for="sreq-phone-{{ section.id }}">{{ section.settings.phone_label }} <span class="sreq__optional">{{ section.settings.optional_text }}</span></label>
+                <input class="sreq__input" id="sreq-phone-{{ section.id }}" type="tel" name="contact[phone]" placeholder="{{ section.settings.phone_placeholder }}">
+              </div>
+              <div class="sreq__field">
+                <label class="sreq__label" for="sreq-job-{{ section.id }}">{{ section.settings.job_label }}</label>
+                <input class="sreq__input" id="sreq-job-{{ section.id }}" type="text" name="contact[job title]" placeholder="{{ section.settings.job_placeholder }}">
+              </div>
+              <div class="sreq__field">
+                <label class="sreq__label" for="sreq-role-{{ section.id }}">{{ section.settings.role_label }}</label>
+                <select class="sreq__select" id="sreq-role-{{ section.id }}" name="contact[professional role]">
+                  <option value="">{{ section.settings.select_placeholder }}</option>
+                  {%- assign role_lines = section.settings.role_options | newline_to_br | split: '<br />' -%}
+                  {%- for line in role_lines -%}
+                    {%- assign clean = line | strip -%}
+                    {%- if clean != blank -%}
+                      <option value="{{ clean | escape }}">{{ clean }}</option>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="sreq__group">
+            <p class="sreq__group-label">{{ section.settings.org_label }}</p>
+            <div class="sreq__fields">
+              <div class="sreq__field">
+                <label class="sreq__label" for="sreq-org-{{ section.id }}">{{ section.settings.org_name_label }}</label>
+                <input class="sreq__input" id="sreq-org-{{ section.id }}" type="text" name="contact[organisation]" placeholder="{{ section.settings.org_name_placeholder }}">
+              </div>
+              <div class="sreq__field">
+                <label class="sreq__label" for="sreq-orgtype-{{ section.id }}">{{ section.settings.org_type_label }}</label>
+                <select class="sreq__select" id="sreq-orgtype-{{ section.id }}" name="contact[organisation type]">
+                  <option value="">{{ section.settings.select_placeholder }}</option>
+                  {%- assign type_lines = section.settings.org_type_options | newline_to_br | split: '<br />' -%}
+                  {%- for line in type_lines -%}
+                    {%- assign clean = line | strip -%}
+                    {%- if clean != blank -%}
+                      <option value="{{ clean | escape }}">{{ clean }}</option>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </select>
+              </div>
+              <div class="sreq__field">
+                <label class="sreq__label" for="sreq-postcode-{{ section.id }}">{{ section.settings.postcode_label }}</label>
+                <input class="sreq__input" id="sreq-postcode-{{ section.id }}" type="text" name="contact[organisation postcode]" placeholder="{{ section.settings.postcode_placeholder }}">
+              </div>
+              <div class="sreq__field">
+                <label class="sreq__label" for="sreq-people-{{ section.id }}">{{ section.settings.people_label }} <span class="sreq__optional">{{ section.settings.optional_text }}</span></label>
+                <input class="sreq__input" id="sreq-people-{{ section.id }}" type="text" name="contact[people supported]" placeholder="{{ section.settings.people_placeholder }}">
+              </div>
+            </div>
+          </div>
+
+          {%- assign interest_lines = section.settings.interest_options | newline_to_br | split: '<br />' -%}
+          {%- if interest_lines.size > 0 -%}
+            <div class="sreq__group">
+              <p class="sreq__group-label">{{ section.settings.interest_label }}</p>
+              <div class="sreq__options">
+                {%- for line in interest_lines -%}
+                  {%- assign clean = line | strip -%}
+                  {%- if clean != blank -%}
+                    <label class="sreq__option">
+                      <input type="checkbox" name="contact[interest: {{ clean | escape }}]" value="Yes">
+                      <span>{{ clean }}</span>
+                    </label>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endif -%}
+
+          {%- assign format_lines = section.settings.format_options | newline_to_br | split: '<br />' -%}
+          {%- if format_lines.size > 0 -%}
+            <div class="sreq__group">
+              <p class="sreq__group-label">{{ section.settings.format_label }}</p>
+              <div class="sreq__options sreq__options--two">
+                {%- for line in format_lines -%}
+                  {%- assign clean = line | strip -%}
+                  {%- if clean != blank -%}
+                    <label class="sreq__option">
+                      <input type="radio" name="contact[preferred format]" value="{{ clean | escape }}">
+                      <span>{{ clean }}</span>
+                    </label>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.show_help_field or section.settings.show_notes_field -%}
+            <div class="sreq__group">
+              <p class="sreq__group-label">{{ section.settings.help_label }}</p>
+              <div class="sreq__fields">
+                {%- if section.settings.show_help_field -%}
+                  <div class="sreq__field sreq__field--full">
+                    <label class="sreq__label" for="sreq-help-{{ section.id }}">{{ section.settings.help_field_label }}</label>
+                    <select class="sreq__select" id="sreq-help-{{ section.id }}" name="contact[help with]">
+                      <option value="">{{ section.settings.select_placeholder }}</option>
+                      {%- assign help_lines = section.settings.help_options | newline_to_br | split: '<br />' -%}
+                      {%- for line in help_lines -%}
+                        {%- assign clean = line | strip -%}
+                        {%- if clean != blank -%}
+                          <option value="{{ clean | escape }}">{{ clean }}</option>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </select>
+                  </div>
+                {%- endif -%}
+                {%- if section.settings.show_notes_field -%}
+                  <div class="sreq__field sreq__field--full">
+                    <label class="sreq__label" for="sreq-notes-{{ section.id }}">{{ section.settings.notes_label }} <span class="sreq__optional">{{ section.settings.optional_text }}</span></label>
+                    <textarea class="sreq__textarea" id="sreq-notes-{{ section.id }}" name="contact[body]" rows="4" placeholder="{{ section.settings.notes_placeholder }}"></textarea>
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+
+          <div class="sreq__consent">
+            <input id="sreq-consent-{{ section.id }}" type="checkbox" name="contact[consent]" value="Agreed" required>
+            <label for="sreq-consent-{{ section.id }}">{{ section.settings.consent_text }}</label>
+          </div>
+
+          <div class="sreq__errors">{{ form.errors | default_errors }}</div>
+
+          <button class="sreq__submit" type="submit">{{ section.settings.submit_label }}</button>
+
+        {% endif %}
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Sample request",
+  "class": "custom-sreq",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Request a sample pack" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "See whether Nutri-Ice could support the people in your care" },
+    { "type": "richtext", "id": "body", "label": "Body text", "default": "<p>Tell us about your role and organisation, and our team will contact you with sample availability, product information and suitable next steps.</p>" },
+    { "type": "text", "id": "about_label", "label": "Section 1 label", "default": "About you" },
+    { "type": "text", "id": "first_name_label", "label": "First name label", "default": "First name" },
+    { "type": "text", "id": "last_name_label", "label": "Last name label", "default": "Last name" },
+    { "type": "text", "id": "email_label", "label": "Email label", "default": "Work email" },
+    { "type": "text", "id": "phone_label", "label": "Phone label", "default": "Phone number" },
+    { "type": "text", "id": "job_label", "label": "Job title label", "default": "Job title" },
+    { "type": "text", "id": "role_label", "label": "Professional role label", "default": "Professional role" },
+    { "type": "textarea", "id": "role_options", "label": "Professional role options", "default": "Dietitian\nNurse\nDoctor\nSpeech and language therapist\nCatering or foodservice\nCare manager\nProcurement\nOther" },
+    { "type": "text", "id": "org_label", "label": "Section 2 label", "default": "Your organisation" },
+    { "type": "text", "id": "org_name_label", "label": "Organisation name label", "default": "Organisation name" },
+    { "type": "text", "id": "org_type_label", "label": "Organisation type label", "default": "Organisation type" },
+    { "type": "textarea", "id": "org_type_options", "label": "Organisation type options", "default": "NHS trust or hospital\nPrivate hospital\nCare home\nHospice\nCommunity or home care\nCatering or foodservice\nWholesale or distribution\nOther" },
+    { "type": "text", "id": "postcode_label", "label": "Postcode label", "default": "Organisation postcode" },
+    { "type": "text", "id": "people_label", "label": "People supported label", "default": "Number of people supported" },
+    { "type": "text", "id": "interest_label", "label": "Section 3 label", "default": "Area of interest" },
+    { "type": "textarea", "id": "interest_options", "label": "Interest options", "default": "Reduced appetite\nOncology\nFrailty\nDementia care\nRecovery\nPalliative care\nWeight maintenance\nGeneral product info\nWholesale purchasing" },
+    { "type": "text", "id": "format_label", "label": "Section 4 label", "default": "Preferred product format" },
+    { "type": "textarea", "id": "format_options", "label": "Format options", "default": "100ml individual pots\n2L catering tub\n4.75L scooping tub\nUnsure" },
+    { "type": "checkbox", "id": "show_help_field", "label": "Show help dropdown", "default": true },
+    { "type": "checkbox", "id": "show_notes_field", "label": "Show additional notes field", "default": true },
+    { "type": "text", "id": "help_label", "label": "Section 5 label", "default": "How can we help?" },
+    { "type": "text", "id": "help_field_label", "label": "Help field label", "default": "What would you like help with?" },
+    { "type": "textarea", "id": "help_options", "label": "Help options", "default": "Requesting a sample pack\nProduct and nutritional information\nOrdering and wholesale supply\nSpeaking to the team\nSomething else" },
+    { "type": "text", "id": "notes_label", "label": "Notes label", "default": "Additional notes" },
+    { "type": "text", "id": "optional_text", "label": "Optional suffix", "default": "(optional)" },
+    { "type": "text", "id": "select_placeholder", "label": "Select placeholder", "default": "Please select" },
+    { "type": "text", "id": "first_name_placeholder", "label": "First name placeholder", "default": "Jane" },
+    { "type": "text", "id": "last_name_placeholder", "label": "Last name placeholder", "default": "Smith" },
+    { "type": "text", "id": "email_placeholder", "label": "Email placeholder", "default": "jane@organisation.nhs.uk" },
+    { "type": "text", "id": "phone_placeholder", "label": "Phone placeholder", "default": "07700 900000" },
+    { "type": "text", "id": "job_placeholder", "label": "Job title placeholder", "default": "Clinical Lead Dietitian" },
+    { "type": "text", "id": "org_name_placeholder", "label": "Organisation name placeholder", "default": "St Mary's Care Home" },
+    { "type": "text", "id": "postcode_placeholder", "label": "Postcode placeholder", "default": "SW1A 1AA" },
+    { "type": "text", "id": "people_placeholder", "label": "People supported placeholder", "default": "e.g. 40" },
+    { "type": "text", "id": "notes_placeholder", "label": "Notes placeholder", "default": "Anything else you would like us to know" },
+    { "type": "richtext", "id": "consent_text", "label": "Consent text", "default": "<p>I agree that My Doctor's Recipe may contact me about this enquiry and understand that my information will be handled according to the Privacy Policy.</p>" },
+    { "type": "text", "id": "submit_label", "label": "Submit label", "default": "Request my sample pack" },
+    { "type": "text", "id": "success_message", "label": "Success message", "default": "Thank you. Our team will be in touch shortly." },
+    { "type": "range", "id": "panel_radius", "label": "Panel corner radius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 16 },
+    { "type": "color", "id": "background_color", "label": "Section background", "default": "#ffffff" },
+    { "type": "color", "id": "eyebrow_color", "label": "Eyebrow", "default": "#a9762f" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#1a1a1a" },
+    { "type": "color", "id": "body_color", "label": "Body text", "default": "#4a4540" },
+    { "type": "color", "id": "panel_background", "label": "Panel background", "default": "#fdfbf6" },
+    { "type": "color", "id": "panel_border_color", "label": "Panel border", "default": "#e8dcc6" },
+    { "type": "color", "id": "group_label_color", "label": "Group labels", "default": "#a9762f" },
+    { "type": "color", "id": "label_color", "label": "Field labels", "default": "#1a1a1a" },
+    { "type": "color", "id": "optional_color", "label": "Optional text", "default": "#7d7268" },
+    { "type": "color", "id": "input_background", "label": "Input background", "default": "#ffffff" },
+    { "type": "color", "id": "input_border_color", "label": "Input border", "default": "#ddd0b8" },
+    { "type": "color", "id": "input_text_color", "label": "Input text", "default": "#1a1a1a" },
+    { "type": "color", "id": "placeholder_color", "label": "Placeholder text", "default": "#a2968a" },
+    { "type": "color", "id": "option_background", "label": "Option background", "default": "#ffffff" },
+    { "type": "color", "id": "option_border_color", "label": "Option border", "default": "#ddd0b8" },
+    { "type": "color", "id": "option_active_border", "label": "Option selected border", "default": "#d8a34a" },
+    { "type": "color", "id": "option_active_background", "label": "Option selected background", "default": "#fdf1dc" },
+    { "type": "color", "id": "option_text_color", "label": "Option text", "default": "#3a3530" },
+    { "type": "color", "id": "accent_color", "label": "Checkbox and focus", "default": "#c08a33" },
+    { "type": "color", "id": "consent_background", "label": "Consent background", "default": "#ffffff" },
+    { "type": "color", "id": "consent_border_color", "label": "Consent dashed border", "default": "#e0c69b" },
+    { "type": "color", "id": "consent_border_on", "label": "Consent border (checked)", "default": "#d8a34a" },
+    { "type": "color", "id": "consent_background_on", "label": "Consent background (checked)", "default": "#fdf1dc" },
+    { "type": "color", "id": "consent_text_color", "label": "Consent text", "default": "#4a4540" },
+    { "type": "color", "id": "submit_background", "label": "Submit background", "default": "#f2c778" },
+    { "type": "color", "id": "submit_text_color", "label": "Submit text", "default": "#1a1a1a" },
+    { "type": "color", "id": "error_color", "label": "Error text", "default": "#a33a1f" }
+  ],
+  "presets": [
+    {
+      "name": "Sample request"
+    }
+  ]
+}
+{% endschema %}

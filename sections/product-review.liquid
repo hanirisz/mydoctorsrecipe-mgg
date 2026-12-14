@@ -1,0 +1,85 @@
+{% assign s = section.settings %}
+<div class="common-wrap clear">
+    <div class="customers-inner">
+        <div class="customers-headding customers-headding_pb_15">
+            <h4>{{s.title}}</h4>
+        </div>
+        <div class="customers__wrap">
+            <div class="customers-reviews-content customer-slider reviews-slider_product">
+              {% for block in section.blocks %}
+                {% assign b = block.settings %}
+                <div class="customers-reviews customers-reviews_bg_white{% if section.settings.bg_image_color %}-no_color{% endif %}">
+                    <div class="review-star review-star_pb_16">
+                        <img src="{{'reviews-star.svg' | asset_url}}" alt="reviews">
+                    </div>
+                    <div class="customers customers_product">
+                        <h6>{{b.title}}</h6>
+                        {{b.text}}
+                        <span>{{b.author}}</span>
+                    </div>
+                </div>
+              {% endfor %}
+            </div>
+
+            <div class="arrow">
+                <div class="arrow__left">
+                    <img src="{{'arrow_left.svg' | asset_url}}" alt="">
+                </div>
+                <div class="arrow__right">
+                    <img src="{{'arrow_right.svg' | asset_url}}" alt="">
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+  
+</style>
+
+{% schema %}
+  {
+    "name": "Product review",
+    "tag": "section",
+    "class": "customers-wrap customers-wrap_bg_white",
+    "settings": [ {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "checkbox",
+        "id":"bg_image_color",
+        "label":"Background image/color"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "text",
+        "name": "review",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },  {
+            "type": "richtext",
+            "id": "text",
+            "label": "Text"
+          },
+          {
+            "type": "text",
+            "id": "author",
+            "label": "Author"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Product review"
+      }
+    ]
+  }
+{% endschema %}

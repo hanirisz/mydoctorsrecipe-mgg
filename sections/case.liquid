@@ -1,0 +1,103 @@
+<div class="case__inner">
+  <div class="common-wrap clear">
+    <div class="case__wrapper">
+      <div class="case__heading">
+        <h2>Case 01</h2>
+        <div class="case__tab-wrap">
+          {% for block in section.blocks %}
+            {% assign b = block.settings %}
+
+            <button class="case__tab {% if forloop.index == 1 %} active {% endif %}" data-tab="case-{{ forloop.index }}">Case 0{{ forloop.index }}</button>
+          {% endfor %}
+
+
+        </div>
+
+      </div>
+
+      {% for block in section.blocks %}
+        {% assign b = block.settings %}
+        <div id="case-{{ forloop.index }}" class="case__content-wrap  {% if forloop.index == 1 %} active {% endif %}">
+
+          {% if b.content_1 != blank %}
+            <div class="case__content case__content_age">
+              {{ b.content_1 }}
+            </div>
+          {% endif %}
+
+
+          {% if b.content_2 != blank %}
+            <div class="case__content">
+              {{ b.content_2 }}
+            </div>
+          {% endif %}
+
+
+          {% if b.content_3 != blank %}
+            <div class="case__content">
+              {{ b.content_3 }}
+            </div>
+          {% endif %}
+
+
+          {% if b.content_4 != blank %}
+            <div class="case__content case__content_padding">
+              {{ b.content_4 }}
+            </div>
+          {% endif %}
+
+
+        </div>
+
+      {% endfor %}
+
+
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Case",
+    "tag": "section",
+    "class": "case",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "text",
+        "name": "Tab",
+        "settings": [
+          {
+            "type": "richtext",
+            "id": "content_1",
+            "label": "Content 1"
+          }, {
+            "type": "richtext",
+            "id": "content_2",
+            "label": "Content 2"
+          }, {
+            "type": "richtext",
+            "id": "content_3",
+            "label": "Content 3"
+          }, {
+            "type": "richtext",
+            "id": "content_4",
+            "label": "Content 4"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Case"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,164 @@
+<section>
+  <div class="prod__ingre-main">
+    <div class="prod__ingre section-{{ section.id }}">
+      {% for block in section.blocks %}
+        {% case block.type %}
+        {% when 'ingredients' %}
+          <div class="prod__ingre-content">
+            <div class="prod__ingre-image">
+              <img src="{{ block.settings.image | img_url:'master' }}" style="width: 100%; max-width: 487px;">
+            </div>
+            <div class="prod__ingre-absolute">
+              <ul>
+                <li>
+                  <h4>{{ block.settings.title }}</h4>
+                  {{ block.settings.subtext }}
+                </li>
+                <li>
+                  <h4>{{ block.settings.title2 }}</h4>
+                  {{ block.settings.subtext2 }}
+                </li>
+                <li>
+                  <h4>{{ block.settings.title3 }}</h4>
+                  {{ block.settings.subtext3 }}
+                </li>
+                <li>
+                  <h4>{{ block.settings.title4 }}</h4>
+                  {{ block.settings.subtext4 }}
+                </li>
+                <li>
+                  <h4>{{ block.settings.title5 }}</h4>
+                  {{ block.settings.subtext5 }}
+                </li>
+                <li>
+                  <h4>{{ block.settings.title6 }}</h4>
+                  {{ block.settings.subtext6 }}
+                </li>
+              </ul>
+            </div>
+            
+          </div>
+        {% endcase %}
+      {% endfor %}
+
+      {% if section.settings.btn_text != blank %}
+      <div class="prod__ingre-button">
+        <a href="{{ section.settings.btn_link }}" target="_blank">{{ section.settings.btn_text }}</a>
+      </div>
+      {% endif %}
+      
+    </div>
+  </div>
+</section>
+
+<style>
+  .prod__ingre.section-{{section.id}} {
+    /*background: #da9a6d;*/
+    background: {{section.settings.bg_color}};
+}
+</style>
+
+{% schema %}
+  {
+    "name": "Product Ingredients",
+    "tag": "section",
+    "settings": [
+      {
+        "type": "color",
+        "id":"bg_color",
+        "label":"Background Color",
+        "default":"#da9a6d"
+      },
+      {
+        "type": "text",
+        "id":"btn_text",
+        "label":"Button Text"
+      },
+      {
+        "type": "url",
+        "id":"btn_link",
+        "label":"Button Link"
+      }
+    ],
+
+    "blocks": [
+      {
+        "type": "ingredients",
+        "name":"Ingredients",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id":"image",
+            "label":"Image"
+          },
+          {
+            "type": "text",
+            "id":"title",
+            "label":"Title"
+          },
+          {
+            "type": "richtext",
+            "id":"subtext",
+            "label":"Subtext"
+          },
+          {
+            "type": "text",
+            "id":"title2",
+            "label":"Title"
+          },
+          {
+            "type": "richtext",
+            "id":"subtext2",
+            "label":"Subtext"
+          },
+          {
+            "type": "text",
+            "id":"title3",
+            "label":"Title"
+          },
+          {
+            "type": "richtext",
+            "id":"subtext3",
+            "label":"Subtext"
+          },
+          {
+            "type": "text",
+            "id":"title4",
+            "label":"Title"
+          },
+          {
+            "type": "richtext",
+            "id":"subtext4",
+            "label":"Subtext"
+          },
+          {
+            "type": "text",
+            "id":"title5",
+            "label":"Title"
+          },
+          {
+            "type": "richtext",
+            "id":"subtext5",
+            "label":"Subtext"
+          },
+          {
+            "type": "text",
+            "id":"title6",
+            "label":"Title"
+          },
+          {
+            "type": "richtext",
+            "id":"subtext6",
+            "label":"Subtext"
+          }
+        ]
+      }
+    ],
+
+    "presets": [
+      {
+        "name": "Product Ingredients"
+      }
+    ]
+  }
+{% endschema %}

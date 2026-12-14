@@ -1,0 +1,262 @@
+.science-hero__inner_story {
+    padding: 72px 0 74px;
+}
+
+.science-hero__heading_story {
+    margin-bottom: 44px;
+}
+
+p.science-hero__content_story {
+    color: var(--primary-black);
+    text-align: center;
+    font-family: var(--tk-quasimoda);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 120%;
+}
+
+
+
+
+/* story section start */
+.story__inner {
+    padding: 45px 0 80px;
+}
+
+.story__wrapper {
+    max-width: 842px;
+    margin: 0 auto;
+}
+
+.story__content p {
+    margin-bottom: 28px;
+}
+
+.story__content p:last-of-type {
+    margin-bottom: 0;
+}
+
+.story__bottom {
+    margin-top: 45px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-end;
+}
+
+.story__img {
+    max-width: 93px;
+}
+
+.story__img img {
+    border-radius: 10px;
+}
+
+.story__author {
+    color: var(--primary-black);
+    font-family: var(--tk-quasimoda);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 20px;
+}
+
+.story__author span {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 25px;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 6px;
+}
+
+/* story section end */
+
+
+/* inside kitchen start */
+.video-wrap {
+    background-color: var(--secondary-chocolate);
+}
+
+.video-wrap .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.inside-kitchen-content-wrap_story {
+    width: 50.48%;
+}
+
+.inside-kitchen-video_story {
+    width: 49.5138%;
+    height: auto;
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+}
+
+.our-purpose {
+    color: var(--primary-black);
+    font-family: var(--tk-quasimoda);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 25px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+.inside-kitchen-content_story h3 {
+    color: var(--primary-black);
+    font-family: var(--tk-gelica);
+    font-size: 38px;
+    font-weight: 500;
+    line-height: 110%;
+    padding-bottom: 0;
+}
+
+.inside-kitchen-content_story p {
+    font-size: 16px;
+    line-height: 20px;
+    margin-top: 32px;
+}
+
+/* inside kitchen end */
+
+
+
+/* our team start */
+.our-team__inner {
+    padding: 90px 0;
+}
+
+.our-team__heading {
+    text-align: center;
+    margin-bottom: 46px;
+}
+
+.imagine__img-wrap_team {
+    width: 100%;
+    flex: 1 0 24%;
+    max-width: calc(25% - 12px);
+}
+
+.imagine__icn {
+    display: none;
+}
+
+.science-hero__wrapper_faqs .science-hero__heading_story {
+    margin-bottom: 0;
+}
+
+/* our team end */
+
+.science-hero__heading_page {
+    margin: 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+@media only screen and (min-width: 320px) and (max-width: 767px) {
+    .science-hero__inner_story {
+        padding: 64px 0;
+    }
+
+    .science-hero__heading_story {
+        margin-bottom: 32px;
+    }
+
+    p.science-hero__content_story {
+        font-size: 18px;
+    }
+
+
+
+    /* story section start */
+    .story__inner {
+        padding: 32px 0 64px;
+    }
+
+    .story__content p {
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 140%;
+        margin-bottom: 23px;
+    }
+
+    .story__bottom {
+        margin-top: 46px;
+    }
+
+    /* story section end */
+
+
+
+    /* inside kitchen start */
+    .inside-kitchen-content-wrap_story {
+        width: 100%;
+    }
+
+    .inside-kitchen-video_story {
+        width: 100%;
+        position: relative;
+    }
+
+    .inside-kitchen-content_story {
+        padding: 44px 0;
+    }
+
+    .inside-kitchen-content_story h3 {
+        font-size: 28px;
+        font-weight: 500;
+        line-height: 120%;
+    }
+
+    /* inside kitchen end */
+
+
+    /* our team start */
+    .our-team__inner {
+        padding: 64px 0;
+    }
+
+    .our-team__heading {
+        margin-bottom: 32px;
+    }
+
+    .our-team__heading h2 {
+        font-size: 45px;
+        font-weight: 500;
+        line-height: 100%;
+    }
+
+    .imagine__right-wrap_team {
+        gap: 16px;
+    }
+
+    .imagine__img-wrap_team {
+        flex: 1 0 100%;
+        max-width: 100%;
+    }
+
+    /* .imagine__hover_story {
+        display: none;
+    } */
+
+    .imagine__icn {
+        max-width: 45px;
+        position: absolute;
+        bottom: 23px;
+        right: 13px;
+        display: block;
+    }
+
+    /* our team end */
+}

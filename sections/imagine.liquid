@@ -1,0 +1,152 @@
+{% assign s = section.settings %}
+
+<div class="imagine__inner">
+  <div class="common-wrap clear">
+    <div class="imagine__wrapper flex-box">
+      <div class="imagine__left">
+        <div class="imagine__content">
+          <h4>{{ s.heading }}</h4>
+          {{ s.content }}
+          <a href="{{ s.btn_url }}" target="_blank" class="imagine__btn btn-black">{{ s.btn_label }}</a>
+        </div>
+      </div>
+      <div class="imagine__right">
+        <div class="imagine__right-wrap flex-box">
+          <div class="imagine__img-wrap">
+            <div class="imagine__img">
+              {% render 'responsive-image'
+                , image: s.img_1 %}
+              <div class="imagine__title">
+                <p class="imagine__name">{{ s.name_1 }}</p>
+                <p>{{ s.designation_1 }}</p>
+              </div>
+              <a href="#" class="imagine__icn">
+                <img src="{{'team_icn.svg' |  asset_url }}" alt="">
+              </a>
+            </div>
+            {% if s.hover_content_1 != blank %}
+              <div class="imagine__hover">
+                <div class="imagine__close">
+                  <img src="{{'team_close.svg' | asset_url}}" alt="">
+                </div>
+                <div class="imagine__hover-wrap">
+                  <div class="imagine__top">
+                    <p class="imagine__name">{{ s.name_1 }}</p>
+                    <p>{{ s.designation_1 }}</p>
+                  </div>
+                  <div class="imagine__bottom">
+                    {{ s.hover_content_1 }}
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+
+          </div>
+          <div class="imagine__img-wrap">
+            <div class="imagine__img">
+              {% render 'responsive-image'
+                , image: s.img_2 %}
+              <div class="imagine__title">
+                <p class="imagine__name">{{ s.name_2 }}</p>
+                <p>{{ s.designation_2 }}</p>
+              </div>
+              <a href="#" class="imagine__icn">
+                <img src="{{'team_icn.svg' |  asset_url }}" alt="">
+              </a>
+            </div>
+            {% if s.hover_content_2 != blank %}
+              <div class="imagine__hover">
+                <div class="imagine__close">
+                  <img src="{{'team_close.svg' | asset_url}}" alt="">
+                </div>
+                <div class="imagine__hover-wrap">
+                  <div class="imagine__top">
+                    <p class="imagine__name">{{ s.name_2 }}</p>
+                    <p>{{ s.designation_2 }}</p>
+                  </div>
+                  <div class="imagine__bottom">
+                    {{ s.hover_content_2 }}
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Imagine",
+    "tag": "section",
+    "class": "imagine",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading"
+      },
+      {
+        "type": "richtext",
+        "id": "content",
+        "label": "Content"
+      },
+      {
+        "type": "text",
+        "id": "btn_label",
+        "label": "Button Label"
+      },
+      {
+        "type": "url",
+        "id": "btn_url",
+        "label": "Button URL"
+      }, {
+        "type": "header",
+        "content": "First Image"
+      }, {
+        "type": "image_picker",
+        "id": "img_1",
+        "label": "Image"
+      }, {
+        "type": "text",
+        "id": "name_1",
+        "label": "Name"
+      }, {
+        "type": "text",
+        "id": "designation_1",
+        "label": "Designation"
+      }, {
+        "type": "richtext",
+        "id": "hover_content_1",
+        "label": "Hover Content"
+      }, {
+        "type": "header",
+        "content": "Second Image"
+      }, {
+        "type": "image_picker",
+        "id": "img_2",
+        "label": "Image"
+      }, {
+        "type": "text",
+        "id": "name_2",
+        "label": "Name"
+      }, {
+        "type": "text",
+        "id": "designation_2",
+        "label": "Designation"
+      }, {
+        "type": "richtext",
+        "id": "hover_content_2",
+        "label": "Hover Content"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Imagine"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,123 @@
+{% assign s = section.settings %}
+
+<div class="product-tab__inner">
+  <div class="common-wrap clear">
+    <div class="product-tab__wrapper">
+      <div class="product-tab__tab-wrapper">
+        {% assign collection = s.coll %}
+        <div class="product-tab__tab-wrap">
+          {% for flav_prod in collection.products limit: 5 %}
+            {% assign flav_prod_title_last = flav_prod.title | split: " " | last %}
+            {% assign flav_prod_variant_id = flav_prod.selected_or_first_available_variant.id %}
+            {% unless flav_prod.id == 9553021337920 %}
+              <button
+              class="product-tab__tab {% if forloop.index == 2 %}active{% endif %}"
+              data-target="#tab_{{flav_prod_title_last | handleize}}"
+              data-url="{{flav_prod.url}}">{{ flav_prod_title_last }}</button>
+            {% endunless %}
+            
+          {% endfor %}
+        </div>
+        <div class="product-tab__select-wrap" for="quantity">
+          <select
+            name="quantity"
+            id="quantity"
+            class="product-tab__select">
+
+
+            {% for flav_prod in collection.products %}
+              {% assign flav_prod_title_last = flav_prod.title | split: " " | last %}
+              {% assign flav_prod_variant_id = flav_prod.selected_or_first_available_variant.id %}
+              <option value="{{ flav_prod_title_last }}" data-target="#tab_{{flav_prod_title_last | handleize}}"
+              data-url="{{flav_prod.url}}">{{ flav_prod_title_last }}</option>
+            {% endfor %}
+
+
+          </select>
+        </div>
+      </div>
+      {% for flav_prod in collection.products limit: 5 %}
+        {% assign usps = flav_prod.metafields.custom.usp_items.value %}
+        {% assign flav_prod_title_last = flav_prod.title | split: " " | last %}
+        {% assign flav_prod_variant_id = flav_prod.selected_or_first_available_variant.id %}
+        {% unless flav_prod.id == 9553021337920 %}
+          <div class="product-tab__item-wrap {% if forloop.index == 2 %}active{% endif %}" id="tab_{{flav_prod_title_last | handleize}}">
+            <div class="product-tab__main">
+              <div class="product-tab__left">
+                {% for usp in usps limit: 3 %}
+                  <div class="product-tab__item">
+                    <h3>{{ usp.title }}</h3>
+                    <p>{{ usp.text }}</p>
+                  </div>
+                {% endfor %}
+              </div>
+              <div class="product-tab__center">
+                <img src="{{flav_prod.featured_image | img_url: 'master'}}" alt="">
+              </div>
+              <div class="product-tab__right">
+                {% for usp in usps offset: 3 %}
+                  <div class="product-tab__item">
+                    <h3>{{ usp.title }}</h3>
+                    <p>{{ usp.text }}</p>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        {% endunless %}
+      {% endfor %}
+      <div class="product-tab__btn-wrap">
+        {% comment %} <button href="#" class="product-tab__btn product-tab__btn_nutrition">{{ s.btn }}</button>
+        <button href="#" class="product-tab__btn product-tab__btn_ingredients">{{ s.btn_2 }}</button> {% endcomment %}
+        <a href="{{s.url}}" target="_blank" class="product-tab__btn product-tab__btn_ingredients">{{ s.btn_2 }}</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Ingredients",
+    "tag": "section",
+    "class": "product-tab",
+    "settings": [
+
+      {
+        "type": "collection",
+        "id": "coll",
+        "label": "Select a collection",
+        "info": "The tab will be generated with all the products inside this collection"
+      },
+      {
+        "type": "header",
+        "content": "Button one"
+      },
+      {
+        "type": "text",
+        "id": "btn",
+        "label": "Button Label",
+        "default": "Nutritional information"
+      },
+      {
+        "type": "header",
+        "content": "Button two"
+      }, {
+        "type": "text",
+        "id": "btn_2",
+        "label": "Button Label",
+        "default": "Product ingredients"
+      }, {
+        "type": "url",
+        "id": "url",
+        "label": "Button URL"
+      }
+
+    ],
+    "presets": [
+      {
+        "name": "Ingredients"
+      }
+    ]
+  }
+{% endschema %}

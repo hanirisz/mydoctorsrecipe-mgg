@@ -1,0 +1,81 @@
+{% assign s = section.settings %}
+<div class="common-wrap clear">
+  <div class="health-experts-inner">
+    <div class="health-experts-headding">
+      <h2>{{ s.heading }}</h2>
+    </div>
+
+    <div class="health-experts">
+      <div class="health-experts-list">
+        <ul class="tabs-nav">
+          {% for block in section.blocks %}
+            {% assign b = block.settings %}
+            <li>
+              <a href="#tab-{{ forloop.index }}">{{ b.name }}</a>
+            </li>
+          {% endfor %}
+
+        </ul>
+      </div>
+      <div class="tab-wrap">
+        {% for block in section.blocks %}
+          {% assign b = block.settings %}
+          <div class="tab-items" id="tab-{{ forloop.index }}">
+            <div class="health-expert-item">
+              <div class="health-expert-thumb">
+                {% render 'responsive-image' image: b.img %}
+              </div>
+              <div class="health-expert-content">
+                {{ b.text | replace: '<em', '<span' | replace: '</em', '</span' }}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Tabs",
+    "tag": "section",
+    "class": "health-experts-wrap",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading"
+      }
+
+    ],
+    "blocks": [
+      {
+        "type": "text",
+        "name": "Tab",
+        "settings": [
+          {
+            "type": "text",
+            "id": "name",
+            "label": "Name"
+          }, {
+            "type": "image_picker",
+            "id": "img",
+            "label": "Image"
+          }, {
+            "type": "richtext",
+            "id": "text",
+            "label": "Text"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Tabs"
+      }
+    ]
+  }
+{% endschema %}

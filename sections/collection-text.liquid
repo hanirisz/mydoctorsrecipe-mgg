@@ -1,0 +1,41 @@
+{% assign s = section.settings %}
+
+<div class="collection-text__inner">
+  <div class="common-wrap clear">
+    <div class="collection-text__wrapper">
+      <div class="collection-text__img">
+        <img src="{{ s.img |  image_url }}" alt="">
+      </div>
+      {% assign star_image_url = 'Star_1.svg' | asset_url %}
+      {% assign star_image_tag = '<img src="' | append: star_image_url | append: '" alt="">' %}
+      <div class="collection-text__content">
+        {{ s.text | replace: 'star', star_image_tag }}
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Collection Text",
+    "tag": "section",
+    "class": "collection-text",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "img",
+        "label": "Image"
+      }, {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Collection Text"
+      }
+    ]
+  }
+{% endschema %}

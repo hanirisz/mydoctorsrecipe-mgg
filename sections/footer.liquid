@@ -1,0 +1,200 @@
+{% comment %} <div class="footer__inner">
+                                        <div class="common-wrap">
+                                          <div class="footer__logo">
+                                            <img src="{{'logo_footer.svg' | asset_url}}" alt="">
+                                          </div>
+                                          <div class="footer__content">
+                                            <div class="footer__left">
+                                              <div class="footer__nav">
+                                                {% for link in linklists[section.settings.menu].links %}
+                                                    <a href="{{ link.url }}" class="footer__nav-url">{{ link.title }}</a>
+                                                {% endfor %}
+                                              </div>
+                                            </div>
+                                            <div class="footer__right">
+                                              <div class="footer-newsletter">
+                                                    {% form 'customer' %}
+                                                      {% if form.posted_successfully? %}
+                                                        <p class="form--success">Thank you for signing up!</p>
+                                                      {% else %}
+                                                        <div class="newsletter-input">
+                                                          <div class="newsletter-input-row">
+                                                            <input type="hidden" name="contact[tags]" value="newsletter">
+                                                            <input
+                                                              type="email"
+                                                              name="contact[email]"
+                                                              value="{% if customer %}{{ customer.email }}{% endif %}"
+                                                              placeholder="Enter your email address"
+                                                              autocapitalize="off"
+                                                              autocorrect="off"
+                                                            >
+                                                              {{ form.errors | default_errors }}
+                                                          </div>
+                                                          <div class="newsletter-input-row submit">
+                                                            <input type="submit" value="Subscribe">
+                                                          </div>
+                                                        </div>
+                                                      {% endif %}
+                                                    {% endform %}
+                                                  </div>
+                                                  <div class="footer__right-social">
+                                                    {% render 'social-links' %}
+                                                  </div>
+                                            </div>
+                                          </div>
+                                        </div>
+</div> {% endcomment %}
+
+
+{% assign s = section.settings %}
+
+<footer class="footer-wrap">
+  <div class="common-wrap clear">
+    <div class="footer-inner flex-box">
+      <div class="footer-logo-wrap">
+        <div class="footer-logo">
+          <a href="{{ routes.root_url }}">
+            <img src="{{ 'logo.png' | asset_url }}" alt="">
+          </a>
+        </div>
+
+        {{ s.txt }}
+
+        {% if s.partner_logo %}
+          <div class="footer-partner-wrap" style="display: flex; align-items: center; gap: 1rem; margin-top: 1rem;">
+            <img src="{{ s.partner_logo | img_url: '300x' }}" alt="Partner logo" style="max-width: 120px;">
+            {% if s.partner_logo_text != blank %}
+              <p style="margin: 0; font-size: 0.9rem;">{{ s.partner_logo_text }}</p>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="footer-widget flex-box">
+        <div class="shop">
+          {% if s.menu_left_title != blank %}
+            <h6>{{ s.menu_left_title }}</h6>
+          {% endif %}
+
+          {% if s.menu_left.links.size > 0 %}
+            <ul>
+              {% for link in s.menu_left.links %}
+                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+
+        <div class="support-social flex-box">
+          <div class="support">
+            {% if s.menu_right_title != blank %}
+              <h6>{{ s.menu_right_title }}</h6>
+            {% endif %}
+            {% if s.menu_right.links.size > 0 %}
+              <ul>
+                {% for link in s.menu_right.links %}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+
+          <div class="social">
+            <h6>Socials</h6>
+            {% render 'social-links' %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <div class="developed-uk">
+        <span>{{ s.bottom_txt }}</span>
+      </div>
+      <div class="copyright-content flex-box">
+        <span>{{ s.copy_txt }}</span>
+        <div class="privacy">
+          <ul>
+            {% for link in s.menu.links %}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              <span>|</span>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "footer",
+  "class": "footer",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "txt",
+      "label": "Footer Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "partner_logo",
+      "label": "Partner Logo"
+    },
+    {
+      "type": "text",
+      "id": "partner_logo_text",
+      "label": "Partner Logo Text"
+    },
+    {
+      "type": "text",
+      "id": "menu_left_title",
+      "label": "Left column menu title"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_left",
+      "label": "Left column menu"
+    },
+    {
+      "type": "text",
+      "id": "menu_right_title",
+      "label": "Right column menu title"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_right",
+      "label": "Right column menu"
+    },
+    {
+      "type": "text",
+      "id": "bottom_txt",
+      "label": "Bottom Text"
+    },
+    {
+      "type": "text",
+      "id": "copy_txt",
+      "label": "Copyright Text"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Footer bottom"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

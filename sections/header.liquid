@@ -1,0 +1,178 @@
+{% assign s = section.settings %}
+<div class="common-wrap clear">
+  <div class="header-inner">
+    <div class="nav-wrap">
+      <nav class="nav">
+        <ul class="flex-box">
+          {% if s.menu.links.size > 0 %}
+            {% for link in s.menu.links %}
+              <li class="nav__menu {% if link.links.size >= 1 %}has-sub-nav{% endif %}">
+                <a href="{{ link.url }}" class="nav__url">{{ link.title }}</a>
+                {% if link.links.size >= 1 %}
+                  <ul class="nav__dropdown">
+                    {% for childlink in link.links %}
+                      <li class="nav__dropdown-item">
+                        <a href="{{ childlink.url }}" class="nav__dropdown-url">
+                          {{ childlink.title }}
+                        </a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </li>
+            {% endfor %}
+          {% endif %}
+
+          {% if s.menu_extra.links.size > 0 %}
+            {% for link in s.menu_extra.links %}
+            <li class="nav__menu {% if link.links.size >= 1 %}has-sub-nav{% endif %}">
+              <a href="{{ link.url }}" class="nav__url">{{ link.title }}</a>
+              {% if link.links.size >= 1 %}
+                <ul class="nav__dropdown">
+                  {% for childlink in link.links %}
+                    <li class="nav__dropdown-item">
+                      <a href="{{ childlink.url }}" class="nav__dropdown-url">
+                        {{ childlink.title }}
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </li>
+          {% endfor %}
+          {% endif %}
+
+        </ul>
+      </nav>
+    </div>
+    <div class="logo-wrap">
+      <div class="main-logo">
+        <a href="{{ routes.root_url }}">
+            {% comment %} {% render , param: value%} {% endcomment %}
+{% if section.settings.logo != blank %}
+  <img src="{{ section.settings.logo | img_url:'master' }}" alt="main-logo" class="logo-updated">
+  {% else %}
+    <img src="{{'logo.png' |   asset_url }}" alt="main-logo">
+{% endif %}
+        </a>
+      </div>
+      <div class="phone-nav" id="phone-nav">
+        <div></div>
+      </div>
+    </div>
+    <div class="cart-wrap">
+      <div class="cart-trigger">
+        <span>cart</span>
+        <dfn>({{ cart.item_count }})</dfn>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script type="application/ld+json">
+  {
+      "@context": "http://schema.org",
+      "@type": "Organization",
+      "name": {{ shop.name | json }},
+      {% if section.settings.logo %}
+      "logo": {{ section.settings.logo | image_url: width: section.settings.logo.width | prepend: "https:" | json }},
+      {% endif %}
+      "sameAs": [
+        {{ settings.social_twitter_link | json }},
+        {{ settings.social_facebook_link | json }},
+        {{ settings.social_pinterest_link | json }},
+        {{ settings.social_instagram_link | json }},
+        {{ settings.social_tiktok_link | json }},
+        {{ settings.social_tumblr_link | json }},
+        {{ settings.social_snapchat_link | json }},
+        {{ settings.social_youtube_link | json }},
+        {{ settings.social_vimeo_link | json }}
+      ],
+      "url": {{ request.origin | append: page.url | json }}
+    }
+</script>
+
+{%- if request.page_type == 'index' -%}
+  {% assign potential_action_target = request.origin | append: routes.search_url | append: "?q={search_term_string}" %}
+  <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {{ potential_action_target | json }},
+        "query-input": "required name=search_term_string"
+      },
+      "url": {{ request.origin | append: page.url | json }}
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Header",
+    "tag": "div",
+    "class": "main-header",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id":"logo",
+        "label":"Logo"
+      },
+      {
+        "type": "link_list",
+        "id": "menu",
+        "label": "Menu left"
+      },
+      {
+        "type": "link_list",
+        "id": "menu_r",
+        "label": "Menu right"
+      },
+      {
+        "type": "link_list",
+        "id": "menu_extra",
+        "label": "Menu Extra"
+      },
+      {
+        "type": "link_list",
+        "id": "menu_mob",
+        "label": "Mobile menu"
+      }, {
+        "type": "header",
+        "content": "Shop Megamenu"
+      }, {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      }, {
+        "type": "product",
+        "id": "collection_1",
+        "label": "Product one"
+      }, {
+        "type": "text",
+        "id": "pd_text1",
+        "label": "Product Text"
+      }, {
+        "type": "product",
+        "id": "collection_2",
+        "label": "Product two"
+      }, {
+        "type": "text",
+        "id": "pd_text2",
+        "label": "Product Text"
+      }, {
+        "type": "text",
+        "id": "menu_title",
+        "label": "Menu Title"
+      }, {
+        "type": "link_list",
+        "id": "mega_menu",
+        "label": "Menu"
+      }
+
+    ]
+  }
+{% endschema %}

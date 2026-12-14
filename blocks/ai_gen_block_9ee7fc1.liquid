@@ -1,0 +1,632 @@
+{% doc %}
+  @prompt
+    add a section where I can clearly define the 3 ranges we have and who they're for, ensure each range can click through to the right products
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-product-ranges-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    padding: {{ block.settings.section_padding }}px 20px;
+    background-color: {{ block.settings.background_color }};
+  }
+
+  .ai-product-ranges__container-{{ ai_gen_id }} {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .ai-product-ranges__header-{{ ai_gen_id }} {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .ai-product-ranges__title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.title_size }}px;
+    color: {{ block.settings.title_color }};
+    margin: 0 0 16px 0;
+    font-weight: 600;
+  }
+
+  .ai-product-ranges__subtitle-{{ ai_gen_id }} {
+    font-size: {{ block.settings.subtitle_size }}px;
+    color: {{ block.settings.subtitle_color }};
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .ai-product-ranges__grid-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: {{ block.settings.grid_gap }}px;
+  }
+
+  .ai-product-ranges__range-{{ ai_gen_id }} {
+    background-color: {{ block.settings.card_background }};
+    border-radius: {{ block.settings.card_border_radius }}px;
+    padding: {{ block.settings.card_padding }}px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: {{ block.settings.card_border_width }}px solid {{ block.settings.card_border_color }};
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .ai-product-ranges__range-{{ ai_gen_id }}:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .ai-product-ranges__image-wrapper-{{ ai_gen_id }} {
+    width: 100%;
+    margin-bottom: 24px;
+    border-radius: {{ block.settings.image_border_radius }}px;
+    overflow: hidden;
+  }
+
+  .ai-product-ranges__image-{{ ai_gen_id }} {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .ai-product-ranges__image-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-product-ranges__image-placeholder-{{ ai_gen_id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+  }
+
+  .ai-product-ranges__range-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.range_title_size }}px;
+    color: {{ block.settings.range_title_color }};
+    margin: 0 0 12px 0;
+    font-weight: 600;
+  }
+
+  .ai-product-ranges__range-description-{{ ai_gen_id }} {
+    font-size: {{ block.settings.range_description_size }}px;
+    color: {{ block.settings.range_description_color }};
+    margin: 0 0 16px 0;
+    line-height: 1.6;
+  }
+
+  .ai-product-ranges__target-label-{{ ai_gen_id }} {
+    font-size: {{ block.settings.target_label_size }}px;
+    color: {{ block.settings.target_label_color }};
+    font-weight: 600;
+    margin: 0 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .ai-product-ranges__target-text-{{ ai_gen_id }} {
+    font-size: {{ block.settings.target_text_size }}px;
+    color: {{ block.settings.target_text_color }};
+    margin: 0 0 20px 0;
+    line-height: 1.5;
+  }
+
+  .ai-product-ranges__button-{{ ai_gen_id }} {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: {{ block.settings.button_background }};
+    color: {{ block.settings.button_text_color }};
+    border-radius: {{ block.settings.button_border_radius }}px;
+    text-decoration: none;
+    font-size: {{ block.settings.button_text_size }}px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+  }
+
+  .ai-product-ranges__button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_hover_background }};
+  }
+
+  @media screen and (max-width: 989px) {
+    .ai-product-ranges__grid-{{ ai_gen_id }} {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-product-ranges__grid-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .ai-product-ranges__title-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.title_size }}px * 0.8);
+    }
+
+    .ai-product-ranges__subtitle-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.subtitle_size }}px * 0.9);
+    }
+  }
+{% endstyle %}
+
+<product-ranges-{{ ai_gen_id }} class="ai-product-ranges-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-product-ranges__container-{{ ai_gen_id }}">
+    {% if block.settings.section_title != blank or block.settings.section_subtitle != blank %}
+      <div class="ai-product-ranges__header-{{ ai_gen_id }}">
+        {% if block.settings.section_title != blank %}
+          <h2 class="ai-product-ranges__title-{{ ai_gen_id }}">{{ block.settings.section_title }}</h2>
+        {% endif %}
+        {% if block.settings.section_subtitle != blank %}
+          <div class="ai-product-ranges__subtitle-{{ ai_gen_id }}">{{ block.settings.section_subtitle }}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="ai-product-ranges__grid-{{ ai_gen_id }}">
+      {% for i in (1..3) %}
+        {% liquid
+          assign range_title_key = 'range_' | append: i | append: '_title'
+          assign range_description_key = 'range_' | append: i | append: '_description'
+          assign range_target_key = 'range_' | append: i | append: '_target'
+          assign range_image_key = 'range_' | append: i | append: '_image'
+          assign range_link_key = 'range_' | append: i | append: '_link'
+          assign range_button_text_key = 'range_' | append: i | append: '_button_text'
+
+          assign range_title = block.settings[range_title_key]
+          assign range_description = block.settings[range_description_key]
+          assign range_target = block.settings[range_target_key]
+          assign range_image = block.settings[range_image_key]
+          assign range_link = block.settings[range_link_key]
+          assign range_button_text = block.settings[range_button_text_key]
+        %}
+
+        <div class="ai-product-ranges__range-{{ ai_gen_id }}">
+          <div class="ai-product-ranges__image-wrapper-{{ ai_gen_id }}">
+            {% if range_image %}
+              <img
+                src="{{ range_image | image_url: width: 600 }}"
+                alt="{{ range_image.alt | escape }}"
+                loading="lazy"
+                width="{{ range_image.width }}"
+                height="{{ range_image.height }}"
+                class="ai-product-ranges__image-{{ ai_gen_id }}"
+              >
+            {% else %}
+              <div class="ai-product-ranges__image-placeholder-{{ ai_gen_id }}">
+                {{ 'product-1' | placeholder_svg_tag }}
+              </div>
+            {% endif %}
+          </div>
+
+          {% if range_title != blank %}
+            <h3 class="ai-product-ranges__range-title-{{ ai_gen_id }}">{{ range_title }}</h3>
+          {% endif %}
+
+          {% if range_description != blank %}
+            <div class="ai-product-ranges__range-description-{{ ai_gen_id }}">{{ range_description }}</div>
+          {% endif %}
+
+          {% if range_target != blank %}
+            <div class="ai-product-ranges__target-label-{{ ai_gen_id }}">{{ block.settings.target_heading }}</div>
+            <div class="ai-product-ranges__target-text-{{ ai_gen_id }}">{{ range_target }}</div>
+          {% endif %}
+
+          {% if range_link != blank %}
+            <a href="{{ range_link }}" class="ai-product-ranges__button-{{ ai_gen_id }}">
+              {% if range_button_text != blank %}
+                {{ range_button_text }}
+              {% else %}
+                Shop now
+              {% endif %}
+            </a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</product-ranges-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class ProductRanges{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+      }
+    }
+
+    customElements.define('product-ranges-{{ ai_gen_id }}', ProductRanges{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product ranges",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section header"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "section_title",
+      "label": "Title",
+      "default": "Our Product Ranges"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "section_subtitle",
+      "label": "Subtitle",
+      "default": "Discover the perfect range for your needs"
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "label": "Section padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Range 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "range_1_image",
+      "label": "Image"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "range_1_title",
+      "label": "Range name",
+      "default": "Energy Range"
+    },
+    {
+      "type": "textarea",
+      "id": "range_1_description",
+      "label": "Description",
+      "default": "Boost your energy levels naturally with our specially formulated products."
+    },
+    {
+      "type": "textarea",
+      "id": "range_1_target",
+      "label": "Target audience",
+      "default": "Perfect for busy professionals and active individuals"
+    },
+    {
+      "type": "url",
+      "id": "range_1_link",
+      "label": "Link"
+    },
+    {
+      "type": "text",
+      "id": "range_1_button_text",
+      "label": "Button text",
+      "default": "Shop now"
+    },
+    {
+      "type": "header",
+      "content": "Range 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "range_2_image",
+      "label": "Image"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "range_2_title",
+      "label": "Range name",
+      "default": "Wellness Range"
+    },
+    {
+      "type": "textarea",
+      "id": "range_2_description",
+      "label": "Description",
+      "default": "Support your overall health and wellbeing with our comprehensive wellness products."
+    },
+    {
+      "type": "textarea",
+      "id": "range_2_target",
+      "label": "Target audience",
+      "default": "Ideal for health-conscious individuals seeking balance"
+    },
+    {
+      "type": "url",
+      "id": "range_2_link",
+      "label": "Link"
+    },
+    {
+      "type": "text",
+      "id": "range_2_button_text",
+      "label": "Button text",
+      "default": "Shop now"
+    },
+    {
+      "type": "header",
+      "content": "Range 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "range_3_image",
+      "label": "Image"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "range_3_title",
+      "label": "Range name",
+      "default": "Recovery Range"
+    },
+    {
+      "type": "textarea",
+      "id": "range_3_description",
+      "label": "Description",
+      "default": "Aid your body's natural recovery process with our targeted recovery solutions."
+    },
+    {
+      "type": "textarea",
+      "id": "range_3_target",
+      "label": "Target audience",
+      "default": "Designed for athletes and fitness enthusiasts"
+    },
+    {
+      "type": "url",
+      "id": "range_3_link",
+      "label": "Link"
+    },
+    {
+      "type": "text",
+      "id": "range_3_button_text",
+      "label": "Button text",
+      "default": "Shop now"
+    },
+    {
+      "type": "header",
+      "content": "Target audience section"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "target_heading",
+      "label": "Target heading",
+      "default": "Who it's for"
+    },
+    {
+      "type": "header",
+      "content": "Button style"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Background",
+      "default": "#f8cb79"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_background",
+      "label": "Hover background",
+      "default": "#e6b866"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Text color",
+      "default": "#121212"
+    },
+    {
+      "type": "range",
+      "id": "button_text_size",
+      "label": "Text size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Space between cards",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "card_padding",
+      "label": "Card padding",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "card_border_radius",
+      "label": "Card border radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "label": "Image border radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "card_border_width",
+      "label": "Card border width",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#f9f9f9"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card border",
+      "default": "#e5e5e5"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Section title",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Section subtitle",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "range_title_color",
+      "label": "Range title",
+      "default": "#121212"
+    },
+    {
+      "type": "color",
+      "id": "range_description_color",
+      "label": "Range description",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "target_label_color",
+      "label": "Target label",
+      "default": "#f8cb79"
+    },
+    {
+      "type": "color",
+      "id": "target_text_color",
+      "label": "Target text",
+      "default": "#121212"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Section title size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "label": "Section subtitle size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "range_title_size",
+      "label": "Range title size",
+      "min": 16,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "range_description_size",
+      "label": "Range description size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "target_label_size",
+      "label": "Target label size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "target_text_size",
+      "label": "Target text size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product ranges"
+    }
+  ]
+}
+{% endschema %}

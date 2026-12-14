@@ -1,0 +1,352 @@
+{% doc %}
+  @prompt
+    please create a section with an image and a quote from dr jon krell.
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-doctor-quote-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 60px 40px;
+    background-color: {{ block.settings.background_color }};
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .ai-doctor-quote-image-wrapper-{{ ai_gen_id }} {
+    flex: 0 0 {{ block.settings.image_width }}%;
+    max-width: {{ block.settings.image_width }}%;
+  }
+
+  .ai-doctor-quote-image-{{ ai_gen_id }} {
+    width: 100%;
+    height: auto;
+    border-radius: {{ block.settings.image_border_radius }}px;
+    object-fit: cover;
+  }
+
+  .ai-doctor-quote-image-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background-color: #f4f4f4;
+    border-radius: {{ block.settings.image_border_radius }}px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-doctor-quote-image-placeholder-{{ ai_gen_id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+  }
+
+  .ai-doctor-quote-content-{{ ai_gen_id }} {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .ai-doctor-quote-text-{{ ai_gen_id }} {
+    font-size: {{ block.settings.quote_font_size }}px;
+    line-height: 1.6;
+    color: {{ block.settings.quote_text_color }};
+    font-style: italic;
+    position: relative;
+    padding-left: 30px;
+  }
+
+  .ai-doctor-quote-text-{{ ai_gen_id }}::before {
+    content: '"';
+    position: absolute;
+    left: 0;
+    top: -10px;
+    font-size: {{ block.settings.quote_font_size | times: 1.5 }}px;
+    color: {{ block.settings.quote_accent_color }};
+    font-weight: bold;
+    line-height: 1;
+  }
+
+  .ai-doctor-quote-attribution-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ai-doctor-quote-name-{{ ai_gen_id }} {
+    font-size: {{ block.settings.name_font_size }}px;
+    font-weight: 600;
+    color: {{ block.settings.name_text_color }};
+    margin: 0;
+  }
+
+  .ai-doctor-quote-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.title_font_size }}px;
+    color: {{ block.settings.title_text_color }};
+    margin: 0;
+  }
+
+  .ai-doctor-quote-credentials-{{ ai_gen_id }} {
+    font-size: {{ block.settings.credentials_font_size }}px;
+    color: {{ block.settings.credentials_text_color }};
+    margin: 0;
+  }
+
+  @media screen and (max-width: 768px) {
+    .ai-doctor-quote-{{ ai_gen_id }} {
+      flex-direction: {% if block.settings.mobile_layout == 'image_top' %}column{% else %}column-reverse{% endif %};
+      gap: 30px;
+      padding: 40px 20px;
+    }
+
+    .ai-doctor-quote-image-wrapper-{{ ai_gen_id }} {
+      flex: none;
+      max-width: 100%;
+      align-self: center;
+      width: 60%;
+    }
+
+    .ai-doctor-quote-text-{{ ai_gen_id }} {
+      text-align: center;
+      padding-left: 0;
+    }
+
+    .ai-doctor-quote-text-{{ ai_gen_id }}::before {
+      display: none;
+    }
+
+    .ai-doctor-quote-attribution-{{ ai_gen_id }} {
+      text-align: center;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .ai-doctor-quote-image-wrapper-{{ ai_gen_id }} {
+      width: 80%;
+    }
+
+    .ai-doctor-quote-text-{{ ai_gen_id }} {
+      font-size: {{ block.settings.quote_font_size | times: 0.9 }}px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-doctor-quote-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-doctor-quote-image-wrapper-{{ ai_gen_id }}">
+    {% if block.settings.doctor_image %}
+      <img
+        src="{{ block.settings.doctor_image | image_url: width: 600 }}"
+        alt="{{ block.settings.doctor_image.alt | default: 'Dr. Jon Krell' | escape }}"
+        class="ai-doctor-quote-image-{{ ai_gen_id }}"
+        loading="lazy"
+        width="{{ block.settings.doctor_image.width }}"
+        height="{{ block.settings.doctor_image.height }}"
+      >
+    {% else %}
+      <div class="ai-doctor-quote-image-placeholder-{{ ai_gen_id }}">
+        {{ 'image' | placeholder_svg_tag }}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="ai-doctor-quote-content-{{ ai_gen_id }}">
+    {% if block.settings.quote_text != blank %}
+      <blockquote class="ai-doctor-quote-text-{{ ai_gen_id }}">
+        {{ block.settings.quote_text }}
+      </blockquote>
+    {% endif %}
+
+    <div class="ai-doctor-quote-attribution-{{ ai_gen_id }}">
+      {% if block.settings.doctor_name != blank %}
+        <h3 class="ai-doctor-quote-name-{{ ai_gen_id }}">{{ block.settings.doctor_name }}</h3>
+      {% endif %}
+      
+      {% if block.settings.doctor_title != blank %}
+        <p class="ai-doctor-quote-title-{{ ai_gen_id }}">{{ block.settings.doctor_title }}</p>
+      {% endif %}
+      
+      {% if block.settings.doctor_credentials != blank %}
+        <p class="ai-doctor-quote-credentials-{{ ai_gen_id }}">{{ block.settings.doctor_credentials }}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Doctor quote",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "image_picker",
+      "id": "doctor_image",
+      "label": "Doctor image"
+    },
+    {
+      "type": "textarea",
+      "id": "quote_text",
+      "label": "Quote text",
+      "default": "As a medical professional, I believe in the power of natural ingredients to support overall health and wellness. This product represents the perfect blend of science and nature."
+    },
+    {
+      "type": "text",
+      "id": "doctor_name",
+      "label": "Doctor name",
+      "default": "Dr. Jon Krell"
+    },
+    {
+      "type": "text",
+      "id": "doctor_title",
+      "label": "Doctor title",
+      "default": "Chief Medical Officer"
+    },
+    {
+      "type": "text",
+      "id": "doctor_credentials",
+      "label": "Doctor credentials",
+      "default": "MD, PhD"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "min": 30,
+      "max": 50,
+      "step": 5,
+      "unit": "%",
+      "label": "Image width",
+      "default": 40
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Mobile layout",
+      "options": [
+        {
+          "value": "image_top",
+          "label": "Image on top"
+        },
+        {
+          "value": "image_bottom",
+          "label": "Image on bottom"
+        }
+      ],
+      "default": "image_top"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "quote_text_color",
+      "label": "Quote text color",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "quote_accent_color",
+      "label": "Quote accent color",
+      "default": "#f8cb79"
+    },
+    {
+      "type": "color",
+      "id": "name_text_color",
+      "label": "Name text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "title_text_color",
+      "label": "Title text color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "credentials_text_color",
+      "label": "Credentials text color",
+      "default": "#999999"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "quote_font_size",
+      "min": 16,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Quote font size",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "name_font_size",
+      "min": 16,
+      "max": 28,
+      "step": 2,
+      "unit": "px",
+      "label": "Name font size",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "title_font_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Title font size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "credentials_font_size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Credentials font size",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "range",
+      "id": "image_border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Image border radius",
+      "default": 8
+    }
+  ],
+  "presets": [
+    {
+      "name": "Doctor quote"
+    }
+  ],
+  "tag": null
+}
+{% endschema %}

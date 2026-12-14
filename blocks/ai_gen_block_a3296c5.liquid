@@ -1,0 +1,452 @@
+{% doc %}
+  @prompt
+    A section titled 'All the goodness, none of the guilt'. The title needs to be centrally aligned. Then underneath 4 icons with descriptions underneath them. The icons need to be a shield, a leaf, a whisk and and stethoscope., can all 4 icons be aligned in one row and can the icons be in our brand colours, Can I select icons myself or upload them as images, can the icons be within a circle
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-goodness-section-{{ ai_gen_id }} {
+    padding: 60px 20px;
+    background-color: {{ block.settings.background_color }};
+    text-align: center;
+  }
+
+  .ai-goodness-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.title_size }}px;
+    color: {{ block.settings.title_color }};
+    margin: 0 0 50px;
+    font-weight: 600;
+  }
+
+  .ai-goodness-grid-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .ai-goodness-item-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ai-goodness-icon-container-{{ ai_gen_id }} {
+    width: {{ block.settings.icon_size }}px;
+    height: {{ block.settings.icon_size }}px;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: {{ block.settings.circle_background_color }};
+    border: {{ block.settings.circle_border_width }}px solid {{ block.settings.circle_border_color }};
+    padding: {{ block.settings.icon_padding }}px;
+  }
+
+  .ai-goodness-icon-container-{{ ai_gen_id }} img {
+    width: calc(100% - {{ block.settings.icon_padding | times: 2 }}px);
+    height: calc(100% - {{ block.settings.icon_padding | times: 2 }}px);
+    object-fit: contain;
+  }
+
+  .ai-goodness-icon-container-{{ ai_gen_id }} svg {
+    width: calc(100% - {{ block.settings.icon_padding | times: 2 }}px);
+    height: calc(100% - {{ block.settings.icon_padding | times: 2 }}px);
+    object-fit: contain;
+  }
+
+  .ai-goodness-icon-{{ ai_gen_id }}--shield {
+    color: {{ block.settings.shield_color }};
+  }
+
+  .ai-goodness-icon-{{ ai_gen_id }}--leaf {
+    color: {{ block.settings.leaf_color }};
+  }
+
+  .ai-goodness-icon-{{ ai_gen_id }}--whisk {
+    color: {{ block.settings.whisk_color }};
+  }
+
+  .ai-goodness-icon-{{ ai_gen_id }}--stethoscope {
+    color: {{ block.settings.stethoscope_color }};
+  }
+
+  .ai-goodness-item-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.item_title_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0 0 12px;
+    font-weight: 600;
+  }
+
+  .ai-goodness-item-description-{{ ai_gen_id }} {
+    font-size: {{ block.settings.description_size }}px;
+    color: {{ block.settings.text_color }};
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-goodness-section-{{ ai_gen_id }} {
+      padding: 40px 20px;
+    }
+
+    .ai-goodness-grid-{{ ai_gen_id }} {
+      grid-template-columns: repeat({{ block.settings.columns_mobile }}, 1fr);
+      gap: 30px;
+    }
+
+    .ai-goodness-title-{{ ai_gen_id }} {
+      margin-bottom: 30px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-goodness-section-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <h2 class="ai-goodness-title-{{ ai_gen_id }}">{{ block.settings.section_title }}</h2>
+  
+  <div class="ai-goodness-grid-{{ ai_gen_id }}">
+    <div class="ai-goodness-item-{{ ai_gen_id }}">
+      <div class="ai-goodness-icon-container-{{ ai_gen_id }}">
+        {% if block.settings.item_1_image %}
+          <img
+            src="{{ block.settings.item_1_image | image_url: width: 200 }}"
+            alt="{{ block.settings.item_1_image.alt | escape }}"
+            loading="lazy"
+            width="200"
+            height="200"
+          >
+        {% else %}
+          <svg class="ai-goodness-icon-{{ ai_gen_id }} ai-goodness-icon-{{ ai_gen_id }}--shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        {% endif %}
+      </div>
+      <h3 class="ai-goodness-item-title-{{ ai_gen_id }}">{{ block.settings.item_1_title }}</h3>
+      <p class="ai-goodness-item-description-{{ ai_gen_id }}">{{ block.settings.item_1_description }}</p>
+    </div>
+
+    <div class="ai-goodness-item-{{ ai_gen_id }}">
+      <div class="ai-goodness-icon-container-{{ ai_gen_id }}">
+        {% if block.settings.item_2_image %}
+          <img
+            src="{{ block.settings.item_2_image | image_url: width: 200 }}"
+            alt="{{ block.settings.item_2_image.alt | escape }}"
+            loading="lazy"
+            width="200"
+            height="200"
+          >
+        {% else %}
+          <svg class="ai-goodness-icon-{{ ai_gen_id }} ai-goodness-icon-{{ ai_gen_id }}--leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 3v18l6-6 6 6V3z"></path>
+          </svg>
+        {% endif %}
+      </div>
+      <h3 class="ai-goodness-item-title-{{ ai_gen_id }}">{{ block.settings.item_2_title }}</h3>
+      <p class="ai-goodness-item-description-{{ ai_gen_id }}">{{ block.settings.item_2_description }}</p>
+    </div>
+
+    <div class="ai-goodness-item-{{ ai_gen_id }}">
+      <div class="ai-goodness-icon-container-{{ ai_gen_id }}">
+        {% if block.settings.item_3_image %}
+          <img
+            src="{{ block.settings.item_3_image | image_url: width: 200 }}"
+            alt="{{ block.settings.item_3_image.alt | escape }}"
+            loading="lazy"
+            width="200"
+            height="200"
+          >
+        {% else %}
+          <svg class="ai-goodness-icon-{{ ai_gen_id }} ai-goodness-icon-{{ ai_gen_id }}--whisk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 11v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3"></path>
+            <path d="M12 12 7 7l-4 4v2"></path>
+            <path d="M20 12V6l-8-4-8 4v6"></path>
+            <path d="M6 7h.01M10 7h.01M14 7h.01M18 7h.01"></path>
+          </svg>
+        {% endif %}
+      </div>
+      <h3 class="ai-goodness-item-title-{{ ai_gen_id }}">{{ block.settings.item_3_title }}</h3>
+      <p class="ai-goodness-item-description-{{ ai_gen_id }}">{{ block.settings.item_3_description }}</p>
+    </div>
+
+    <div class="ai-goodness-item-{{ ai_gen_id }}">
+      <div class="ai-goodness-icon-container-{{ ai_gen_id }}">
+        {% if block.settings.item_4_image %}
+          <img
+            src="{{ block.settings.item_4_image | image_url: width: 200 }}"
+            alt="{{ block.settings.item_4_image.alt | escape }}"
+            loading="lazy"
+            width="200"
+            height="200"
+          >
+        {% else %}
+          <svg class="ai-goodness-icon-{{ ai_gen_id }} ai-goodness-icon-{{ ai_gen_id }}--stethoscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5Z"></path>
+            <path d="M12 5L8 21l4-7 4 7-4-16"></path>
+            <path d="M2 21c7.5 0 15.5-7 15.5-7"></path>
+          </svg>
+        {% endif %}
+      </div>
+      <h3 class="ai-goodness-item-title-{{ ai_gen_id }}">{{ block.settings.item_4_title }}</h3>
+      <p class="ai-goodness-item-description-{{ ai_gen_id }}">{{ block.settings.item_4_description }}</p>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "All the goodness section",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section title"
+    },
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Title",
+      "default": "All the goodness, none of the guilt"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Title size",
+      "default": 36
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Circle style"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "min": 60,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Circle size",
+      "default": 80
+    },
+    {
+      "type": "color",
+      "id": "circle_background_color",
+      "label": "Circle background",
+      "default": "#F3F3F3"
+    },
+    {
+      "type": "color",
+      "id": "circle_border_color",
+      "label": "Circle border color",
+      "default": "#E5E5E5"
+    },
+    {
+      "type": "range",
+      "id": "circle_border_width",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "label": "Circle border width",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "icon_padding",
+      "min": 8,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Icon padding",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Icon colors"
+    },
+    {
+      "type": "color",
+      "id": "shield_color",
+      "label": "Shield icon color",
+      "default": "#f8cb79"
+    },
+    {
+      "type": "color",
+      "id": "leaf_color",
+      "label": "Leaf icon color",
+      "default": "#334FB4"
+    },
+    {
+      "type": "color",
+      "id": "whisk_color",
+      "label": "Whisk icon color",
+      "default": "#f8cb79"
+    },
+    {
+      "type": "color",
+      "id": "stethoscope_color",
+      "label": "Stethoscope icon color",
+      "default": "#334FB4"
+    },
+    {
+      "type": "header",
+      "content": "Item 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "item_1_image",
+      "label": "Custom icon image"
+    },
+    {
+      "type": "text",
+      "id": "item_1_title",
+      "label": "Title",
+      "default": "Protected"
+    },
+    {
+      "type": "textarea",
+      "id": "item_1_description",
+      "label": "Description",
+      "default": "Premium quality ingredients that are carefully selected and tested for purity."
+    },
+    {
+      "type": "header",
+      "content": "Item 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "item_2_image",
+      "label": "Custom icon image"
+    },
+    {
+      "type": "text",
+      "id": "item_2_title",
+      "label": "Title",
+      "default": "Natural"
+    },
+    {
+      "type": "textarea",
+      "id": "item_2_description",
+      "label": "Description",
+      "default": "Made with all-natural ingredients sourced from sustainable farms."
+    },
+    {
+      "type": "header",
+      "content": "Item 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "item_3_image",
+      "label": "Custom icon image"
+    },
+    {
+      "type": "text",
+      "id": "item_3_title",
+      "label": "Title",
+      "default": "Crafted"
+    },
+    {
+      "type": "textarea",
+      "id": "item_3_description",
+      "label": "Description",
+      "default": "Expertly blended using traditional methods for the perfect taste."
+    },
+    {
+      "type": "header",
+      "content": "Item 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "item_4_image",
+      "label": "Custom icon image"
+    },
+    {
+      "type": "text",
+      "id": "item_4_title",
+      "label": "Title",
+      "default": "Healthy"
+    },
+    {
+      "type": "textarea",
+      "id": "item_4_description",
+      "label": "Description",
+      "default": "Formulated with health benefits in mind, supporting your wellness goals."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "item_title_size",
+      "min": 14,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Item title size",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Description size",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "All the goodness section"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,139 @@
+{% assign s = section.settings %}
+<div class="hero-bg">
+  {% if s.video != blank %}
+    <video
+      playsinline="playsinline"
+      autoplay="autoplay"
+      muted="muted"
+      loop="loop">
+      <source src="{{s.video}}" type="video/mp4">
+    </video>
+  {% else %}
+    {% render 'smart-image' with image, image: s.img, image_mob: s.img_mobi %}
+  {% endif %}
+</div>
+<div class="common-wrap clear">
+  <div class="heron-inner">
+    {% if s.sticker_text != blank %}
+      <div class="hero-sticker">
+        <div class="hero-sticker__img">
+          <img src="{{ 'sticker.svg' |  asset_url }}" alt="">
+          <p>{{ s.sticker_text }}</p>
+        </div>
+      </div>
+
+    {% endif %}
+    {% if s.text != blank %}
+      <div class="hero-content">
+        {{ s.text | replace: '<em', '<sup' | replace: '</em', '</sup' }}
+      </div>
+    {% endif %}
+    {% if s.btn != blank %}
+      <div class="hero-btn">
+        <a href="{{ s.btn_url }}" class="btn">
+          <div class="btn-text"><img src="{{ 'btn_icn.svg' |  asset_url }}" alt="">{{ s.btn }}</div>
+        </a>
+      </div>
+    {% endif %}
+    {% if s.under_txt_btn != blank %}
+      <div class="hero-star">
+        <img src="{{'star.png' |  asset_url}}" alt="Star">
+        <span>{{ s.under_txt_btn }}</span>
+      </div>
+    {% endif %}
+    {% if s.bottom_txt != blank %}
+      <p class="bottom-txt">{{ s.bottom_txt }}</p>
+    {% endif %}
+    {% if s.review_txt != blank %}
+      <div class="hero-review">
+        {{ s.review_txt }}
+        <p>{{ s.author }}</p>
+        <img src="{{ s.author_img |  image_url }}" alt="">
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Hero",
+    "tag": "section",
+    "class": "hero-wrap",
+    "settings": [
+
+      {
+        "type": "image_picker",
+        "id": "img",
+        "label": "Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "img_mobi",
+        "label": "Image Mobile"
+      },
+      {
+        "type": "url",
+        "id": "video",
+        "label": "Video URL",
+        "info": "Having a video URL will get the priority and will remove the image"
+      },
+      {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text"
+      }, {
+        "type": "text",
+        "id": "sticker_text",
+        "label": "Sticker Text"
+      }, {
+        "type": "text",
+        "id": "btn",
+        "label": "Button Label",
+        "default": "SHOP NOW"
+      }, {
+        "type": "url",
+        "id": "btn_url",
+        "label": "Button URL"
+      }, {
+        "type": "text",
+        "id": "under_txt_btn",
+        "label": "Text under Button",
+        "default": "Recommended by Healthcare Professionals"
+      }, {
+        "type": "text",
+        "id": "bottom_txt",
+        "label": "Bottom Text"
+      }, {
+        "type": "richtext",
+        "id": "review_txt",
+        "label": "Review Text"
+      }, {
+        "type": "text",
+        "id": "author",
+        "label": "Author"
+      }, {
+        "type": "image_picker",
+        "id": "author_img",
+        "label": "Author Image"
+      }
+
+
+    ],
+    "presets": [
+      {
+        "name": "Hero"
+      }
+    ]
+  }
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'smart-image' with image: s.img\r\n      , image_mob: s.img_mobi
+    %}"
+  to: "{% render 'smart-image' with image, image: s.img, image_mob: s.img_mobi %}"
+  position: 283..357
+{%- endcomment -%}

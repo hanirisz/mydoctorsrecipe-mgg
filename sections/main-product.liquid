@@ -1,0 +1,514 @@
+
+{% assign freeProduct = all_products[settings.prod].id %}
+<div class="product__inner">
+  <div class="common-wrap clear">
+      <div class="brudcramb">
+          <a href="{{product.collections[0].url}}" class="brudcramb-link">Shop / {{product.collections[0].title}}</a>
+      </div>
+
+      <div class="product__wrapper">
+          <div class="product__left">
+              <div class="product__main-img">
+                {% for image in product.images %}
+                  <div class="product__main-img-item">
+                      <img src="{{image | img_url: 'master'}}" alt="">
+                  </div>
+                {% endfor %}
+              </div>
+
+              <div class="product__side-img-wrap">
+<button class="slick-prev slick-arrow-vertical " aria-label="Scroll up">↑</button>
+                  <div class="product__side-img">
+                    
+                    {% for image in product.images %}
+                      <div class="product__side-img-item">
+                          <img src="{{image | img_url: 'master'}}" alt="">
+                      </div>
+                    {% endfor %}
+                    
+                  </div>
+<button class="slick-next slick-arrow-vertical" aria-label="Scroll down">↓</button>
+              </div>
+          </div>
+
+          <div class="product__right">
+              <div class="product__tag">
+                {% for tag in product.tags %}
+                  {% if tag contains '__tag:' %}
+                    {{tag | remove: '__tag:'}}
+                  {% endif %}
+                {% endfor %}
+              </div>
+
+              {% assign product_title_last = product.title | split: "|" | last %}
+              {% assign product_title = product.title | remove: product_title_last | remove: '|' %}
+              {% if product.title contains '|' %}
+                <h1 class="product__title" style="font-size: 30px; color: #000000; font-weight: 500; line-height: 57.6px; padding-bottom: 10px;">{{product_title}}</h1>
+                {% else %}
+                  <h1 class="product__title" style="font-size: 30px; color: #000000; font-weight: 500; line-height: 57.6px; padding-bottom: 10px;">{{product.title}}</h1>
+              {% endif %}
+              
+                    {% assign product_price = product.price %}
+                    {% assign tub_count = 1 %}
+                    {% assign total_price = product_price | times: tub_count %}
+                    {% assign per_tub_price = total_price | divided_by: tub_count %}
+
+              <div class="product__serving"> 
+                <span class="total-price">
+                  {% if product.compare_at_price > product.price %}
+                <div class="product-price">
+                  <span class="compare-at-price" style="text-decoration: line-through; color: #999;">
+                    {{ product.compare_at_price | money }}
+                  </span>
+                  <span class="sale-price" style="color: #e60023; font-weight: bold;">
+                    {{ product.price | money }}
+                  </span>
+                </div>
+              {% else %}
+                <div class="product-price">
+                  <span class="regular-price">
+                    {{ product.price | money }}
+                  </span>
+                </div>
+              {% endif %}
+
+                </span>{{product.metafields.custom.price_per_serving}}
+                
+                {% unless product.id == 9596530655552 or product.id == 9596337389888 %}
+                  <svg width="7" height="7" viewBox="0 0 7 7" fill="none"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="3.49854" cy="3.70215" r="3" fill="black" />
+                  </svg>
+                  1 Serving
+                {% endunless %}
+                  
+              </div>
+
+              <div class="product__des">{{product.description}}</div>
+
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'brand-icons' %}
+              <div class="brand-icons">
+                
+                <div class="brand-icons-content">
+                  <div>
+                  <div class="brand-icon-image{% if block.settings.icon1 == blank %}-no{% endif %}">
+                    {% if block.settings.icon1 != blank %}
+                      <img src="{{ block.settings.icon1 | img_url:'master' }}">{% endif %}
+                  </div>
+                    {% if block.settings.icon1 == blank %}
+                      <svg width="7" height="7" viewBox="0 0 7 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="3.49854" cy="3.70215" r="3" fill="black"></circle></svg>
+                    {% endif %}
+                  </div>
+                  <div class="brand-icon-text">
+                    {{ block.settings.icon_desc1 }}
+                  </div>
+                </div>
+
+                <div class="brand-icons-content">
+                  <div>
+                  <div class="brand-icon-image{% if block.settings.icon2 == blank %}-no{% endif %}">
+                    {% if block.settings.icon2 != blank %}<img src="{{ block.settings.icon2 | img_url:'master' }}">{% endif %}
+                  </div>
+                    {% if block.settings.icon2 == blank and block.settings.icon_desc2 != blank %}
+                      <svg width="7" height="7" viewBox="0 0 7 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="3.49854" cy="3.70215" r="3" fill="black"></circle></svg>
+                    {% endif %}
+                    </div>
+                  <div class="brand-icon-text">
+                    {{ block.settings.icon_desc2 }}
+                  </div>
+                </div>
+
+                <div class="brand-icons-content">
+                  <div>
+                  <div class="brand-icon-image{% if block.settings.icon3 == blank %}-no{% endif %}">
+                    {% if block.settings.icon3 != blank %}<img src="{{ block.settings.icon3 | img_url:'master' }}">{% endif %}
+                  </div>
+                    {% if block.settings.icon3 == blank %}
+                      <svg width="7" height="7" viewBox="0 0 7 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="3.49854" cy="3.70215" r="3" fill="black"></circle></svg>
+                    {% endif %}
+                    </div>
+                  <div class="brand-icon-text">
+                    {{ block.settings.icon_desc3 }}
+                  </div>
+                  
+                </div>
+
+                <div class="brand-icons-content">
+                  <div>
+                  <div class="brand-icon-image{% if block.settings.icon4 == blank %}-no{% endif %}">
+                    {% if block.settings.icon4 != blank %}<img src="{{ block.settings.icon4 | img_url:'master' }}">{% endif %}
+                  </div>
+                    {% if block.settings.icon4 == blank %}
+                      <svg width="7" height="7" viewBox="0 0 7 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="3.49854" cy="3.70215" r="3" fill="black"></circle></svg>
+                    {% endif %}
+                  </div>
+                  <div class="brand-icon-text">
+                    {{ block.settings.icon_desc4 }}
+                  </div>
+                </div>
+
+                <div class="brand-icons-content">
+                  <div>
+                  <div class="brand-icon-image{% if block.settings.icon5 == blank %}-no{% endif %}">
+                    {% if block.settings.icon5 != blank %}<img src="{{ block.settings.icon5 | img_url:'master' }}">{% endif %}
+                  </div>
+                    {% if block.settings.icon5 == blank %}
+                      <svg width="7" height="7" viewBox="0 0 7 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="3.49854" cy="3.70215" r="3" fill="black"></circle></svg>
+                    {% endif %}
+                  </div>
+                  <div class="brand-icon-text">
+                    {{ block.settings.icon_desc5 }}
+                  </div>
+                </div>
+                
+              </div>
+              
+<loox-snippets-widget product-id="{{ product.id }}"></loox-snippets-widget>
+            {% when 'add-cart' %}
+           {% form 'product', product, class: 'single-product-form', id: 'product-form' %}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <button type="submit"
+              {% unless product.selected_or_first_available_variant.available %}disabled style="background:#bdbdbd;color:#666;cursor:not-allowed;opacity:.7;"{% endunless %}>
+              {% if product.selected_or_first_available_variant.available %}
+                ADD TO CART <span class="btn_price"></span>
+              {% else %}
+                SOLD OUT
+              {% endif %}
+            </button>
+            
+            <p class="product__botttom-text">{{ section.settings.d_text }}</p>
+            {% if shop.metafields.loox["global_stats"] %}
+{% assign looxstats = shop.metafields.loox["global_stats"] | split: ',' %} 
+<div
+	class="loox-trust-badge-container"
+	data-loox-layout="horizontal"
+	data-loox-alignment="fillContainer"
+	data-loox-review-title="reviews"
+	data-loox-scheme-type="default"
+	data-loox-rating-icon="true"
+	data-loox-average-rating="true"
+	data-loox-review-count="true"
+	data-loox-show-border="true"
+	data-loox-border-radius="8"
+	data-loox-font-size="20"
+	data-loox-open-reviews="true"
+        data-loox-loox-branding="true"
+	data-loox-rating="{{ looxstats[0] }}"
+	data-loox-raters="{{ looxstats[1] }}"
+></div>
+{% endif %}
+            <div class="order-value-booster-block" id="cmdd8b99300blk5guphwyr5w4"></div>
+          {% endform %}
+
+
+              {% when 'accordion' %}
+              <div class="acc-dion">
+                <div class="product__accordion accordion quick-add-hidden" {{ block.shopify_attributes }}>
+                <details id="Details-{{ block.id }}-{{ section.id }}">
+                    <summary>
+                      <div class="summary__title">
+                        <h5 class="h4 accordion__title">
+                          {{ block.settings.desc_title }}
+                        </h5>
+                        <span class="accordion-icon"></span>
+                      </div>
+                     
+                    </summary>
+                    <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
+                      <div class="product__desc rte quick-add-hidden">
+                        {% if block.settings.desc_product %}
+                        {{product.description}}
+                        {% else %}
+                        {{ block.settings.desc_content }}
+                          {% if block.settings.desc_image != blank %}
+                            <img src="{{ block.settings.desc_image | img_url:'master' }}">
+                          {% endif %}
+                        {% endif %}
+                      </div>
+                    </div>
+                </details>
+                </div>
+
+              </div>
+
+             {% when 'app' %}
+              <div class="essential-upsell-cross-sell-block"></div>
+
+              {% when 'liquid' %}
+              <div class="custom_-liquid">
+                {{ block.settings.custom_liquid }}
+              </div>  
+            {% endcase %}
+          {% endfor %}
+                     
+          </div>         
+      </div>
+  </div>
+</div>
+
+
+
+{% render 'nutrition-info' %}
+{% render 'ingredients' %}
+
+
+
+<!-- <script>
+  var freeProductVariant = {{all_products[settings.prod].variants[0].id}}
+</script> -->
+
+  {%- liquid
+    if product.selected_or_first_available_variant.featured_media
+      assign seo_media = product.selected_or_first_available_variant.featured_media
+    else
+      assign seo_media = product.featured_media
+    endif
+  -%}
+
+  <script type="application/ld+json">
+    {
+      "@context": "http://schema.org/",
+      "@type": "Product",
+      "name": {{ product.title | json }},
+      "url": {{ request.origin | append: product.url | json }},
+      {% if seo_media -%}
+        "image": [
+          {{ seo_media | image_url: width: seo_media.preview_image.width | prepend: "https:" | json }}
+        ],
+      {%- endif %}
+      "description": {{ product.description | strip_html | json }},
+      {% if product.selected_or_first_available_variant.sku != blank -%}
+        "sku": {{ product.selected_or_first_available_variant.sku | json }},
+      {%- endif %}
+      "brand": {
+        "@type": "Thing",
+        "name": {{ product.vendor | json }}
+      },
+      "offers": [
+        {%- for variant in product.variants -%}
+          {
+            "@type" : "Offer",
+            {%- if variant.sku != blank -%}
+              "sku": {{ variant.sku | json }},
+            {%- endif -%}
+            "availability" : "http://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+            "price" : {{ variant.price | divided_by: 100.00 | json }},
+            "priceCurrency" : {{ cart.currency.iso_code | json }},
+            "url" : {{ request.origin | append: variant.url | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+
+{% schema %}
+{
+  "name": "t:sections.main-product.name",
+  "tag": "section",
+  "class": "product",
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "text",
+      "name": "products",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "default": "Text block",
+          "label": "t:sections.main-product.blocks.text.settings.text.label"
+        }
+      ]
+    },
+    {
+      "name":"Liquid",
+      "type":"liquid",
+      "settings":[
+        {
+          "type":"liquid",
+          "id":"custom_liquid",
+          "label":"Custom liquid"
+        }
+      ]
+    },
+    {
+      "type":"accordion",
+      "name":"Accordion",
+      "settings":[
+        {
+          "type":"text",
+          "id":"desc_title",
+          "label":"Description Title"
+        },
+        {
+          "type":"richtext",
+          "id":"desc_content",
+          "label":"Description Content"
+        },
+        {
+         "type":"image_picker",
+          "id":"desc_image",
+          "label":"Image description"
+        },
+        {
+          "type":"checkbox",
+          "id":"desc_product",
+          "label":"Product Description"
+        }
+      ]
+    },
+    {
+      "type":"add-cart",
+      "name":"Buy Buttons"
+    },
+    {
+      "type":"apps",
+      "name":"Essential Upsell"
+    },
+    {
+      "type":"brand-icons",
+      "name":"Icons",
+      "settings":[
+        {
+          "type":"image_picker",
+          "id":"icon1",
+          "label":"Icon"
+        },
+        {
+          "type":"richtext",
+          "id":"icon_desc1",
+          "label":"Description"
+        },
+        {
+          "type":"image_picker",
+          "id":"icon2",
+          "label":"Icon"
+        },
+        {
+          "type":"richtext",
+          "id":"icon_desc2",
+          "label":"Description"
+        },
+        {
+          "type":"image_picker",
+          "id":"icon3",
+          "label":"Icon"
+        },
+        {
+          "type":"richtext",
+          "id":"icon_desc3",
+          "label":"Description"
+        },
+        {
+          "type":"image_picker",
+          "id":"icon4",
+          "label":"Icon"
+        },
+        {
+          "type":"richtext",
+          "id":"icon_desc4",
+          "label":"Description"
+        },
+        {
+          "type":"image_picker",
+          "id":"icon5",
+          "label":"Icon"
+        },
+        {
+          "type":"richtext",
+          "id":"icon_desc5",
+          "label":"Description"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_info",
+      "default": true,
+      "label": "t:sections.main-product.settings.enable_sticky_info.label"
+    },
+    {
+          "type": "text",
+          "id": "d_text",
+          "default": "Text block",
+          "label": "Delivery text"
+        }
+  ]
+}
+{% endschema %}
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const form = document.getElementById('product-form');
+
+  if (!form) return;
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); // Prevent full-page reload
+
+    const formData = new FormData(form);
+
+    fetch('/cart/add.js', {
+      method: 'POST',
+      body: formData,
+      headers: {
+        'Accept': 'application/json'
+      }
+    })
+    .then(() => {
+      // Fetch updated cart drawer content from Shopify section
+      return fetch('/cart?section_id=cart-drawer');
+    })
+    .then(res => res.text())
+    .then(html => {
+      // Parse HTML and extract new cart drawer
+      const parser = new DOMParser();
+      const newDoc = parser.parseFromString(html, 'text/html');
+      const newDrawer = newDoc.querySelector('.cart-inner');
+      const currentDrawer = document.querySelector('.cart-inner');
+
+      if (newDrawer && currentDrawer) {
+        currentDrawer.innerHTML = newDrawer.innerHTML;
+      }
+
+      // Open the drawer
+      if (window.Shopify && Shopify.theme && Shopify.theme.cartDrawer) {
+        Shopify.theme.cartDrawer.open();
+      } else {
+        document.body.classList.add('cartShown');
+
+        // Optional: Trigger cart icon if needed
+        const cartIcon = document.querySelector('.header__icon--cart, .cart-toggle');
+        if (cartIcon) cartIcon.click();
+      }
+
+      // Update cart count in header
+      return fetch('/cart.js');
+    })
+    .then(res => res.json())
+    .then(cart => {
+      const cartCountEl = document.querySelector('.cart-trigger dfn');
+      if (cartCountEl) {
+        cartCountEl.innerText = `(${cart.item_count})`;
+      }
+    })
+    .catch(error => {
+      console.error('Add to cart error:', error);
+    });
+  });
+});
+</script>
+
+

@@ -1,0 +1,47 @@
+{% assign s = section.settings %}
+
+<div class="science-hero__inner">
+  <div class="common-wrap clear">
+    <div class="science-hero__wrapper">
+      {% if s.header != blank %}
+        <h2 class="science-hero__heading">{{ s.header }}</h2>
+      {% endif %}
+      <div class="science-hero__logo">
+        <img src="{{ s.img |  image_url  }}" alt="">
+      </div>
+      {% if s.content != blank %}
+        {{ s.content | replace: '<p', '<p class="science-hero__content"' }}
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Science Hero",
+    "tag": "section",
+    "class": "science-hero",
+    "settings": [
+
+      {
+        "type": "text",
+        "id": "header",
+        "label": "Heading"
+      }, {
+        "type": "image_picker",
+        "id": "img",
+        "label": "Image"
+      }, {
+        "type": "richtext",
+        "id": "content",
+        "label": "Content"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Science Hero"
+      }
+    ]
+  }
+{% endschema %}

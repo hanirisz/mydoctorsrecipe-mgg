@@ -1,0 +1,938 @@
+<style>
+  .nutcomp {
+    background: var(--nc-bg, #fbf6ee);
+    overflow-x: hidden;
+  }
+
+  .nutcomp__inner {
+    max-width: 1700px;
+    margin-inline: auto;
+    padding-inline: 60px;
+    padding-block: 72px;
+  }
+
+  .nutcomp__head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+
+  .nutcomp--center .nutcomp__head {
+    align-items: center;
+    text-align: center;
+  }
+
+  .nutcomp--left .nutcomp__head {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .nutcomp__eyebrow {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--nc-eyebrow, #a1465e);
+  }
+
+  .nutcomp__heading {
+    margin: 0;
+    font-size: 38px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+    color: var(--nc-heading, #1a1a1a);
+  }
+
+  .nutcomp__body,
+  .nutcomp__body p {
+    margin: 0;
+    max-width: 82ch;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--nc-body, #4a4540);
+  }
+
+  .nutcomp__hintbar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 0 0 10px;
+  }
+
+  .nutcomp__hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--nc-hint, #6a6259);
+  }
+
+  .nutcomp__count {
+    margin: 0;
+    flex: 0 0 auto;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    color: var(--nc-hint, #6a6259);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nutcomp__hint svg {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    animation: nutcomp-nudge 1.5s ease-in-out infinite;
+  }
+
+  @keyframes nutcomp-nudge {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(5px);
+    }
+  }
+
+  .nutcomp__scroll {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .nutcomp__table {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) repeat(var(--nc-cols, 3), minmax(0, 1fr));
+    width: 100%;
+    border: 1px solid var(--nc-border, #efe2d2);
+    border-radius: var(--nc-radius, 14px);
+    overflow: hidden;
+    background: var(--nc-table-bg, #ffffff);
+  }
+
+  .nutcomp__cell {
+    display: flex;
+    align-items: center;
+    padding: 20px 24px;
+    min-width: 0;
+    border-bottom: 1px solid var(--nc-border, #efe2d2);
+  }
+
+  .nutcomp__cell--val {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .nutcomp__cell--key {
+    border-inline-end: 1px solid var(--nc-border, #efe2d2);
+  }
+
+  .nutcomp__cell--val + .nutcomp__cell--val {
+    border-inline-start: 1px solid var(--nc-border, #efe2d2);
+  }
+
+  .nutcomp__cell--top {
+    align-items: flex-end;
+    justify-content: center;
+    padding-block: 26px;
+    background: var(--nc-top-bg, #fbeee2);
+  }
+
+  .nutcomp__cell--key.nutcomp__cell--top {
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .nutcomp__cell--hl {
+    background: var(--nc-hl-bg, #fdedc9);
+  }
+
+  .nutcomp__cell--top.nutcomp__cell--hl {
+    background: var(--nc-hl-top-bg, #fbe0a6);
+  }
+
+  .nutcomp__cell--end {
+    border-bottom: 0;
+  }
+
+  .nutcomp__label {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--nc-label, #3a3530);
+  }
+
+  .nutcomp__key {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--nc-key, #1a1a1a);
+    font-family: gelica, sans-serif !important;
+  }
+
+  .nutcomp__col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .nutcomp__media {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: 92px;
+  }
+
+  .nutcomp__media img {
+    display: block;
+    max-width: 100%;
+    max-height: 92px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .nutcomp__name {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+    color: var(--nc-name, #1a1a1a);
+    font-family: gelica, sans-serif !important;
+  }
+
+  .nutcomp__mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+  }
+
+  .nutcomp__mark--yes {
+    background: linear-gradient(135deg, var(--nc-check-one, #e6b96a) 0%, var(--nc-check-two, #c08a33) 100%);
+    color: var(--nc-check-mark, #ffffff);
+  }
+
+  .nutcomp__mark--no {
+    background: var(--nc-x-bg, #c47b8c);
+    color: var(--nc-x-mark, #ffffff);
+  }
+
+  .nutcomp__mark svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .nutcomp__text {
+    margin: 0;
+    min-width: 0;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--nc-text, #8c8279);
+  }
+
+  .nutcomp__foot {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 22px 0 0;
+  }
+
+  .nutcomp--center .nutcomp__foot {
+    justify-content: center;
+  }
+
+  .nutcomp__foot-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    overflow: hidden;
+    color: var(--nc-foot-icon, #b9647c);
+  }
+
+  .nutcomp__foot-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .nutcomp__foot-text,
+  .nutcomp__foot-text p {
+    margin: 0;
+    min-width: 0;
+    max-width: 90ch;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--nc-foot-text, #6a6259);
+  }
+
+  .nutcomp,
+  .nutcomp *:not(.nutcomp__heading):not(.nutcomp__key):not(.nutcomp__name) {
+    font-family: var(--nc-font) !important;
+  }
+
+  .nutcomp__heading {
+    font-family: gelica, sans-serif !important;
+  }
+
+  @media screen and (max-width: 1700px) {
+    .nutcomp__inner {
+      padding-inline: 48px;
+      padding-block: 64px;
+    }
+
+    .nutcomp__heading {
+      font-size: 35px;
+    }
+  }
+
+  @media screen and (max-width: 1400px) {
+    .nutcomp__inner {
+      padding-block: 56px;
+    }
+
+    .nutcomp__head {
+      margin-bottom: 34px;
+    }
+
+    .nutcomp__heading {
+      font-size: 31px;
+    }
+
+    .nutcomp__body,
+    .nutcomp__body p,
+    .nutcomp__label {
+      font-size: 15px;
+    }
+
+    .nutcomp__cell {
+      padding: 18px 20px;
+    }
+
+    .nutcomp__key {
+      font-size: 18px;
+    }
+
+    .nutcomp__name {
+      font-size: 20px;
+    }
+
+    .nutcomp__text {
+      font-size: 15px;
+    }
+
+    .nutcomp__media {
+      height: 84px;
+    }
+
+    .nutcomp__media img {
+      max-height: 84px;
+    }
+  }
+
+  @media screen and (max-width: 1350px) {
+    .nutcomp__inner {
+      padding-inline: 36px;
+    }
+
+    .nutcomp__heading {
+      font-size: 28px;
+    }
+
+    .nutcomp__body,
+    .nutcomp__body p {
+      max-width: 100%;
+    }
+
+    .nutcomp__body,
+    .nutcomp__body p,
+    .nutcomp__label {
+      font-size: 14px;
+    }
+
+    .nutcomp__cell {
+      padding: 16px 16px;
+    }
+
+    .nutcomp__cell--top {
+      padding-block: 20px;
+    }
+
+    .nutcomp__key {
+      font-size: 16px;
+    }
+
+    .nutcomp__name {
+      font-size: 18px;
+    }
+
+    .nutcomp__text {
+      font-size: 14px;
+    }
+
+    .nutcomp__mark {
+      width: 27px;
+      height: 27px;
+    }
+
+    .nutcomp__mark svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .nutcomp__media {
+      height: 74px;
+    }
+
+    .nutcomp__media img {
+      max-height: 74px;
+    }
+  }
+
+  @media screen and (max-width: 1110px) {
+    .nutcomp__inner {
+      padding-block: 72px;
+    }
+
+    .nutcomp__hintbar {
+      display: flex;
+    }
+
+    .nutcomp__scroll {
+      --nc-key-col: 200px;
+      overflow-x: auto;
+      border: 1px solid var(--nc-border, #efe2d2);
+      border-radius: var(--nc-radius, 14px);
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline-start: var(--nc-key-col);
+      scrollbar-width: none;
+    }
+
+    .nutcomp__scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nutcomp__table {
+      width: max-content;
+      min-width: 100%;
+      grid-template-columns: var(--nc-key-col) repeat(var(--nc-cols, 3), calc(100vw - var(--nc-key-col) - 74px));
+      border: 0;
+      border-radius: 0;
+      overflow: visible;
+    }
+
+    .nutcomp__cell--key {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--nc-table-bg, #ffffff);
+    }
+
+    .nutcomp__cell--key.nutcomp__cell--top {
+      background: var(--nc-top-bg, #fbeee2);
+    }
+
+    .nutcomp__cell--val {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    .nutcomp__cell {
+      padding: 16px 16px;
+    }
+
+    .nutcomp__head {
+      margin-bottom: 30px;
+    }
+
+    .nutcomp__heading {
+      font-size: 30px;
+    }
+
+    .nutcomp__body,
+    .nutcomp__body p {
+      font-size: 16px;
+    }
+
+    .nutcomp__label {
+      font-size: 15px;
+    }
+
+    .nutcomp__key {
+      font-size: 17px;
+    }
+
+    .nutcomp__name {
+      font-size: 20px;
+    }
+
+    .nutcomp__text {
+      font-size: 15px;
+    }
+
+    .nutcomp__mark {
+      width: 30px;
+      height: 30px;
+    }
+
+    .nutcomp__mark svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .nutcomp__media {
+      height: 88px;
+    }
+
+    .nutcomp__media img {
+      max-height: 88px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .nutcomp__inner {
+      padding-inline: 24px;
+      padding-block: 52px;
+    }
+
+    .nutcomp__head {
+      margin-bottom: 24px;
+      gap: 12px;
+    }
+
+    .nutcomp__eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .nutcomp__heading {
+      font-size: 28px;
+    }
+
+    .nutcomp__body,
+    .nutcomp__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .nutcomp__scroll {
+      --nc-key-col: 164px;
+    }
+
+    .nutcomp__table {
+      grid-template-columns: var(--nc-key-col) repeat(var(--nc-cols, 3), calc(100vw - var(--nc-key-col) - 50px));
+    }
+
+    .nutcomp__hint,
+    .nutcomp__count {
+      font-size: 12px;
+    }
+
+    .nutcomp__cell {
+      padding: 14px 13px;
+    }
+
+    .nutcomp__cell--top {
+      padding-block: 18px;
+    }
+
+    .nutcomp__label {
+      font-size: 14px;
+    }
+
+    .nutcomp__key {
+      font-size: 15px;
+    }
+
+    .nutcomp__name {
+      font-size: 18px;
+    }
+
+    .nutcomp__text {
+      font-size: 14px;
+    }
+
+    .nutcomp__col {
+      gap: 10px;
+    }
+
+    .nutcomp__media {
+      height: 76px;
+    }
+
+    .nutcomp__media img {
+      max-height: 76px;
+    }
+
+    .nutcomp__mark {
+      width: 27px;
+      height: 27px;
+    }
+
+    .nutcomp__mark svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .nutcomp__foot {
+      margin-top: 18px;
+    }
+
+    .nutcomp__foot-icon {
+      width: 22px;
+      height: 22px;
+    }
+
+    .nutcomp__foot-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nutcomp__foot-text,
+    .nutcomp__foot-text p {
+      font-size: 13px;
+    }
+  }
+
+  @media screen and (max-width: 650px) {
+    .nutcomp__heading {
+      font-size: 28px;
+    }
+  }
+
+  @media screen and (max-width: 450px) {
+    .nutcomp__inner {
+      padding-inline: 18px;
+      padding-block: 36px;
+    }
+
+    .nutcomp__eyebrow {
+      font-size: 11px;
+    }
+
+    .nutcomp__heading {
+      font-size: 28px;
+    }
+
+    .nutcomp__body,
+    .nutcomp__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .nutcomp__scroll {
+      --nc-key-col: 142px;
+    }
+
+    .nutcomp__table {
+      grid-template-columns: var(--nc-key-col) repeat(var(--nc-cols, 3), calc(100vw - var(--nc-key-col) - 38px));
+    }
+
+    .nutcomp__cell {
+      padding: 13px 11px;
+    }
+
+    .nutcomp__cell--top {
+      padding-block: 16px;
+    }
+
+    .nutcomp__label {
+      font-size: 13px;
+    }
+
+    .nutcomp__key {
+      font-size: 14px;
+    }
+
+    .nutcomp__name {
+      font-size: 17px;
+    }
+
+    .nutcomp__text {
+      font-size: 13px;
+    }
+
+    .nutcomp__media {
+      height: 66px;
+    }
+
+    .nutcomp__media img {
+      max-height: 66px;
+    }
+
+    .nutcomp__mark {
+      width: 25px;
+      height: 25px;
+    }
+
+    .nutcomp__mark svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .nutcomp__foot-text,
+    .nutcomp__foot-text p {
+      font-size: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nutcomp__hint svg {
+      animation: none;
+    }
+  }
+</style>
+
+{%- assign nc_blocks = section.blocks | where: 'type', 'product' -%}
+{%- assign nc_features = section.settings.features | strip | newline_to_br | split: '<br />' -%}
+
+<section
+  class="nutcomp nutcomp--{{ section.settings.text_alignment }}"
+  style="--nc-font: quasimoda, sans-serif; --nc-bg: {{ section.settings.background_color }}; --nc-eyebrow: {{ section.settings.eyebrow_color }}; --nc-heading: {{ section.settings.heading_color }}; --nc-body: {{ section.settings.body_color }}; --nc-hint: {{ section.settings.hint_color }}; --nc-key: {{ section.settings.key_color }}; --nc-label: {{ section.settings.label_color }}; --nc-name: {{ section.settings.name_color }}; --nc-text: {{ section.settings.text_color }}; --nc-table-bg: {{ section.settings.table_background }}; --nc-top-bg: {{ section.settings.header_row_background }}; --nc-hl-bg: {{ section.settings.highlight_background }}; --nc-hl-top-bg: {{ section.settings.highlight_header_background }}; --nc-border: {{ section.settings.border_color }}; --nc-check-one: {{ section.settings.check_gradient_start }}; --nc-check-two: {{ section.settings.check_gradient_end }}; --nc-check-mark: {{ section.settings.check_mark_color }}; --nc-x-bg: {{ section.settings.x_background }}; --nc-x-mark: {{ section.settings.x_mark_color }}; --nc-foot-icon: {{ section.settings.footnote_icon_color }}; --nc-foot-text: {{ section.settings.footnote_text_color }}; --nc-radius: {{ section.settings.corner_radius }}px; --nc-cols: {{ nc_blocks.size }};"
+>
+  <div class="nutcomp__inner">
+    <div class="nutcomp__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="nutcomp__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="nutcomp__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.body != blank -%}
+        <div class="nutcomp__body">{{ section.settings.body }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- if nc_blocks.size > 0 -%}
+      {%- if nc_blocks.size > 1 -%}
+        <div class="nutcomp__hintbar">
+          {%- if section.settings.swipe_hint != blank -%}
+            <p class="nutcomp__hint">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M15.5 7.5 20 12l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              {{ section.settings.swipe_hint }}
+            </p>
+          {%- endif -%}
+          <p class="nutcomp__count" data-nutcomp-count aria-live="polite">1/{{ nc_blocks.size }}</p>
+        </div>
+      {%- endif -%}
+
+      <div class="nutcomp__scroll" data-nutcomp-scroll>
+        <div class="nutcomp__table">
+          <div class="nutcomp__cell nutcomp__cell--key nutcomp__cell--top">
+            <p class="nutcomp__key">{{ section.settings.feature_label }}</p>
+          </div>
+          {%- for block in nc_blocks -%}
+            <div class="nutcomp__cell nutcomp__cell--val nutcomp__cell--top{% if block.settings.highlight %} nutcomp__cell--hl{% endif %}" {{ block.shopify_attributes }}>
+              <div class="nutcomp__col">
+                {%- if block.settings.image != blank -%}
+                  <div class="nutcomp__media">
+                    <img src="{{ block.settings.image | image_url: width: 400 }}" alt="{{ block.settings.image.alt | escape }}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
+                  </div>
+                {%- endif -%}
+                {%- if block.settings.title != blank -%}
+                  <p class="nutcomp__name">{{ block.settings.title }}</p>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endfor -%}
+
+          {%- for feature in nc_features -%}
+            {%- assign fi = forloop.index0 -%}
+            {%- assign is_last = forloop.last -%}
+            {%- assign feature_clean = feature | strip -%}
+            {%- if feature_clean != blank -%}
+              <div class="nutcomp__cell nutcomp__cell--key{% if is_last %} nutcomp__cell--end{% endif %}">
+                <p class="nutcomp__label">{{ feature_clean }}</p>
+              </div>
+              {%- for block in nc_blocks -%}
+                {%- assign nc_values = block.settings.values | strip | newline_to_br | split: '<br />' -%}
+                {%- assign raw = nc_values[fi] | default: '' | strip -%}
+                {%- assign flag = raw | downcase -%}
+                <div class="nutcomp__cell nutcomp__cell--val{% if block.settings.highlight %} nutcomp__cell--hl{% endif %}{% if is_last %} nutcomp__cell--end{% endif %}">
+                  {%- if flag == 'yes' -%}
+                    <span class="nutcomp__mark nutcomp__mark--yes">
+                      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 8.5 6.2 11.5 13 4.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                  {%- elsif flag == 'no' -%}
+                    <span class="nutcomp__mark nutcomp__mark--no">
+                      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M4.6 4.6 11.4 11.4M11.4 4.6 4.6 11.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                    </span>
+                  {%- elsif raw != blank -%}
+                    <p class="nutcomp__text">{{ raw }}</p>
+                  {%- endif -%}
+                </div>
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      {%- if section.settings.footnote != blank -%}
+        <div class="nutcomp__foot">
+          <span class="nutcomp__foot-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16" r="1" fill="currentColor"/></svg>
+          </span>
+          <div class="nutcomp__foot-text">{{ section.settings.footnote }}</div>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function () {
+    function initNutcomp() {
+      var scrollers = document.querySelectorAll('[data-nutcomp-scroll]');
+      scrollers.forEach(function (scroller) {
+        if (scroller.dataset.ncInit === '1') return;
+        scroller.dataset.ncInit = '1';
+
+        var wrap = scroller.parentNode;
+        var counter = wrap.querySelector('[data-nutcomp-count]');
+        if (!counter) return;
+
+        var cells = scroller.querySelectorAll('.nutcomp__cell--top.nutcomp__cell--val');
+        var total = cells.length;
+        if (total < 2) return;
+
+        var ticking = false;
+
+        function update() {
+          ticking = false;
+          var keyCell = scroller.querySelector('.nutcomp__cell--key');
+          var edge = scroller.getBoundingClientRect().left + (keyCell ? keyCell.offsetWidth : 0);
+          var active = 0;
+          var best = Infinity;
+
+          for (var i = 0; i < total; i++) {
+            var diff = Math.abs(cells[i].getBoundingClientRect().left - edge);
+            if (diff < best) {
+              best = diff;
+              active = i;
+            }
+          }
+
+          counter.textContent = (active + 1) + '/' + total;
+        }
+
+        scroller.addEventListener('scroll', function () {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(update);
+        }, { passive: true });
+
+        window.addEventListener('resize', update);
+        update();
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initNutcomp);
+    } else {
+      initNutcomp();
+    }
+    document.addEventListener('shopify:section:load', initNutcomp);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Nutritional comparison",
+  "class": "custom-nutcomp",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Nutritional comparison" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How Nutri-Ice compares" },
+    { "type": "richtext", "id": "body", "label": "Body text", "default": "<p>A familiar food format designed to deliver meaningful nutrition in a small serving.</p>" },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Header alignment",
+      "options": [
+        { "value": "center", "label": "Center" },
+        { "value": "left", "label": "Left" }
+      ],
+      "default": "center"
+    },
+    { "type": "header", "content": "Rows" },
+    { "type": "text", "id": "feature_label", "label": "First column label", "default": "Nutritional feature" },
+    { "type": "textarea", "id": "features", "label": "Features", "info": "One per line. Each product block needs a matching list of values in the same order.", "default": "Over 300 calories\nOver 10g protein\n6 ingredients or less\nNo emulsifiers\nNo refined sugar\nVitamins encapsulated\nMade in the UK" },
+    { "type": "richtext", "id": "footnote", "label": "Footnote", "default": "<p>Comparison is indicative; formulations vary by product. Please refer to individual product information.</p>" },
+    { "type": "text", "id": "swipe_hint", "label": "Mobile swipe hint", "info": "Only shown on smaller screens", "default": "Swipe to see the other products" },
+    { "type": "header", "content": "Appearance" },
+    { "type": "range", "id": "corner_radius", "label": "Corner radius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 14 },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Section background", "default": "#fbf6ee" },
+    { "type": "color", "id": "eyebrow_color", "label": "Eyebrow", "default": "#a1465e" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#1a1a1a" },
+    { "type": "color", "id": "body_color", "label": "Body text", "default": "#4a4540" },
+    { "type": "color", "id": "hint_color", "label": "Swipe hint", "default": "#6a6259" },
+    { "type": "color", "id": "key_color", "label": "First column label", "default": "#1a1a1a" },
+    { "type": "color", "id": "label_color", "label": "Feature text", "default": "#3a3530" },
+    { "type": "color", "id": "name_color", "label": "Product name", "default": "#1a1a1a" },
+    { "type": "color", "id": "text_color", "label": "Custom value text", "default": "#8c8279" },
+    { "type": "color", "id": "table_background", "label": "Table background", "default": "#ffffff" },
+    { "type": "color", "id": "header_row_background", "label": "Header row background", "default": "#fbeee2" },
+    { "type": "color", "id": "highlight_background", "label": "Highlighted column background", "default": "#fdedc9" },
+    { "type": "color", "id": "highlight_header_background", "label": "Highlighted header background", "default": "#fbe0a6" },
+    { "type": "color", "id": "border_color", "label": "Borders", "default": "#efe2d2" },
+    { "type": "color", "id": "check_gradient_start", "label": "Checkmark gradient start", "default": "#e6b96a" },
+    { "type": "color", "id": "check_gradient_end", "label": "Checkmark gradient end", "default": "#c08a33" },
+    { "type": "color", "id": "check_mark_color", "label": "Checkmark", "default": "#ffffff" },
+    { "type": "color", "id": "x_background", "label": "Cross background", "default": "#c47b8c" },
+    { "type": "color", "id": "x_mark_color", "label": "Cross mark", "default": "#ffffff" },
+    { "type": "color", "id": "footnote_icon_color", "label": "Footnote icon", "default": "#b9647c" },
+    { "type": "color", "id": "footnote_text_color", "label": "Footnote text", "default": "#6a6259" }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        { "type": "checkbox", "id": "highlight", "label": "Highlight this column", "default": false },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Product name", "default": "Standard ice cream" },
+        { "type": "textarea", "id": "values", "label": "Values", "info": "One per line, matching the feature order. Type yes for a checkmark, no for a cross, or any other text to show that text.", "default": "Varies by product\nVaries by product\nVaries by product\nVaries by product\nVaries by product\nVaries by product\nVaries by product" }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Nutritional comparison",
+      "blocks": [
+        { "type": "product", "settings": { "highlight": true, "title": "Nutri-Ice", "values": "yes\nyes\nyes\nyes\nyes\nyes\nyes" } },
+        { "type": "product", "settings": { "title": "Standard ice cream" } },
+        { "type": "product", "settings": { "title": "ONS" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

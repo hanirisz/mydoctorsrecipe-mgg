@@ -1,0 +1,98 @@
+{% assign s = section.settings %}
+
+<div class="common-wrap clear">
+  <div class="djk-inner">
+    <div class="djk-logo flex-box">
+      <div class="made-with">
+        <img src="{{ s.img_1 |  image_url }}" alt="made-with">
+      </div>
+      <div class="djk-main-logo">
+        <img src="{{ s.img_2 |  image_url }}" alt="djk">
+      </div>
+    </div>
+    <div class="djk-items flex-box">
+      <div class="mdr-brand">
+        {{ s.text }}
+        <div class="mdr-brand-btn">
+          <a href="{{ s.btn_url }}" class="btn">{{ s.btn }}</a>
+        </div>
+      </div>
+      <div class="accordion">
+        <div class="accordion-inner">
+          {% for block in section.blocks %}
+            {% assign b = block.settings %}
+            <div class="accordion-item">
+              <h5>{{ b.title }}</h5>
+              <div class="accordion-content">
+                <div class="details-content">
+                  {{ b.content }}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Homepage FAQ",
+    "tag": "section",
+    "class": "djk-wrap",
+    "settings": [
+
+      {
+        "type": "image_picker",
+        "id": "img_1",
+        "label": "Image 1"
+      },
+      {
+        "type": "image_picker",
+        "id": "img_2",
+        "label": "Image 2"
+      },
+      {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text"
+      },
+      {
+        "type": "text",
+        "id": "btn",
+        "label": "Button Label",
+        "default": "our science"
+      }, {
+        "type": "url",
+        "id": "btn_url",
+        "label": "Button URL"
+      }
+
+    ],
+    "blocks": [
+      {
+        "type": "title",
+        "name": "Item",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          }, {
+            "type": "richtext",
+            "id": "content",
+            "label": "Content"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Homepage FAQ"
+      }
+    ]
+  }
+{% endschema %}

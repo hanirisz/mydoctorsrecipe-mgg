@@ -1,0 +1,69 @@
+<div class="img-txt__inner">
+  <div class="common-wrap clear">
+    <div class="img-txt__wrapper">
+      {% for block in section.blocks %}
+        {% assign b = block.settings %}
+        <div class="img-txt__item flex-box {% if b.reversed_content %}flex-reverse{% endif %}">
+          <div class="img-txt__left">
+            <div class="img-txt__img">
+              {% render 'responsive-image'
+                , image: b.img %}
+            </div>
+          </div>
+          <div class="img-txt__right">
+
+            <div class="img-txt__content">
+              {{ b.content }}
+              {% if b.extra_content != blank %}
+                <div class="img-txt__features">
+                  {{ b.extra_content }}
+                </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Image Text",
+    "tag": "section",
+    "class": "img-txt",
+    "settings": [],
+    "blocks": [
+      {
+        "type": "text",
+        "name": "Item",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "img",
+            "label": "Image"
+          }, {
+            "type": "richtext",
+            "id": "content",
+            "label": "Content"
+          }, {
+            "type": "richtext",
+            "id": "extra_content",
+            "label": "Extra Content"
+          }, {
+            "type": "checkbox",
+            "id": "reversed_content",
+            "label": "Reversed Content",
+            "default": false
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Image Text"
+      }
+    ]
+  }
+{% endschema %}

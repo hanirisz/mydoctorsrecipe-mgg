@@ -1,0 +1,75 @@
+{% assign s = section.settings %}
+
+<div class="common-wrap clear">
+  <div class="best-sellers-inner">
+    {% if s.heading != blank %}
+      <div class="best-sellers-headding">
+        <h4>{{ s.heading }}</h4>
+      </div>
+    {% endif %}
+
+    <div class="best-sellers-items best-sellers-slider flex-box">
+      {% for block in section.blocks %}
+        {% assign b = block.settings %}
+        {% assign product = b.product %}
+
+        {% render 'product-card' with product.product, product: product, b: b %}
+
+        
+      {% endfor %}
+
+    </div>
+  <!-- <ul class="slick-dots" style="" role="tablist">
+<li class="slick-active" role="presentation"><button type="button" role="tab" id="slick-slide-control00" aria-controls="slick-slide00" aria-label="1 of 2" tabindex="0" aria-selected="true">1</button></li>
+      <li role="presentation" class=""><button type="button" role="tab" id="slick-slide-control01" aria-controls="slick-slide01" aria-label="2 of 2" tabindex="-1">2</button></li>
+  </ul> -->
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Best Sellers",
+    "tag": "section",
+    "class": "best-sellers-wrap",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading"
+      }
+
+    ],
+    "blocks": [
+      {
+        "type": "text",
+        "name": "Item",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "img",
+            "label": "Image"
+          }, {
+            "type": "product",
+            "id": "product",
+            "label": "select a Product"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Best Sellers"
+      }
+    ]
+  }
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'product-card' with product:product, b:b %}"
+  to: "{% render 'product-card' with product.product, product: product, b: b %}"
+  position: 450..522
+{%- endcomment -%}

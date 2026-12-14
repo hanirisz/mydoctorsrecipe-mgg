@@ -1,0 +1,928 @@
+<style>
+  .fmtcomp {
+    background: var(--fc-bg, #fbf9f4);
+    overflow-x: hidden;
+  }
+
+  .fmtcomp__inner {
+    max-width: 1700px;
+    margin-inline: auto;
+    padding-inline: 60px;
+    padding-block: 72px;
+  }
+
+  .fmtcomp__head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .fmtcomp--center .fmtcomp__head {
+    align-items: center;
+    text-align: center;
+  }
+
+  .fmtcomp--left .fmtcomp__head {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .fmtcomp__eyebrow {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--fc-eyebrow, #a9762f);
+  }
+
+  .fmtcomp__heading {
+    margin: 0;
+    font-size: 38px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+    color: var(--fc-heading, #1a1a1a);
+  }
+
+  .fmtcomp__body,
+  .fmtcomp__body p {
+    margin: 0;
+    max-width: 82ch;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--fc-body, #4a4540);
+  }
+
+  .fmtcomp__hintbar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 0 0 10px;
+  }
+
+  .fmtcomp__hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    min-width: 0;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--fc-hint, #6a6259);
+  }
+
+  .fmtcomp__count {
+    margin: 0;
+    flex: 0 0 auto;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    color: var(--fc-hint, #6a6259);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fmtcomp__hint svg {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    animation: fmtcomp-nudge 1.5s ease-in-out infinite;
+  }
+
+  @keyframes fmtcomp-nudge {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(5px);
+    }
+  }
+
+  .fmtcomp__scroll {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .fmtcomp__table {
+    display: grid;
+    grid-template-columns: minmax(0, 0.48fr) repeat(var(--fc-cols, 3), minmax(0, 1fr));
+    width: 100%;
+    border: 1px solid var(--fc-border, #f0e2c8);
+    border-radius: var(--fc-radius, 14px);
+    overflow: hidden;
+    background: var(--fc-table-bg, #ffffff);
+  }
+
+  .fmtcomp__cell {
+    padding: 26px 24px;
+    min-width: 0;
+    border-bottom: 1px solid var(--fc-border, #f0e2c8);
+  }
+
+  .fmtcomp__cell--key {
+    display: flex;
+    align-items: flex-start;
+    background: var(--fc-table-bg, #ffffff);
+    border-inline-end: 1px solid var(--fc-border, #f0e2c8);
+  }
+
+  .fmtcomp__cell--val + .fmtcomp__cell--val {
+    border-inline-start: 1px solid var(--fc-border, #f0e2c8);
+  }
+
+  .fmtcomp__cell--top {
+    background: var(--fc-top-bg, #fdf6ea);
+  }
+
+  .fmtcomp__cell--end {
+    border-bottom: 0;
+  }
+
+  .fmtcomp__key {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--fc-key, #6a6259);
+  }
+
+  .fmtcomp__key--top {
+    color: var(--fc-eyebrow, #a9762f);
+  }
+
+  .fmtcomp__size {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--fc-size, #a9762f);
+  }
+
+  .fmtcomp__name {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--fc-name, #1a1a1a);
+  }
+
+  .fmtcomp__text,
+  .fmtcomp__text p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--fc-text, #4a4540);
+  }
+
+  .fmtcomp__points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .fmtcomp__point {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .fmtcomp__point-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--fc-check-one, #e6b96a) 0%, var(--fc-check-two, #c08a33) 100%);
+    color: var(--fc-check-mark, #ffffff);
+  }
+
+  .fmtcomp__point-icon svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .fmtcomp__point-text {
+    margin: 0;
+    min-width: 0;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--fc-point-text, #3a3530);
+  }
+
+  .fmtcomp__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 16px 20px;
+    border-radius: 999px;
+    text-decoration: none;
+    line-height: 1.2;
+    background: var(--fc-btn-bg, #efc478);
+    color: var(--fc-btn-text, #1a1a1a);
+    border: 1px solid var(--fc-btn-bg, #efc478);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .fmtcomp__btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+  }
+
+  .fmtcomp__btn-text {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: inherit;
+    text-align: center;
+  }
+
+  .fmtcomp,
+  .fmtcomp *:not(.fmtcomp__heading),
+  .fmtcomp__text,
+  .fmtcomp__text *,
+  .fmtcomp__key,
+  .fmtcomp__size,
+  .fmtcomp__name,
+  .fmtcomp__point-text,
+  .fmtcomp__btn-text {
+    font-family: var(--fc-font) !important;
+  }
+
+  @media screen and (max-width: 1700px) {
+    .fmtcomp__inner {
+      padding-inline: 48px;
+      padding-block: 64px;
+    }
+
+    .fmtcomp__heading {
+      font-size: 35px;
+    }
+  }
+
+  @media screen and (max-width: 1400px) {
+    .fmtcomp__inner {
+      padding-block: 56px;
+    }
+
+    .fmtcomp__head {
+      margin-bottom: 34px;
+    }
+
+    .fmtcomp__heading {
+      font-size: 31px;
+    }
+
+    .fmtcomp__body,
+    .fmtcomp__body p,
+    .fmtcomp__text,
+    .fmtcomp__text p,
+    .fmtcomp__point-text {
+      font-size: 15px;
+    }
+
+    .fmtcomp__cell {
+      padding: 22px 20px;
+    }
+
+    .fmtcomp__name {
+      font-size: 20px;
+    }
+  }
+
+  @media screen and (max-width: 1350px) {
+    .fmtcomp__inner {
+      padding-inline: 36px;
+    }
+
+    .fmtcomp__heading {
+      font-size: 28px;
+    }
+
+    .fmtcomp__body,
+    .fmtcomp__body p {
+      max-width: 100%;
+    }
+
+    .fmtcomp__body,
+    .fmtcomp__body p,
+    .fmtcomp__text,
+    .fmtcomp__text p,
+    .fmtcomp__point-text {
+      font-size: 14px;
+    }
+
+    .fmtcomp__cell {
+      padding: 18px 16px;
+    }
+
+    .fmtcomp__key {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .fmtcomp__name {
+      font-size: 19px;
+    }
+
+    .fmtcomp__size {
+      font-size: 10px;
+    }
+
+    .fmtcomp__point-icon {
+      width: 22px;
+      height: 22px;
+    }
+
+    .fmtcomp__btn {
+      padding: 14px 14px;
+    }
+
+    .fmtcomp__btn-text {
+      font-size: 12px;
+    }
+  }
+
+  @media screen and (max-width: 1110px) {
+    .fmtcomp__inner {
+      padding-block: 72px;
+    }
+
+    .fmtcomp__hintbar {
+      display: flex;
+    }
+
+    .fmtcomp__scroll {
+      --fc-key-col: 150px;
+      overflow-x: auto;
+      border: 1px solid var(--fc-border, #f0e2c8);
+      border-radius: var(--fc-radius, 14px);
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline-start: var(--fc-key-col);
+      scrollbar-width: none;
+    }
+
+    .fmtcomp__scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .fmtcomp__table {
+      width: max-content;
+      min-width: 100%;
+      grid-template-columns: var(--fc-key-col) repeat(var(--fc-cols, 3), calc(100vw - var(--fc-key-col) - 74px));
+      border: 0;
+      border-radius: 0;
+      overflow: visible;
+    }
+
+    .fmtcomp__cell--key {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+    }
+
+    .fmtcomp__cell--val {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    .fmtcomp__cell {
+      padding: 18px 16px;
+    }
+
+    .fmtcomp__head {
+      margin-bottom: 30px;
+      gap: 14px;
+    }
+
+    .fmtcomp__heading {
+      font-size: 30px;
+    }
+
+    .fmtcomp__body,
+    .fmtcomp__body p {
+      font-size: 16px;
+    }
+
+    .fmtcomp__name {
+      font-size: 21px;
+    }
+
+    .fmtcomp__size {
+      font-size: 11px;
+    }
+
+    .fmtcomp__key {
+      font-size: 12px;
+    }
+
+    .fmtcomp__text,
+    .fmtcomp__text p,
+    .fmtcomp__point-text {
+      font-size: 16px;
+    }
+
+    .fmtcomp__point-icon {
+      width: 24px;
+      height: 24px;
+    }
+
+    .fmtcomp__btn-text {
+      font-size: 13px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .fmtcomp__inner {
+      padding-inline: 24px;
+      padding-block: 52px;
+    }
+
+    .fmtcomp__head {
+      margin-bottom: 24px;
+      gap: 12px;
+    }
+
+    .fmtcomp__eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .fmtcomp__heading {
+      font-size: 28px;
+    }
+
+    .fmtcomp__body,
+    .fmtcomp__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .fmtcomp__scroll {
+      --fc-key-col: 118px;
+    }
+
+    .fmtcomp__table {
+      grid-template-columns: var(--fc-key-col) repeat(var(--fc-cols, 3), calc(100vw - var(--fc-key-col) - 50px));
+    }
+
+    .fmtcomp__hint,
+    .fmtcomp__count {
+      font-size: 12px;
+    }
+
+    .fmtcomp__cell {
+      padding: 16px 14px;
+    }
+
+    .fmtcomp__name {
+      font-size: 20px;
+    }
+
+    .fmtcomp__text,
+    .fmtcomp__text p,
+    .fmtcomp__point-text {
+      font-size: 15px;
+    }
+
+    .fmtcomp__points {
+      gap: 10px;
+    }
+
+    .fmtcomp__point-icon {
+      width: 22px;
+      height: 22px;
+    }
+
+    .fmtcomp__point-icon svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .fmtcomp__btn {
+      padding: 15px 16px;
+    }
+
+    .fmtcomp__btn-text {
+      font-size: 13px;
+      letter-spacing: 0.06em;
+    }
+  }
+
+  @media screen and (max-width: 650px) {
+    .fmtcomp__heading {
+      font-size: 28px;
+    }
+  }
+
+  @media screen and (max-width: 450px) {
+    .fmtcomp__inner {
+      padding-inline: 18px;
+      padding-block: 36px;
+    }
+
+    .fmtcomp__eyebrow {
+      font-size: 11px;
+    }
+
+    .fmtcomp__heading {
+      font-size: 28px;
+    }
+
+    .fmtcomp__body,
+    .fmtcomp__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .fmtcomp__scroll {
+      --fc-key-col: 96px;
+    }
+
+    .fmtcomp__table {
+      grid-template-columns: var(--fc-key-col) repeat(var(--fc-cols, 3), calc(100vw - var(--fc-key-col) - 38px));
+    }
+
+    .fmtcomp__hint,
+    .fmtcomp__count {
+      font-size: 12px;
+    }
+
+    .fmtcomp__cell {
+      padding: 14px 12px;
+    }
+
+    .fmtcomp__name {
+      font-size: 19px;
+    }
+
+    .fmtcomp__size {
+      font-size: 10px;
+    }
+
+    .fmtcomp__key {
+      font-size: 11px;
+    }
+
+    .fmtcomp__text,
+    .fmtcomp__text p,
+    .fmtcomp__point-text {
+      font-size: 14px;
+    }
+
+    .fmtcomp__point {
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .fmtcomp__point-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    .fmtcomp__point-icon svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    .fmtcomp__btn {
+      padding: 14px 12px;
+    }
+
+    .fmtcomp__btn-text {
+      font-size: 12px;
+      letter-spacing: 0.05em;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fmtcomp__btn {
+      transition: none;
+    }
+
+    .fmtcomp__hint svg {
+      animation: none;
+    }
+  }
+</style>
+
+{%- assign fc_blocks = section.blocks | where: 'type', 'format' -%}
+
+<section
+  class="fmtcomp fmtcomp--{{ section.settings.text_alignment }}"
+  style="--fc-font: quasimoda, sans-serif; --fc-bg: {{ section.settings.background_color }}; --fc-eyebrow: {{ section.settings.eyebrow_color }}; --fc-heading: {{ section.settings.heading_color }}; --fc-body: {{ section.settings.body_color }}; --fc-key: {{ section.settings.row_label_color }}; --fc-hint: {{ section.settings.hint_color }}; --fc-size: {{ section.settings.size_color }}; --fc-name: {{ section.settings.name_color }}; --fc-text: {{ section.settings.text_color }}; --fc-table-bg: {{ section.settings.table_background }}; --fc-top-bg: {{ section.settings.header_row_background }}; --fc-border: {{ section.settings.border_color }}; --fc-check-one: {{ section.settings.check_gradient_start }}; --fc-check-two: {{ section.settings.check_gradient_end }}; --fc-check-mark: {{ section.settings.check_mark_color }}; --fc-point-text: {{ section.settings.point_text_color }}; --fc-btn-bg: {{ section.settings.button_background }}; --fc-btn-text: {{ section.settings.button_text_color }}; --fc-radius: {{ section.settings.corner_radius }}px; --fc-cols: {{ fc_blocks.size }};"
+>
+  <div class="fmtcomp__inner">
+    <div class="fmtcomp__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="fmtcomp__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="fmtcomp__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.body != blank -%}
+        <div class="fmtcomp__body">{{ section.settings.body }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- if fc_blocks.size > 0 -%}
+      {%- if fc_blocks.size > 1 -%}
+        <div class="fmtcomp__hintbar">
+          {%- if section.settings.swipe_hint != blank -%}
+            <p class="fmtcomp__hint">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M15.5 7.5 20 12l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              {{ section.settings.swipe_hint }}
+            </p>
+          {%- endif -%}
+          <p class="fmtcomp__count" data-fmtcomp-count aria-live="polite">1/{{ fc_blocks.size }}</p>
+        </div>
+      {%- endif -%}
+
+      <div class="fmtcomp__scroll" data-fmtcomp-scroll>
+      <div class="fmtcomp__table">
+        <div class="fmtcomp__cell fmtcomp__cell--key fmtcomp__cell--top">
+          <p class="fmtcomp__key fmtcomp__key--top">{{ section.settings.format_label }}</p>
+        </div>
+        {%- for block in fc_blocks -%}
+          <div class="fmtcomp__cell fmtcomp__cell--val fmtcomp__cell--top" {{ block.shopify_attributes }}>
+            {%- if block.settings.size_label != blank -%}
+              <p class="fmtcomp__size">{{ block.settings.size_label }}</p>
+            {%- endif -%}
+            {%- if block.settings.title != blank -%}
+              <p class="fmtcomp__name">{{ block.settings.title }}</p>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+
+        <div class="fmtcomp__cell fmtcomp__cell--key">
+          <p class="fmtcomp__key">{{ section.settings.best_for_label }}</p>
+        </div>
+        {%- for block in fc_blocks -%}
+          <div class="fmtcomp__cell fmtcomp__cell--val">
+            {%- if block.settings.text != blank -%}
+              <div class="fmtcomp__text">{{ block.settings.text }}</div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+
+        <div class="fmtcomp__cell fmtcomp__cell--key">
+          <p class="fmtcomp__key">{{ section.settings.benefits_label }}</p>
+        </div>
+        {%- for block in fc_blocks -%}
+          <div class="fmtcomp__cell fmtcomp__cell--val">
+            {%- assign fc_lines = block.settings.points | newline_to_br | split: '<br />' -%}
+            <ul class="fmtcomp__points">
+              {%- for line in fc_lines -%}
+                {%- assign clean = line | strip -%}
+                {%- if clean != blank -%}
+                  <li class="fmtcomp__point">
+                    <span class="fmtcomp__point-icon">
+                      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 8.5 6.2 11.5 13 4.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <p class="fmtcomp__point-text">{{ clean }}</p>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endfor -%}
+
+        <div class="fmtcomp__cell fmtcomp__cell--key fmtcomp__cell--end">
+          <p class="fmtcomp__key">{{ section.settings.enquire_label }}</p>
+        </div>
+        {%- for block in fc_blocks -%}
+          <div class="fmtcomp__cell fmtcomp__cell--val fmtcomp__cell--end">
+            {%- if block.settings.button_label != blank -%}
+              <a class="fmtcomp__btn" href="{{ block.settings.button_url | default: '#' }}"><p class="fmtcomp__btn-text">{{ block.settings.button_label }}</p></a>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+      </div>
+
+      <div class="fmtcomp__stack" hidden style="display:none">
+        {%- for block in fc_blocks -%}
+          <div class="fmtcomp__card" {{ block.shopify_attributes }}>
+            <div class="fmtcomp__card-top">
+              {%- if block.settings.size_label != blank -%}
+                <p class="fmtcomp__size">{{ block.settings.size_label }}</p>
+              {%- endif -%}
+              {%- if block.settings.title != blank -%}
+                <p class="fmtcomp__name">{{ block.settings.title }}</p>
+              {%- endif -%}
+            </div>
+
+            <div class="fmtcomp__card-body">
+              {%- if block.settings.text != blank -%}
+                <div class="fmtcomp__group">
+                  <p class="fmtcomp__key">{{ section.settings.best_for_label }}</p>
+                  <div class="fmtcomp__text">{{ block.settings.text }}</div>
+                </div>
+              {%- endif -%}
+
+              {%- if block.settings.points != blank -%}
+                <div class="fmtcomp__group">
+                  <p class="fmtcomp__key">{{ section.settings.benefits_label }}</p>
+                  {%- assign fc_lines = block.settings.points | newline_to_br | split: '<br />' -%}
+                  <ul class="fmtcomp__points">
+                    {%- for line in fc_lines -%}
+                      {%- assign clean = line | strip -%}
+                      {%- if clean != blank -%}
+                        <li class="fmtcomp__point">
+                          <span class="fmtcomp__point-icon">
+                            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 8.5 6.2 11.5 13 4.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          </span>
+                          <p class="fmtcomp__point-text">{{ clean }}</p>
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              {%- endif -%}
+
+              {%- if block.settings.button_label != blank -%}
+                <a class="fmtcomp__btn" href="{{ block.settings.button_url | default: '#' }}"><p class="fmtcomp__btn-text">{{ block.settings.button_label }}</p></a>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function () {
+    function initFmtcomp() {
+      var scrollers = document.querySelectorAll('[data-fmtcomp-scroll]');
+      scrollers.forEach(function (scroller) {
+        if (scroller.dataset.fcInit === '1') return;
+        scroller.dataset.fcInit = '1';
+
+        var wrap = scroller.parentNode;
+        var counter = wrap.querySelector('[data-fmtcomp-count]');
+        if (!counter) return;
+
+        var cells = scroller.querySelectorAll('.fmtcomp__cell--top.fmtcomp__cell--val');
+        var total = cells.length;
+        if (total < 2) return;
+
+        var ticking = false;
+
+        function update() {
+          ticking = false;
+          var keyWidth = scroller.querySelector('.fmtcomp__cell--key');
+          var edge = scroller.getBoundingClientRect().left + (keyWidth ? keyWidth.offsetWidth : 0);
+          var active = 0;
+          var best = Infinity;
+
+          for (var i = 0; i < total; i++) {
+            var diff = Math.abs(cells[i].getBoundingClientRect().left - edge);
+            if (diff < best) {
+              best = diff;
+              active = i;
+            }
+          }
+
+          counter.textContent = (active + 1) + '/' + total;
+        }
+
+        scroller.addEventListener('scroll', function () {
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(update);
+        }, { passive: true });
+
+        window.addEventListener('resize', update);
+        update();
+      });
+    }
+
+    function fmtcompAnchors(e) {
+      var link = e.target.closest ? e.target.closest('.fmtcomp__btn') : null;
+      if (!link) return;
+
+      var href = link.getAttribute('href') || '';
+      if (href.charAt(0) !== '#' || href.length < 2) return;
+
+      var target = document.getElementById(href.slice(1));
+      if (!target) return;
+
+      e.preventDefault();
+
+      var header = document.querySelector('.section-header, .shopify-section-header, header');
+      var offset = header ? header.offsetHeight : 0;
+      var top = target.getBoundingClientRect().top + window.pageYOffset - offset - 20;
+
+      window.scrollTo({ top: top < 0 ? 0 : top, behavior: 'smooth' });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initFmtcomp);
+    } else {
+      initFmtcomp();
+    }
+    document.addEventListener('shopify:section:load', initFmtcomp);
+    document.addEventListener('click', fmtcompAnchors);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Format comparison",
+  "class": "custom-fmtcomp",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Product formats" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A format for different care settings" },
+    { "type": "richtext", "id": "body", "label": "Body text", "default": "<p>Nutri-Ice is available in a range of formats to suit individual needs, from single servings to larger volumes for shared meal service.</p>" },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Header alignment",
+      "options": [
+        { "value": "center", "label": "Center" },
+        { "value": "left", "label": "Left" }
+      ],
+      "default": "center"
+    },
+    { "type": "header", "content": "Row labels" },
+    { "type": "text", "id": "format_label", "label": "Format row", "default": "Format" },
+    { "type": "text", "id": "best_for_label", "label": "Best for row", "default": "Best for" },
+    { "type": "text", "id": "benefits_label", "label": "Key benefits row", "default": "Key benefits" },
+    { "type": "text", "id": "enquire_label", "label": "Enquire row", "default": "Enquire" },
+    { "type": "text", "id": "swipe_hint", "label": "Mobile swipe hint", "info": "Only shown on smaller screens", "default": "Swipe to see the other formats" },
+    { "type": "header", "content": "Appearance" },
+    { "type": "range", "id": "corner_radius", "label": "Corner radius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 14 },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Section background", "default": "#fbf9f4" },
+    { "type": "color", "id": "eyebrow_color", "label": "Eyebrow", "default": "#a9762f" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#1a1a1a" },
+    { "type": "color", "id": "body_color", "label": "Body text", "default": "#4a4540" },
+    { "type": "color", "id": "row_label_color", "label": "Row labels", "default": "#6a6259" },
+    { "type": "color", "id": "hint_color", "label": "Swipe hint", "default": "#6a6259" },
+    { "type": "color", "id": "size_color", "label": "Size label", "default": "#a9762f" },
+    { "type": "color", "id": "name_color", "label": "Format name", "default": "#1a1a1a" },
+    { "type": "color", "id": "text_color", "label": "Best for text", "default": "#4a4540" },
+    { "type": "color", "id": "table_background", "label": "Table background", "default": "#ffffff" },
+    { "type": "color", "id": "header_row_background", "label": "Header row background", "default": "#fdf6ea" },
+    { "type": "color", "id": "border_color", "label": "Borders", "default": "#f0e2c8" },
+    { "type": "color", "id": "check_gradient_start", "label": "Checkmark gradient start", "default": "#e6b96a" },
+    { "type": "color", "id": "check_gradient_end", "label": "Checkmark gradient end", "default": "#c08a33" },
+    { "type": "color", "id": "check_mark_color", "label": "Checkmark", "default": "#ffffff" },
+    { "type": "color", "id": "point_text_color", "label": "Benefit text", "default": "#3a3530" },
+    { "type": "color", "id": "button_background", "label": "Button background", "default": "#efc478" },
+    { "type": "color", "id": "button_text_color", "label": "Button text", "default": "#1a1a1a" }
+  ],
+  "blocks": [
+    {
+      "type": "format",
+      "name": "Format",
+      "settings": [
+        { "type": "text", "id": "size_label", "label": "Size label", "default": "100ml" },
+        { "type": "text", "id": "title", "label": "Format name", "default": "Individual Pots" },
+        { "type": "richtext", "id": "text", "label": "Best for", "default": "<p>Perfectly portioned for patients with reduced appetites, providing meaningful nutrition in a convenient single serving.</p>" },
+        { "type": "textarea", "id": "points", "label": "Key benefits", "info": "One per line", "default": "Ideal for hospitals and care homes\nControlled individual portions\nReady to serve from frozen" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Enquire about individual pots" },
+        { "type": "text", "id": "button_url", "label": "Button link", "info": "Paste an anchor like #shopify-section-... or a full URL" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Format comparison",
+      "blocks": [
+        { "type": "format", "settings": { "size_label": "100ml", "title": "Individual Pots", "button_label": "Enquire about individual pots" } },
+        { "type": "format", "settings": { "size_label": "2 Litre", "title": "Catering Tub", "text": "<p>Designed for healthcare teams serving multiple patients with flexibility and consistency.</p>", "points": "Ideal for hospitals and care homes\nEasy to scoop and portion\nSuitable for shared meal service", "button_label": "Enquire about 2L tubs" } },
+        { "type": "format", "settings": { "size_label": "4.75 Litre", "title": "Scooping Tub", "text": "<p>The most efficient option for larger care environments and high-volume foodservice.</p>", "points": "Ideal for hospitals and care homes\nCost-effective large format\nEasy to scoop and portion", "button_label": "Enquire about catering supply" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,88 @@
+{% assign s = section.settings %}
+
+<div class="customers-bg">
+
+  {% render 'smart-image' with image, image: s.bg_img, image_mob: s.bg_img_mobi %}
+
+</div>
+<div class="common-wrap clear">
+  <div class="customers-inner">
+    <div class="customers-headding">
+      <h4>{{ s.heading }}</h4>
+    </div>
+    <div class="customers-reviews-content reviews-slider flex-box">
+      {% for block in section.blocks %}
+        {% assign b = block.settings %}
+        <div class="customers-reviews">
+          <div class="review-star">
+            <img src="{{'reviews-star.svg' |  asset_url}}" alt="reviews">
+          </div>
+          <div class="customers">
+            {% if b.title != blank %}
+              <h6>{{ b.title }}</h6>
+            {% endif %}
+
+            {{ b.text | replace: '<em', '<span' | replace: '</em', '</span' }}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Testimonial",
+    "tag": "section",
+    "class": "customers-wrap",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "bg_img",
+        "label": "Background Image"
+      }, {
+        "type": "image_picker",
+        "id": "bg_img_mobi",
+        "label": "Background Image Mobile"
+      }, {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading"
+      }
+
+    ],
+    "blocks": [
+      {
+        "type": "text",
+        "name": "Item",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          }, {
+            "type": "richtext",
+            "id": "text",
+            "label": "Text"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Testimonial"
+      }
+    ]
+  }
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'smart-image' with image: s.bg_img\r\n    , image_mob: s.bg_img_mobi
+    %}"
+  to: "{% render 'smart-image' with image, image: s.bg_img, image_mob: s.bg_img_mobi
+    %}"
+  position: 69..149
+{%- endcomment -%}

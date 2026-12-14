@@ -1,0 +1,97 @@
+{% assign s = section.settings %}
+
+<div class="doctor__inner">
+    <div class="common-wrap clear">
+        <div class="doctor__wrapper">
+            <div class="doctor__heading">
+                <h4>{{s.title}}</h4>
+            </div>
+            <div class="doctor__wrap">
+                <div class="doctor__left">
+                    <div class="doctor__img">
+                        {% render 'responsive-image' with image, image: s.img %}
+                    </div>
+                </div>
+                <div class="doctor__right">
+                    <div class="doctor__content">
+                        {{s.text}}
+                    </div>
+                    <div class="doctor__bottom">
+                        {{s.text_2}}
+                    </div>
+                <div class="doctor__bottom two-col__checkbox first">
+                  {% if section.settings.checkbox != blank %}<img src="{{ section.settings.checkbox | img_url:'master' }}">{% endif %}
+                  <p>{{ section.settings.first_col }}</p>
+                </div>
+                <div class="doctor__bottom two-col__checkbox second">
+                  {% if section.settings.checkbox != blank %}<img src="{{ section.settings.checkbox | img_url:'master' }}">{% endif %}
+                  <p>{{ section.settings.second_col }}</p>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Doctor and chef",
+    "tag": "section",
+    "class": "doctor",
+    "settings": [
+
+      {
+        "type": "image_picker",
+        "id": "img",
+        "label": "Image"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading"
+      },
+      {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text"
+      },
+      {
+        "type": "richtext",
+        "id": "text_2",
+        "label": "Bottom text"
+      },
+      {
+        "type": "text",
+        "id":"first_col",
+        "label":"First Column"
+      },
+      {
+        "type": "text",
+        "id":"second_col",
+        "label":"Second Column"
+      },
+      {
+        "type": "image_picker",
+        "id":"checkbox",
+        "label":"Checkbox",
+        "info": "Optional"
+      }
+
+    ],
+    "presets": [
+      {
+        "name": "Doctor and chef"
+      }
+    ]
+  }
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'responsive-image' with image: s.img %}"
+  to: "{% render 'responsive-image' with image, image: s.img %}"
+  position: 387..443
+{%- endcomment -%}

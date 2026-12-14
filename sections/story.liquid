@@ -1,0 +1,48 @@
+{% assign s = section.settings %}
+
+<div class="story__inner">
+  <div class="common-wrap clear">
+    <div class="story__wrapper">
+      <div class="story__content">
+       {{ s.text }}</p>
+      </div>
+      <div class="story__bottom">
+        <div class="story__img"><img src="{{ s.author_img |  image_url }}" alt=""></div>
+        <div class="story__author">
+          In memory of
+          <span>{{ s.author_name }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Story",
+    "tag": "section",
+    "class": "story",
+    "settings": [
+      {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text"
+      }, {
+        "type": "image_picker",
+        "id": "author_img",
+        "label": "Author Image"
+      }, {
+        "type": "text",
+        "id": "author_name",
+        "label": "Author Name"
+      }
+
+    ],
+    "presets": [
+      {
+        "name": "Story"
+      }
+    ]
+  }
+{% endschema %}

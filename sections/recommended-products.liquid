@@ -1,0 +1,66 @@
+{% assign s = section.settings %}
+
+{% assign product_handle = product.handle %}
+{% assign product_limit = 0 %}
+{% assign product_count = 0 %}
+{% if product.id != blank %}
+  {% assign thisId = product.id %}
+{% endif %}
+{% assign shownProducts = '' %}
+
+
+<div class="common-wrap clear">
+  <div class="best-sellers-inner">
+    {% if s.heading != blank %}
+      <div class="best-sellers-headding">
+        <h4>{{ s.heading }}</h4>
+      </div>
+    {% endif %}
+
+    <div class="best-sellers-items best-sellers-slider flex-box recommended-products">
+      {% for collection in product.collections %}
+        {% for product in collection.products %}
+          {% unless product.handle == product_handle %}
+            {% render 'shop-card' with product.product, product: product %}
+          {% endunless %}
+        {% endfor %}
+      {% endfor %}
+
+    </div>
+  <!-- <ul class="slick-dots" style="" role="tablist">
+<li class="slick-active" role="presentation"><button type="button" role="tab" id="slick-slide-control00" aria-controls="slick-slide00" aria-label="1 of 2" tabindex="0" aria-selected="true">1</button></li>
+      <li role="presentation" class=""><button type="button" role="tab" id="slick-slide-control01" aria-controls="slick-slide01" aria-label="2 of 2" tabindex="-1">2</button></li>
+  </ul> -->
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Recommender products",
+    "tag": "section",
+    "class": "best-sellers-wrap",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading"
+      }
+
+    ],
+    "presets": [
+      {
+        "name": "Recommender products"
+      }
+    ]
+  }
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'shop-card' with product:product %}"
+  to: "{% render 'shop-card' with product.product, product: product %}"
+  position: 733..796
+{%- endcomment -%}

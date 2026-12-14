@@ -1,0 +1,333 @@
+<div class="hero-banner-desktop-v2">
+  <div class="custom-hero-section-v2">
+    <div class="hero-text-v2-relative">
+        {% if section.settings.image != blank %}<img src="{{ section.settings.image | img_url:'master' }}" style="width: 100%;">{% endif %}
+
+          <div class="hero-text-bottom-v2">
+            <p class="bottom-txt-v2">{{ section.settings.bottom_note }}</p>
+          </div>
+      
+      <div class="hero-text-v2-absolute">
+        <div class="hero-section-starv2">
+          
+        </div>
+
+        <h1>{{ section.settings.heading }}</h1>
+        <p>{{ section.settings.subheading }}</p>
+        <div class="hero-button">
+          <a href="{{ section.settings.button_link }}">{{ section.settings.button_text }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hero-banner-mobile-v2{% if section.settings.reverse %}-reverse{% endif %}">
+  
+  <div class="hero-mobile-v2-top">
+    
+        <div class="hero-section-starv2">
+          
+        </div>
+
+        <h1>{{ section.settings.heading }}</h1>
+        <p>{{ section.settings.subheading }}</p>
+          <div class="hero-text-bottom-v2">
+            <p class="bottom-txt-v2">{{ section.settings.bottom_note }}</p>
+          </div>
+        <div class="hero-button">
+          <a href="{{ section.settings.button_link }}">{{ section.settings.button_text }}</a>
+        </div>
+  </div>
+  
+  <div class="hero-mobile-v2-bottom">
+    {% if section.settings.mobile_image != blank %}<img src="{{ section.settings.mobile_image | img_url:'master' }}" style="width: 100%;">{% endif %}
+  </div>
+  
+</div>
+
+<style>
+  .hero-mobile-v2-top {
+    
+  }
+  
+  .hero-banner-mobile-v2-reverse {
+    display: none;
+  }
+section#shopify-section-template--24743913062785__hero_banner_v2_d4cRXd {
+    margin-bottom: 2px;
+}
+
+.hero-text-v2-absolute .hero-button a, .hero-mobile-v2-top .hero-button a {
+  background: {{section.settings.btnbg_color}};
+  color:{{section.settings.btntext_color}};
+}
+  
+  .hero-text-v2-relative {
+    position: relative;
+}
+
+.hero-section-starv2 {
+    font-family: var(--tk-gelica);
+}
+
+.hero-text-v2-absolute {
+    position: absolute;
+    bottom: 9%;
+    left: 50%;
+    transform: translate(-50%, 0%);
+    width: 59%;
+    text-align: center;
+}
+
+.hero-text-v2-absolute h1 {
+    color: #D88150;
+    margin: 40px 0;
+    line-height: 77px;
+}
+
+.hero-text-bottom-v2 {
+    position: absolute;
+    top: 30px;
+    text-align: center;
+    width: 100%;
+}
+
+.hero-text-v2-absolute .hero-button {
+    margin-top: 40px;
+}
+
+.hero-section-starv2 img {
+    width: 23px;
+    margin-right: 10px;
+}
+  .hero-section-starv2 span {
+    font-weight: bold;
+}
+  
+.hero-banner-mobile-v2 {
+  display: none;
+}
+
+@media screen and (max-width: 1700px){
+  .hero-text-v2-absolute h1 {
+    margin: 20px 0;
+    line-height: 77px;
+}
+  .hero-text-v2-absolute .hero-button {
+    margin-top: 20px;
+}
+}
+
+@media screen and (max-width: 1400px){
+.hero-text-v2-absolute h1 {
+    margin: 12px 0;
+    line-height: 69px;
+}
+  .hero-text-bottom-v2 {
+    top: 20px;
+    width: 100%;
+}
+}
+
+@media screen and (max-width: 1350px){
+.hero-text-v2-absolute h1 {
+    margin: 12px 0;
+    line-height: 61px;
+    font-size: 57px;
+}
+}
+
+@media screen and (max-width: 1110px){
+.hero-text-v2-absolute h1 {
+    margin: 12px 0;
+    line-height: 52px;
+    font-size: 51px;
+}
+.hero-text-bottom-v2 {
+    top: 15px;
+    width: 100%;
+}
+.hero-text-v2-absolute {
+    bottom: 5%;
+    left: 50%;
+    width: 80%;
+}
+p.bottom-txt-v2 {
+    font-size: 16px;
+}
+.hero-text-v2-absolute p {
+    font-size: 17px;
+}
+.hero-text-v2-absolute h1 {
+    margin: 6px 0;
+    line-height: 41px;
+    font-size: 43px;
+}
+.hero-text-v2-absolute .hero-button {
+    margin-top: 3px;
+}
+.hero-text-bottom-v2 {
+    top: 9px;
+    width: 100%;
+}
+}
+
+@media screen and (max-width: 768px){
+.hero-banner-mobile-v2, .hero-banner-mobile-v2-reverse {
+  display: block;
+}
+.hero-banner-desktop-v2 {
+  display: none;
+}
+.hero-text-bottom-v2 {
+  position: unset;
+}
+.hero-mobile-v2-top h1 {
+    color: #D88150;
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+.hero-mobile-v2-top {
+    padding: 30px 60px 15px;
+    text-align: center;
+    background: {{section.settings.bg_color_mobile}};
+    margin-bottom: -2px;
+}
+  .hero-text-bottom-v2 {
+    margin-bottom: 10px;
+}
+  .hero-section-starv2 {
+    margin-bottom: 15px;
+}
+.hero-text-bottom-v2 {
+    margin: 7px 0 20px;
+}
+  .hero-banner-mobile-v2 {
+    display: flex;
+    flex-direction: column-reverse;
+}
+    .hero-banner-mobile-v2-reverse {
+    display: flex;
+    flex-direction: column;
+}
+}
+
+@media screen and (max-width: 650px){
+.hero-mobile-v2-top h1 {
+    font-size: 50px;
+    margin-bottom: 15px;
+    line-height: 50px;
+}
+}
+@media screen and (max-width: 530px){
+.hero-mobile-v2-top {
+    padding: 20px 30px 15px;
+}
+}
+
+@media screen and (max-width: 450px){
+.hero-section-starv2 span {
+    font-weight: bold;
+    font-size: 14px;
+}
+.hero-mobile-v2-top h1 {
+    font-size: 43px;
+    margin-bottom: 15px;
+    line-height: 50px;
+}
+  .hero-section-starv2 img {
+    width: 20px;
+    margin-right: 2px;
+}
+  p.bottom-txt-v2 {
+        font-size: 13px;
+    }
+}
+</style>
+
+
+{% schema %}
+{
+  "name": "Hero Banner v2",
+  "class": "custom-hero",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Nutritional Support When You Need It Most"
+    },
+    {
+      "type": "text",
+      "id":"topheading",
+      "label":"Top Heading"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Developed By A Leading London Oncologist."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Right Side Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile Image"
+    },
+    {
+      "type": "checkbox",
+      "id":"reverse",
+      "label":"Image on bottom"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "text",
+      "id":"bottom_note",
+      "label":"Bottom Note"
+    },
+    {
+      "type": "header",
+      "content": "Custom Colors"
+    },
+    {
+      "type": "color",
+      "id":"bg_color_mobile",
+      "label":"Background color Mobile",
+      "default":"#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "btnbg_color",
+      "label": "Button Background Color",
+      "default": "#D88150"
+    },
+    {
+      "type": "color",
+      "id": "btntext_color",
+      "label": "Button Text Color",
+      "default": "#000000"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner v2"
+    }
+  ]
+}
+{% endschema %}

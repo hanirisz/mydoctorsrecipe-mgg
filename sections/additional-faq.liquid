@@ -1,0 +1,86 @@
+{% assign s = section.settings %}
+
+<div class="additional-faq__inner">
+  <div class="common-wrap clear">
+    <div class="additional-faq__wrapper">
+      <div class="additional-faq__side additional-faq__side_left">
+        {% if s.heading != blank %}
+          <div class="additional-faq__heading">
+            {{ s.heading }}
+          </div>
+        {% endif %}
+
+        {% if s.img != blank %}
+          <div class="additional-faq__img">
+            {% render 'responsive-image'
+              , image: s.img %}
+          </div>
+        {% endif %}
+
+
+      </div>
+      <div class="additional-faq__side additional-faq__side_right">
+
+        <div class="additional-faq__items">
+
+          {% for block in section.blocks %}
+            {% assign b = block.settings %}
+            <div class="additional-faq__item">
+              <div class="additional-faq__title">
+                <h4>{{ b.title }}</h4>
+              </div>
+              <div class="additional-faq__content">
+                {{ b.content }}
+              </div>
+            </div>
+          {% endfor %}
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Additional FAQ",
+    "tag": "section",
+    "class": "additional-faq",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "img",
+        "label": "Image"
+      }, {
+        "type": "richtext",
+        "id": "heading",
+        "label": "Heading"
+      }
+
+    ],
+    "blocks": [
+      {
+        "type": "text",
+        "name": "faq",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          }, {
+            "type": "richtext",
+            "id": "content",
+            "label": "Content"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Additional FAQ"
+      }
+    ]
+  }
+{% endschema %}

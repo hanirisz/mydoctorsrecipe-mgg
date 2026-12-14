@@ -1,0 +1,19 @@
+{%- assign social_accounts = 'Instagram, Facebook, Twitter, Pinterest, Snapchat, Tumblr, YouTube, Vimeo,' | split: ', ' -%}
+<ul>
+  {% for social in social_accounts %}
+    {%- assign social_handle = social | handleize -%}
+    {% capture social_link %}social_{{ social_handle }}_link{% endcapture %}
+    {% capture social_icon %}{{ social_handle }}.svg{% endcapture %}
+
+    {% if settings[social_link] != blank %}
+      <li>
+        <a target="_blank"
+          href="{{ settings[social_link] }}"
+          class="footer__menu-link"
+          title="{{ 'layout.footer.social_platform' | t: name: shop.name, platform: social }}">
+          <img src="{{ social_icon |  asset_url }}" alt="">
+        </a>
+      </li>
+    {% endif %}
+  {% endfor %}
+</ul>

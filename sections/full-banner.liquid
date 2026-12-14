@@ -1,0 +1,24 @@
+<div class="fullbanner">
+  {% if section.settings.image != blank %}
+    <div class="fullbanner-image">
+      <img src="{{ section.settings.image | img_url:'master' }}" style="width: 100%;">
+    </div>  
+  {% endif %}
+</div>
+
+{% schema %}
+  {
+    "name": "Fullbanner",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id":"image",
+        "label":"Image"
+      }
+    ],
+
+    "presets": [{
+      "name": "Fullbanner"
+    }]
+  }
+{% endschema %}

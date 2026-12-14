@@ -1,0 +1,842 @@
+<style>
+  .nutsuit {
+    background: var(--ns-bg, #ffffff);
+  }
+
+  .nutsuit__inner {
+    max-width: 1700px;
+    margin-inline: auto;
+    padding-inline: 60px;
+    padding-block: 72px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 72px;
+    align-items: center;
+  }
+
+  .nutsuit__media {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .nutsuit--right .nutsuit__media {
+    order: 2;
+  }
+
+  .nutsuit--right .nutsuit__content {
+    order: 1;
+  }
+
+  .nutsuit__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--ns-radius, 18px);
+  }
+
+  .nutsuit__image--placeholder {
+    background: rgba(0, 0, 0, 0.03);
+  }
+
+  .nutsuit__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .nutsuit__eyebrow {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--ns-eyebrow, #a9762f);
+  }
+
+  .nutsuit__heading {
+    margin: 0;
+    font-size: 38px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    color: var(--ns-heading, #1a1a1a);
+  }
+
+  .nutsuit__body,
+  .nutsuit__body p {
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    font-size: 17px !important;
+    line-height: 1.6;
+    color: var(--ns-body, #4a4540);
+  }
+
+  .nutsuit__body p + p {
+    margin-top: 12px;
+  }
+
+  .nutsuit__subhead {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--ns-subhead, #a9762f);
+  }
+
+  .nutsuit__help {
+    width: 100%;
+    min-width: 0;
+    margin-top: 4px;
+    padding: 22px 24px;
+    border-radius: var(--ns-panel-radius, 14px);
+    background: var(--ns-help-bg, #fdf6ea);
+    border: 1px solid var(--ns-help-border, #f3e6cf);
+  }
+
+  .nutsuit__help-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nutsuit__help-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .nutsuit__help-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--ns-point-bg, #d0a35c) 0%, var(--ns-point-bg-two, #a9762f) 100%);
+    color: var(--ns-point-check, #ffffff);
+  }
+
+  .nutsuit__help-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .nutsuit__help-text {
+    margin: 0;
+    min-width: 0;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ns-point-text, #3a3530);
+  }
+
+  .nutsuit__care {
+    width: 100%;
+    min-width: 0;
+    margin-top: 6px;
+  }
+
+  .nutsuit__care-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: 14px;
+    row-gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nutsuit__care-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .nutsuit__care-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--ns-icon-bg, #f7e6cd);
+    overflow: hidden;
+    color: var(--ns-icon-color, #1a1a1a);
+  }
+
+  .nutsuit__care-icon img {
+    display: block;
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+  }
+
+  .nutsuit__care-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .nutsuit__care-text {
+    margin: 0;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ns-card-text, #1a1a1a);
+  }
+
+  .nutsuit__note {
+    background: var(--ns-note-bg, #fdeed6);
+    width: 100%;
+  }
+
+  .nutsuit__note-inner {
+    max-width: 1700px;
+    margin-inline: auto;
+    padding-inline: 60px;
+    padding-block: 22px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .nutsuit__note-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    overflow: hidden;
+    color: var(--ns-note-text, #3a3530);
+  }
+
+  .nutsuit__note-icon img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+  }
+
+  .nutsuit__note-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .nutsuit__note-text,
+  .nutsuit__note-text p {
+    margin: 0;
+    min-width: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ns-note-text, #3a3530);
+  }
+
+  .nutsuit__note-body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .nutsuit__note-link {
+    flex: 0 0 auto;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ns-note-link, #a9762f);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    white-space: nowrap;
+  }
+
+  @media screen and (max-width: 1700px) {
+    .nutsuit__inner,
+    .nutsuit__note-inner {
+      padding-inline: 48px;
+    }
+
+    .nutsuit__inner {
+      gap: 56px;
+      padding-block: 64px;
+    }
+
+    .nutsuit__heading {
+      font-size: 35px;
+    }
+  }
+
+  @media screen and (max-width: 1400px) {
+    .nutsuit__inner {
+      gap: 44px;
+      padding-block: 56px;
+    }
+
+    .nutsuit__heading {
+      font-size: 31px;
+    }
+
+    .nutsuit__body,
+    .nutsuit__body p {
+      font-size: 15px !important;
+    }
+
+    .nutsuit__help-text {
+      font-size: 14px;
+    }
+
+    .nutsuit__care-grid {
+      column-gap: 10px;
+      row-gap: 18px;
+    }
+
+    .nutsuit__care-icon {
+      width: 44px;
+      height: 44px;
+    }
+
+    .nutsuit__care-text {
+      font-size: 13px;
+    }
+
+    .nutsuit__note-text,
+    .nutsuit__note-text p,
+    .nutsuit__note-link {
+      font-size: 14px;
+    }
+  }
+
+  @media screen and (max-width: 1350px) {
+    .nutsuit__inner,
+    .nutsuit__note-inner {
+      padding-inline: 36px;
+    }
+
+    .nutsuit__inner {
+      gap: 36px;
+    }
+
+    .nutsuit__heading {
+      font-size: 28px;
+      max-width: 100%;
+    }
+
+    .nutsuit__body,
+    .nutsuit__body p {
+      font-size: 14px !important;
+      max-width: 100%;
+    }
+
+    .nutsuit__help {
+      padding: 18px 18px;
+    }
+
+    .nutsuit__help-grid {
+      gap: 14px;
+    }
+
+    .nutsuit__help-icon {
+      width: 28px;
+      height: 28px;
+    }
+
+    .nutsuit__help-text {
+      font-size: 13px;
+    }
+
+    .nutsuit__care-icon {
+      width: 42px;
+      height: 42px;
+    }
+
+    .nutsuit__care-icon img,
+    .nutsuit__care-icon svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .nutsuit__care-text {
+      font-size: 12px;
+    }
+
+    .nutsuit__note-text,
+    .nutsuit__note-text p,
+    .nutsuit__note-link {
+      font-size: 13px;
+    }
+  }
+
+  @media screen and (max-width: 1110px) {
+    .nutsuit__inner {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+      padding-block: 56px;
+    }
+
+    .nutsuit--right .nutsuit__media,
+    .nutsuit__media {
+      order: 1;
+    }
+
+    .nutsuit--right .nutsuit__content,
+    .nutsuit__content {
+      order: 2;
+    }
+
+    .nutsuit__heading {
+      font-size: 30px;
+    }
+
+    .nutsuit__body,
+    .nutsuit__body p {
+      font-size: 16px !important;
+    }
+
+    .nutsuit__help-text {
+      font-size: 15px;
+    }
+
+    .nutsuit__care-icon {
+      width: 48px;
+      height: 48px;
+    }
+
+    .nutsuit__care-icon img,
+    .nutsuit__care-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .nutsuit__care-text {
+      font-size: 14px;
+    }
+
+    .nutsuit__note-text,
+    .nutsuit__note-text p,
+    .nutsuit__note-link {
+      font-size: 15px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .nutsuit__inner,
+    .nutsuit__note-inner {
+      padding-inline: 24px;
+    }
+
+    .nutsuit__inner {
+      padding-block: 44px;
+      gap: 26px;
+    }
+
+    .nutsuit__content {
+      gap: 14px;
+    }
+
+    .nutsuit__eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .nutsuit__heading {
+      font-size: 28px;
+    }
+
+    .nutsuit__body,
+    .nutsuit__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .nutsuit__subhead {
+      margin-bottom: 12px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .nutsuit__help {
+      margin-top: 2px;
+      padding: 16px 16px;
+    }
+
+    .nutsuit__help-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .nutsuit__help-item {
+      align-items: center;
+    }
+
+    .nutsuit__help-icon {
+      width: 26px;
+      height: 26px;
+    }
+
+    .nutsuit__help-icon svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .nutsuit__help-text {
+      font-size: 14px;
+    }
+
+    .nutsuit__care {
+      margin-top: 2px;
+    }
+
+    .nutsuit__care-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 8px;
+      row-gap: 16px;
+    }
+
+    .nutsuit__care-icon {
+      width: 44px;
+      height: 44px;
+    }
+
+    .nutsuit__care-icon img,
+    .nutsuit__care-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .nutsuit__care-text {
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    .nutsuit__note-inner {
+      padding-block: 18px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .nutsuit__note-head {
+      display: flex;
+      align-items: flex-start;
+      flex: 0 0 auto;
+      gap: 12px;
+    }
+
+    .nutsuit__note-body {
+      flex: 1 1 200px;
+    }
+
+    .nutsuit__note-link {
+      flex: 1 1 100%;
+      padding-inline-start: 36px;
+    }
+
+    .nutsuit__note-icon,
+    .nutsuit__note-icon img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .nutsuit__note-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .nutsuit__note-text,
+    .nutsuit__note-text p {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .nutsuit__note-link {
+      font-size: 13px;
+      white-space: normal;
+    }
+  }
+
+  @media screen and (max-width: 650px) {
+    .nutsuit__heading {
+      font-size: 28px;
+    }
+
+    .nutsuit__care-grid {
+      column-gap: 6px;
+    }
+  }
+
+  @media screen and (max-width: 450px) {
+    .nutsuit__inner,
+    .nutsuit__note-inner {
+      padding-inline: 18px;
+    }
+
+    .nutsuit__inner {
+      padding-block: 34px;
+      gap: 24px;
+    }
+
+    .nutsuit__eyebrow {
+      font-size: 11px;
+    }
+
+    .nutsuit__heading {
+      font-size: 28px;
+    }
+
+    .nutsuit__body,
+    .nutsuit__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .nutsuit__help {
+      padding: 14px 14px;
+    }
+
+    .nutsuit__help-grid {
+      gap: 10px;
+    }
+
+    .nutsuit__help-text {
+      font-size: 13px;
+    }
+
+    .nutsuit__care-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 4px;
+      row-gap: 14px;
+    }
+
+    .nutsuit__care-icon {
+      width: 40px;
+      height: 40px;
+    }
+
+    .nutsuit__care-icon img,
+    .nutsuit__care-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .nutsuit__care-text {
+      font-size: 11px;
+    }
+
+    .nutsuit__note-text,
+    .nutsuit__note-text p,
+    .nutsuit__note-link {
+      font-size: 12px;
+    }
+  }
+</style>
+
+<section
+  class="nutsuit nutsuit--{{ section.settings.image_position }}"
+  style="--ns-bg: {{ section.settings.background_color }}; --ns-eyebrow: {{ section.settings.eyebrow_color }}; --ns-heading: {{ section.settings.heading_color }}; --ns-body: {{ section.settings.body_color }}; --ns-subhead: {{ section.settings.subhead_color }}; --ns-help-bg: {{ section.settings.help_background }}; --ns-help-border: {{ section.settings.help_border_color }}; --ns-point-bg: {{ section.settings.point_icon_background }}; --ns-point-bg-two: {{ section.settings.point_icon_background_two }}; --ns-point-check: {{ section.settings.point_check_color }}; --ns-point-text: {{ section.settings.point_text_color }}; --ns-icon-bg: {{ section.settings.icon_background }}; --ns-icon-color: {{ section.settings.icon_color }}; --ns-card-text: {{ section.settings.card_text_color }}; --ns-note-bg: {{ section.settings.note_background }}; --ns-note-text: {{ section.settings.note_text_color }}; --ns-note-link: {{ section.settings.note_link_color }}; --ns-radius: {{ section.settings.image_radius }}px; --ns-panel-radius: {{ section.settings.panel_radius }}px;"
+>
+  <div class="nutsuit__inner">
+    <div class="nutsuit__media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1400 | image_tag: class: 'nutsuit__image', loading: 'lazy', alt: section.settings.image.alt | default: section.settings.heading, widths: '400, 600, 800, 1000, 1200, 1400', sizes: '(min-width: 1111px) 44vw, 100vw' }}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'nutsuit__image nutsuit__image--placeholder' }}
+      {%- endif -%}
+    </div>
+
+    <div class="nutsuit__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="nutsuit__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="nutsuit__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.body != blank -%}
+        <div class="nutsuit__body">{{ section.settings.body }}</div>
+      {%- endif -%}
+
+      {%- assign help_blocks = section.blocks | where: 'type', 'help' -%}
+      {%- if help_blocks.size > 0 -%}
+        <div class="nutsuit__help">
+          {%- if section.settings.help_heading != blank -%}
+            <p class="nutsuit__subhead">{{ section.settings.help_heading }}</p>
+          {%- endif -%}
+          <ul class="nutsuit__help-grid">
+            {%- for block in help_blocks -%}
+              {%- if block.settings.text != blank -%}
+                <li class="nutsuit__help-item" {{ block.shopify_attributes }}>
+                  <span class="nutsuit__help-icon">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 8.5 6.2 11.5 13 4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <p class="nutsuit__help-text">{{ block.settings.text }}</p>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      {%- assign care_blocks = section.blocks | where: 'type', 'care' -%}
+      {%- if care_blocks.size > 0 -%}
+        <div class="nutsuit__care">
+          {%- if section.settings.care_heading != blank -%}
+            <p class="nutsuit__subhead">{{ section.settings.care_heading }}</p>
+          {%- endif -%}
+          <ul class="nutsuit__care-grid">
+            {%- for block in care_blocks -%}
+              <li class="nutsuit__care-item" {{ block.shopify_attributes }}>
+                <span class="nutsuit__care-icon">
+                  {%- if block.settings.icon != blank -%}
+                    <img src="{{ block.settings.icon | image_url: width: 120 }}" width="26" height="26" loading="lazy" alt="{{ block.settings.text | default: 'Icon' | escape }}">
+                  {%- else -%}
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/></svg>
+                  {%- endif -%}
+                </span>
+                {%- if block.settings.text != blank -%}
+                  <p class="nutsuit__care-text">{{ block.settings.text }}</p>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.settings.show_note -%}
+    <div class="nutsuit__note">
+      <div class="nutsuit__note-inner">
+        <div class="nutsuit__note-head">
+          <span class="nutsuit__note-icon">
+            {%- if section.settings.note_icon != blank -%}
+              <img src="{{ section.settings.note_icon | image_url: width: 120 }}" width="30" height="30" loading="lazy" alt="">
+            {%- else -%}
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16" r="1" fill="currentColor"/></svg>
+            {%- endif -%}
+          </span>
+        </div>
+        {%- if section.settings.note_text != blank -%}
+          <div class="nutsuit__note-body">
+            <div class="nutsuit__note-text">{{ section.settings.note_text }}</div>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.note_link_label != blank -%}
+          <a class="nutsuit__note-link" href="{{ section.settings.note_link_url | default: '#' }}">{{ section.settings.note_link_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Nutritional suitability",
+  "class": "custom-nutsuit",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "Layout" },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    },
+    { "type": "header", "content": "Image" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "range", "id": "image_radius", "label": "Image corner radius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 18 },
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Nutritional support" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Supporting nutritional needs when eating less" },
+    { "type": "richtext", "id": "body", "label": "Body text", "default": "<p>Reduced appetite, taste changes or difficulty managing portions can make it hard to get enough energy and protein, particularly during illness, treatment, recovery or later life. Nutri-Ice provides a nutritious, tasty option to help support individual dietary needs.</p>" },
+    { "type": "header", "content": "Panels" },
+    { "type": "text", "id": "help_heading", "label": "May help with heading", "default": "May help with" },
+    { "type": "text", "id": "care_heading", "label": "May be suitable for heading", "default": "May be suitable for" },
+    { "type": "range", "id": "panel_radius", "label": "Panel corner radius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 14 },
+    { "type": "header", "content": "Bottom note" },
+    { "type": "checkbox", "id": "show_note", "label": "Show bottom note", "default": true },
+    { "type": "image_picker", "id": "note_icon", "label": "Note icon" },
+    { "type": "richtext", "id": "note_text", "label": "Note text", "default": "<p>Individual suitability, dietary requirements, allergens and swallowing safety should always be assessed by an appropriate healthcare professional. Nutri-Ice is not intended to replace prescribed oral nutritional supplements or professional dietary advice.</p>" },
+    { "type": "text", "id": "note_link_label", "label": "Note link label", "default": "View ingredients and allergens" },
+    { "type": "url", "id": "note_link_url", "label": "Note link URL" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background_color", "label": "Section background", "default": "#ffffff" },
+    { "type": "color", "id": "eyebrow_color", "label": "Eyebrow", "default": "#a9762f" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#1a1a1a" },
+    { "type": "color", "id": "body_color", "label": "Body text", "default": "#4a4540" },
+    { "type": "color", "id": "subhead_color", "label": "Panel headings", "default": "#a9762f" },
+    { "type": "color", "id": "help_background", "label": "May help with background", "default": "#fdf6ea" },
+    { "type": "color", "id": "help_border_color", "label": "May help with border", "default": "#f3e6cf" },
+    { "type": "color", "id": "point_icon_background", "label": "Check icon gradient start", "default": "#d0a35c" },
+    { "type": "color", "id": "point_icon_background_two", "label": "Check icon gradient end", "default": "#a9762f" },
+    { "type": "color", "id": "point_check_color", "label": "Checkmark", "default": "#ffffff" },
+    { "type": "color", "id": "point_text_color", "label": "May help with text", "default": "#3a3530" },
+    { "type": "color", "id": "icon_background", "label": "Suitability icon background", "default": "#f7e6cd" },
+    { "type": "color", "id": "icon_color", "label": "Suitability icon color", "default": "#1a1a1a" },
+    { "type": "color", "id": "card_text_color", "label": "Suitability label", "default": "#1a1a1a" },
+    { "type": "color", "id": "note_background", "label": "Note background", "default": "#fdeed6" },
+    { "type": "color", "id": "note_text_color", "label": "Note text", "default": "#3a3530" },
+    { "type": "color", "id": "note_link_color", "label": "Note link", "default": "#a9762f" }
+  ],
+  "blocks": [
+    {
+      "type": "help",
+      "name": "May help with",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Reduced appetite and smaller portions" }
+      ]
+    },
+    {
+      "type": "care",
+      "name": "Suitability",
+      "settings": [
+        { "type": "image_picker", "id": "icon", "label": "Icon" },
+        { "type": "text", "id": "text", "label": "Label", "default": "Cancer treatment" }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "Nutritional suitability",
+      "blocks": [
+        { "type": "help", "settings": { "text": "Reduced appetite and smaller portions" } },
+        { "type": "help", "settings": { "text": "Taste changes and supplement fatigue" } },
+        { "type": "help", "settings": { "text": "Unintentional weight loss or risk of malnutrition" } },
+        { "type": "care", "settings": { "text": "Cancer treatment" } },
+        { "type": "care", "settings": { "text": "Recovery following surgery" } },
+        { "type": "care", "settings": { "text": "Frailty and older age" } },
+        { "type": "care", "settings": { "text": "Dementia care" } },
+        { "type": "care", "settings": { "text": "Malnutrition risk" } },
+        { "type": "care", "settings": { "text": "Unintentional weight loss" } },
+        { "type": "care", "settings": { "text": "Reduced appetite" } },
+        { "type": "care", "settings": { "text": "Palliative care" } },
+        { "type": "care", "settings": { "text": "Long-term illness" } },
+        { "type": "care", "settings": { "text": "Neurological conditions affecting intake" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

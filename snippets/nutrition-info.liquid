@@ -1,0 +1,38 @@
+
+    <!-- Nutrition Facts modal -->
+    <section class="nutrition">
+        <div class="nutrition__inner">
+            <div class="nutrition__heading">
+                <h2>Nutrition Facts</h2>
+            </div>
+            <div class="close">
+                <img src="{{'close_small.svg' | asset_url}}" alt="">
+            </div>
+
+            <div class="nutrition-table">
+                <div class="nutrition-table__row nutrition-table__row_header">
+                    <div class="nutrition-table__column">Typical Values</div>
+                    <div class="nutrition-table__column">Per 100g</div>
+                </div>
+
+                {% if product.id == 9553021337920 %}
+                    {% assign nutritions = all_products['nutri-ice™-cream-vanilla'].metafields.custom.nutrition_facts.value %}
+                    {% else %}
+                    {% assign nutritions = product.metafields.custom.nutrition_facts.value %}
+                {% endif %}
+
+                
+                {% for nutri in nutritions %}
+                    <div class="nutrition-table__row">
+                        <div class="nutrition-table__column">{{nutri.title}} {% if nutri.more_info != blank %}<span>{{nutri.more_info}}</span>{% endif %}</div>
+                        <div class="nutrition-table__column">{{nutri.value}} {% if nutri.value_more_info != blank %}<span>{{nutri.value_more_info}}</span>{% endif %}</div>
+                    </div>
+                {% endfor %}
+            </div>
+
+
+        </div>
+
+    </section>
+
+    

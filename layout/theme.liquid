@@ -1,0 +1,88 @@
+<!doctype html>
+<html class="no-js" lang="en-GB">
+  <head>
+{% render 'gcm-integration-script' %}
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    <title>
+      {% if title %}
+        {{ title }}
+      {% else %}
+        {{ page_title }}
+        {%- if current_tags %} – tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+        {%- if current_page != 1 %} – Page {{ current_page }}{% endif -%}
+      {% endif %}
+    </title>
+
+
+
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+    {% render 'meta-tags' %}
+    {{ content_for_header }}
+    {% comment %} {{ 'theme.min.css' | asset_url | stylesheet_tag }} {% endcomment %}
+    {{ 'slick.css' | asset_url | stylesheet_tag }}
+    {{ 'slick-theme.css' | asset_url | stylesheet_tag }}
+    {{ 'homepage.css' | asset_url | stylesheet_tag }}
+    {{ 'style.css' | asset_url | stylesheet_tag }}
+    {{ 'product.css' | asset_url | stylesheet_tag }}
+    {{ 'science.css' | asset_url | stylesheet_tag }}
+    {{ 'our-story.css' | asset_url | stylesheet_tag }}
+    {{ 'faqs.css' | asset_url | stylesheet_tag }}
+    {{ 'custom.css' | asset_url | stylesheet_tag }}
+    {{ 'hero-banner.css' | asset_url | stylesheet_tag }}
+    <meta name="google-site-verification" content="zrJSM8VsIeyqnJvGGf8V3eT686b5B2SNX-fNdLsWVPM" />
+    
+
+  </head>
+
+  <body class="page-{{template.name}} {% if template.name != 'index' %}inner-pages{% endif %}">
+
+
+    <main
+      id="MainContent"
+      class="main-wrap"
+      role="main"
+      tabindex="-1">
+      <div class="modal-wrapper"></div>
+
+      <header class="header-wrap">
+        {% section 'announcement-bar' %}
+        {% section 'header' %}
+      </header>
+
+      {{ content_for_layout }}
+    </main>
+    {% section 'cart-drawer' %}
+    {% section 'footer' %}
+    <div class="cart-backdrop"></div>
+
+    <!-- {% assign freeProduct = all_products[settings.prod].id %} -->
+    <script>
+      // var free_product = {{freeProduct}};
+      var currencySymbol = "{{ cart.currency.symbol }}";
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    
+    <script src="{{ 'jquery-3.6.4.min.js' | asset_url }}" defer></script>
+    <script src="{{ 'theme.min.js' | asset_url }}" defer></script>
+    <script src="{{ 'common-scripts.js' | asset_url }}" defer></script>
+    <script src="{{ 'custom.js' | asset_url }}" defer></script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<div class="common-wrap clear">
+  <div class="best-sellers-inner">
+      {% comment %} <div class="best-sellers-headding">
+        <h4>{{ collection.title}}</h4>
+      </div> {% endcomment %}
+
+    <div class="collection-items">
+      {% for product in collection.products %}
+          {% render 'shop-card' with product.product, product: product, b: b %}
+      {% endfor %}
+
+    </div>
+  </div>
+</div>
+
+
+
+{% schema %}
+  {
+    "name": "Collection",
+    "tag": "section",
+    "class": "collection",
+    "settings": [
+    ],
+    "presets": [
+      {
+        "name": "Collection"
+      }
+    ]
+  }
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'shop-card' with product:product, b:b %}"
+  to: "{% render 'shop-card' with product.product, product: product, b: b %}"
+  position: 285..354
+{%- endcomment -%}

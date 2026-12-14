@@ -1,0 +1,343 @@
+{% doc %}
+  @prompt
+    An image on the right hand side. On the left hand side, I need a title (H1 tag) and a description that I can add paragraph and subheadings in. In the left hand side I also need a shop now button. Space between content and image should be 30px for desktop. Space between content elements should be 15px. Section padding should be 20px. The image aspect ration should be landscape. Mobile layout should have text on top and text left aligned. Background color: #ffffff, title and description  colour: #000000, button background colour: #f8cb79. Text size: 42px; description size: 24px; button text size: 18px. I want to be able to upload the text and image myself. The text should allow me to add sub headings and the title should have a H1 tag, make the description so that I can have a sub heading and paragraph. At the moment it only accepts one style type, make the image fill the full height of the block - at the moment the content is taller than the image. I would prefer the image to be 15px larget on top and bottom compared to the left column with the content. Make sure the section shows when being placed as the first block on this page, there is too much padding at the top and bottom, the button is missing from this section
+
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-hero-section-{{ ai_gen_id }} {
+    background-color: {{ block.settings.background_color }};
+    padding: {{ block.settings.section_padding }}px;
+    display: flex;
+    align-items: center;
+  }
+
+  .ai-hero-container-{{ ai_gen_id }} {
+    display: flex;
+    align-items: stretch;
+    gap: {{ block.settings.content_spacing }}px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .ai-hero-content-{{ ai_gen_id }} {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: {{ block.settings.element_spacing }}px;
+  }
+
+  .ai-hero-title-{{ ai_gen_id }} {
+    color: {{ block.settings.text_color }};
+    font-size: {{ block.settings.title_size }}px;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .ai-hero-description-{{ ai_gen_id }} {
+    color: {{ block.settings.text_color }};
+    font-size: {{ block.settings.description_size }}px;
+    line-height: 1.4;
+  }
+
+  .ai-hero-description-{{ ai_gen_id }} h2,
+  .ai-hero-description-{{ ai_gen_id }} h3,
+  .ai-hero-description-{{ ai_gen_id }} h4,
+  .ai-hero-description-{{ ai_gen_id }} h5,
+  .ai-hero-description-{{ ai_gen_id }} h6 {
+    color: {{ block.settings.text_color }};
+    margin: 0 0 10px 0;
+  }
+
+  .ai-hero-description-{{ ai_gen_id }} p {
+    margin: 0 0 15px 0;
+  }
+
+  .ai-hero-description-{{ ai_gen_id }} p:last-child {
+    margin-bottom: 0;
+  }
+
+  .ai-hero-button-{{ ai_gen_id }} {
+    display: inline-block;
+    background-color: {{ block.settings.button_color }};
+    color: {{ block.settings.button_text_color }};
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: {{ block.settings.button_text_size }}px;
+    font-weight: 600;
+    transition: opacity 0.3s ease;
+    align-self: flex-start;
+  }
+
+  .ai-hero-button-{{ ai_gen_id }}:hover {
+    opacity: 0.9;
+  }
+
+  .ai-hero-image-wrapper-{{ ai_gen_id }} {
+    flex: 1;
+    margin: -15px 0;
+    position: relative;
+    min-height: 400px;
+  }
+
+  .ai-hero-image-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .ai-hero-image-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f4;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 400px;
+  }
+
+  .ai-hero-image-placeholder-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    max-width: 300px;
+    max-height: 200px;
+    opacity: 0.5;
+  }
+
+  .ai-hero-empty-state-{{ ai_gen_id }} {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 20px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 6px;
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  @media screen and (max-width: 768px) {
+    .ai-hero-section-{{ ai_gen_id }} {
+      padding: {{ block.settings.section_padding }}px;
+    }
+
+    .ai-hero-container-{{ ai_gen_id }} {
+      flex-direction: column;
+      gap: {{ block.settings.element_spacing }}px;
+      text-align: left;
+    }
+
+    .ai-hero-content-{{ ai_gen_id }} {
+      order: 1;
+    }
+
+    .ai-hero-image-wrapper-{{ ai_gen_id }} {
+      order: 2;
+      margin: 0;
+      min-height: 250px;
+    }
+
+    .ai-hero-image-placeholder-{{ ai_gen_id }} {
+      min-height: 250px;
+    }
+
+    .ai-hero-title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.title_size | times: 0.8 }}px;
+    }
+
+    .ai-hero-description-{{ ai_gen_id }} {
+      font-size: {{ block.settings.description_size | times: 0.9 }}px;
+    }
+  }
+{% endstyle %}<div class="ai-hero-section-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-hero-container-{{ ai_gen_id }}">
+    <div class="ai-hero-content-{{ ai_gen_id }}">
+      {% if block.settings.title != blank %}
+        <h1 class="ai-hero-title-{{ ai_gen_id }}">{{ block.settings.title }}</h1>
+      {% endif %}
+
+      {% if block.settings.description != blank %}
+        <div class="ai-hero-description-{{ ai_gen_id }}">
+          {{ block.settings.description }}
+        </div>
+      {% endif %}
+
+      {% if block.settings.button_text != blank %}
+        <a href="{{ block.settings.button_link | default: '#' }}" class="ai-hero-button-{{ ai_gen_id }}">
+          {{ block.settings.button_text }}
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="ai-hero-image-wrapper-{{ ai_gen_id }}">
+      {% if block.settings.image %}
+        <img
+          src="{{ block.settings.image | image_url: width: 800 }}"
+          alt="{{ block.settings.image.alt | escape }}"
+          class="ai-hero-image-{{ ai_gen_id }}"
+          loading="lazy"
+          width="{{ block.settings.image.width }}"
+          height="{{ block.settings.image.height }}"
+        >
+      {% else %}
+        <div class="ai-hero-image-placeholder-{{ ai_gen_id }}">
+          {{ 'hero-apparel-1' | placeholder_svg_tag }}
+          <div class="ai-hero-empty-state-{{ ai_gen_id }}">
+            Add an image to complete your hero section
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Welcome to our store"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<h2>Discover amazing products</h2><p>Find everything you need in our carefully curated collection of premium items.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button background color",
+      "default": "#f8cb79"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "label": "Title size",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "label": "Description size",
+      "min": 14,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "button_text_size",
+      "label": "Button text size",
+      "min": 12,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "label": "Section padding",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "content_spacing",
+      "label": "Content to image spacing",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "element_spacing",
+      "label": "Element spacing",
+      "min": 5,
+      "max": 40,
+      "step": 5,
+      "unit": "px",
+      "default": 15
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero section"
+    }
+  ],
+  "tag": null
+}
+{% endschema %}

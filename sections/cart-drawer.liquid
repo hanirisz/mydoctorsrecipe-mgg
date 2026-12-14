@@ -1,0 +1,484 @@
+{% comment %} <div class="cart__inner">
+  <div class="cart__main">
+    <div class="cart__header">
+      <div class="cart__heading">Cart (<span class="cart-count">{{ cart.item_count }}</span>)</div>
+      <div class="cart__close">
+        <img src="{{ 'close-cart.svg' | asset_url }}" alt="">
+      </div>
+    </div>
+
+    <div class="cart__body">
+    <div class="cart__items {% if cart.item_count <= 0 %}empty-cart{% endif %}">
+      <div class="cart__items-wrap">
+        {% for item in cart.items %}
+          {% assign product = item.product %}
+          <div class="cart__item">
+            <div class="cart__item-image">
+              <img src="{{ product.featured_image | image_url }}" alt="">
+            </div>
+            <div class="cart__item-info">
+              <div class="cart__item-info-top">
+                <div class="cart__item-info-left">
+                  <div class="cart__item-title">{{ product.title }}</div>
+                  {% unless item.product.has_only_default_variant %}
+                    <div class="cart__item-variant">{{ item.variant.title }}</div>
+                  {% else %}
+                    <div class="cart__item-variant">{{ item.product.metafields.custom.intro_text }}</div>
+                  {% endunless %}
+                </div>
+                <div class="cart__item-info-right">
+                  <div class="cart__item-price">{{ item.final_line_price | money }}</div>
+                </div>
+              </div>
+
+              <div class="cart__item-bottom">
+
+                <div class="cart__item-quantity">
+                  <span class="cart__item-button" onclick="decreaseItem(event, this)">
+                    <img src="{{ 'ico-minus.svg' | asset_url }}" alt="">
+                  </span>
+                  <input
+                    class="input-num"
+                    min="0"
+                    name="{{ item.variant.id }}"
+                    data-id="{{ item.variant.id }}"
+                    value="{{ item.quantity }}"
+                    type="number"
+                    id="updates_'{{ item.variant.id }}">
+                  <span class="cart__item-button" onclick="increaseItem(event, this)">
+                    <img src="{{ 'ico-plus.svg' | asset_url }}" alt="">
+                  </span>
+                </div>
+
+                <div
+                  class="cart__item-close"
+                  data-id="{{ item.key }}"
+                  onclick="itemRemove(event, this)">
+                  Remove
+                </div>
+              </div>
+
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+  </div>
+
+  <div class="cart__bottom">
+    <div class="cart__bottom-info">
+      <div class="cart__order-total">
+        <div class="cart__order-title">Order Total</div>
+        <div class="cart__subtotal">{{ cart.total_price | money }}</div>
+      </div>
+      <div class="cart__button">
+        <a href="/checkout" class="btn_checkout btn-dark {% if cart.item_count <= 0 %}btn_disabled{% endif %}">
+          <span>Checkout</span>
+        </a>
+      </div>
+    </div>
+  </div>
+    </div>
+
+  </div>
+</div> {% endcomment %}
+
+
+
+
+{% comment %}
+  Build Your Own Nutrition Box grouping.
+  Collects the unique _byob_box ids in the cart. Any line without that
+  property is ignored here and renders through the normal loop below,
+  so adding from product pages or anywhere else is unaffected.
+{% endcomment %}
+{%- assign byob_box_ids = '' | split: ',' -%}
+{%- for item in cart.items -%}
+  {%- assign byob_id = item.properties._byob_box -%}
+  {%- if byob_id != blank -%}
+    {%- unless byob_box_ids contains byob_id -%}
+      {%- assign byob_one = byob_id | split: '~' -%}
+      {%- assign byob_box_ids = byob_box_ids | concat: byob_one -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{% assign freeProduct = all_products[settings.prod].id %}
+
+{% assign s = section.settings %}
+
+<div class="cart-inner">
+            <div class="cart-title">
+                <h6>Your Cart <dfn>({{cart.item_count}})</dfn></h6>
+                <div class="cart-close">
+                    <img src="{{'Close.svg' | asset_url}}" alt="Close">
+                </div>
+            </div>
+
+
+            {% if s.shipping != blank %}
+              <div class="cart-minimum">
+                   <span>{{s.shipping}}</span>
+              </div>
+              {% else %}
+              <div class="cart-padding"></div>
+            {% endif %}
+
+
+
+            {% if cart.item_count >= 1 %}
+            <div class="cart__item-subtotal">
+              <div class="cart__items">
+
+                {%- comment -%} Each Build Your Own box renders as a single grouped line {%- endcomment -%}
+                {%- for byob_id in byob_box_ids -%}
+                  {%- assign byob_qty = 0 -%}
+                  {%- assign byob_total = 0 -%}
+                  {%- assign byob_keys = '' -%}
+                  {%- assign byob_schedule = '' -%}
+                  {%- assign byob_size = '' -%}
+                  {%- comment -%} Prefer the dedicated bundle image, fall back to the first tub {%- endcomment -%}
+                  {%- assign byob_image = s.byob_image -%}
+
+                  {%- for item in cart.items -%}
+                    {%- if item.properties._byob_box == byob_id -%}
+                      {%- assign byob_qty = byob_qty | plus: item.quantity -%}
+                      {%- assign byob_total = byob_total | plus: item.final_line_price -%}
+                      {%- assign byob_keys = byob_keys | append: item.key | append: ',' -%}
+                      {%- if item.properties._byob_schedule != blank -%}
+                        {%- assign byob_schedule = item.properties._byob_schedule -%}
+                      {%- endif -%}
+                      {%- if item.properties._byob_size != blank -%}
+                        {%- assign byob_size = item.properties._byob_size -%}
+                      {%- endif -%}
+                      {%- if byob_image == blank -%}
+                        {%- assign byob_image = item.product.featured_image -%}
+                      {%- endif -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+
+                  {%- if byob_qty > 0 -%}
+                    <div class="cart__item byob-box">
+                      <div class="cart__item-image">
+                        {% if byob_image != blank %}
+                          <img src="{{ byob_image | image_url: width: 400 }}" alt="" width="400" height="400" loading="lazy">
+                        {% endif %}
+                      </div>
+                      <div class="cart__item-info">
+                        <div class="cart__item-info-top">
+                          <div class="cart__item-info-left">
+                            <div class="cart__item-title">{{ s.byob_title | default: 'Build Your Own Nutrition Box' }}</div>
+                            <div class="cart__item-variant">
+                              {{ byob_qty }} tubs{% if byob_schedule != blank %}, {{ byob_schedule | downcase }}{% endif %}
+                            </div>
+                          </div>
+                          <div class="cart__item-info-right">
+                            <div class="cart__item-price">{{ byob_total | money }}</div>
+                          </div>
+                        </div>
+
+                        <details class="byob-box__details">
+                          <summary class="byob-box__summary">Show the {{ byob_qty }} tubs</summary>
+                          <ul class="byob-box__list">
+                            {%- for item in cart.items -%}
+                              {%- if item.properties._byob_box == byob_id -%}
+                                <li class="byob-box__row">
+                                  <span class="byob-box__name">{{ item.product.title | remove: '|' }}</span>
+                                  <span class="byob-box__qty">&times; {{ item.quantity }}</span>
+                                </li>
+                              {%- endif -%}
+                            {%- endfor -%}
+                          </ul>
+                        </details>
+
+                        <div class="cart__item-bottom">
+                          <div
+                            class="cart__item-close byob-box__remove"
+                            data-keys="{{ byob_keys }}"
+                            onclick="byobRemoveBox(event, this)">
+                            Remove box
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+                  {%- endif -%}
+                {%- endfor -%}
+
+                {% for item in cart.items %}
+                  {%- comment -%} Skip lines that belong to a box, they are shown above {%- endcomment -%}
+                  {%- if item.properties._byob_box == blank -%}
+                  {% assign product = item.product %}
+                  <div class="cart__item">
+                    <div class="cart__item-image">
+                      <img src="{{ product.featured_image | image_url }}" alt="">
+                    </div>
+                    <div class="cart__item-info">
+                      <div class="cart__item-info-top">
+                        <div class="cart__item-info-left">
+                          <div class="cart__item-title">{{ product.title | remove: '|' }}</div>
+                          {% unless item.product.has_only_default_variant %}
+                            <div class="cart__item-variant">{{ item.variant.title }}</div>
+                          {% else %}
+                            <div class="cart__item-variant">{{ item.product.metafields.custom.intro_text }}</div>
+                          {% endunless %}
+                        </div>
+                        <div class="cart__item-info-right">
+                          <div class="cart__item-price">{{ item.final_line_price | money }}</div>
+                        </div>
+                      </div>
+
+                      <div class="cart__item-bottom">
+
+                      {% unless item.price == 0 %}
+                        <div class="cart__item-quantity">
+                          <span class="cart__item-button" onclick="decreaseItem(event, this)">
+                            <img src="{{ 'ico-minus.svg' | asset_url }}" alt="">
+                          </span>
+                          <input
+                            class="input-num"
+                            min="0"
+                            name="{{ item.variant.id }}"
+                            data-id="{{ item.variant.id }}"
+                            value="{{ item.quantity }}"
+                            type="number"
+                            id="updates_'{{ item.variant.id }}">
+                          <span class="cart__item-button" onclick="increaseItem(event, this)">
+                            <img src="{{ 'ico-plus.svg' | asset_url }}" alt="">
+                          </span>
+                        </div>
+                      {% endunless %}
+
+
+                        <div
+                          class="cart__item-close"
+                          data-id="{{ item.key }}"
+                          onclick="itemRemove(event, this)">
+                          Remove
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                  {%- endif -%}
+                {% endfor %}
+              </div>
+
+
+              <div class="cart__note">
+                <div class="cart__note-trigger">Delivery note</div>
+                <div class="cart__note-input-wrap">
+                  <textarea name="note" id="order_note" rows="4"
+                  placeholder="Enter your delivery note" class="cart__note-input"></textarea>
+                </div>
+              </div>
+
+              <div class="cart__bottom">
+                <div class="cart__bottom-info">
+                  <div class="cart__order-total">
+                    <div class="cart__order-title">Subtotal</div>
+                    <div class="cart__subtotal">{{ cart.total_price | money }}</div>
+                  </div>
+                  <div class="cart__tax">{{s.tax}}</div>
+                  <div class="cart__button">
+                    <a href="/checkout" class="btn_checkout btn-dark {% unless cart.item_count >= 1 %}btn_disabled{% endunless %}">
+                      <span>Checkout</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            {% endif %}
+
+
+
+
+
+
+
+            {% if cart.item_count == 0 %}
+              <div class="cart-headding">
+                <h4>Feeling empty?</h4>
+                <p>Why not try one of these best sellers</p>
+              </div>
+              <div class="cart-product flex-box">
+                {% for block in section.blocks %}
+                  {% assign b = block.settings %}
+                  {% assign product = b.prod %}
+                  <a href="/products/nutri-ice™-cream-vanilla" class="cart-product-list">
+                    <div class="cart-product-list-thumb">
+                        <img src="{{product.featured_image | img_url: 'master'}}" alt="Vanilla">
+                    </div>
+                    <div class="cart-product-list-content">
+                        <span>{{product.title}} </span>
+                        <dfn>{{product.price | money}}</dfn>
+                    </div>
+                </a>
+                {% endfor %}
+                  <div class="cart-btn close-cart">
+                      <a href="/products/nutri-ice™-cream-vanilla" class="btn">Continue shopping</a>
+                  </div>
+              </div>
+            {% endif %}
+
+        </div>
+
+
+{%- comment -%}
+  Kept outside .cart-inner so it survives the get_cart_details() swap,
+  which only replaces .cart-inner.
+{%- endcomment -%}
+<style>
+  /* Keep the bundle thumbnail square no matter how tall the breakdown gets.
+     Scoped to .byob-box so normal cart items are untouched. */
+  .byob-box .cart__item-image {
+    align-self: flex-start;
+    flex: 0 0 auto;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .byob-box .cart__item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .byob-box__details {
+    margin-top: 8px;
+  }
+
+  .byob-box__summary {
+    cursor: pointer;
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    opacity: 0.75;
+  }
+
+  .byob-box__summary::-webkit-details-marker { display: none; }
+
+  .byob-box__summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform 0.15s ease;
+  }
+
+  .byob-box__details[open] .byob-box__summary::after {
+    transform: rotate(-135deg) translateY(-2px);
+  }
+
+  .byob-box__list {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+  }
+
+  .byob-box__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .byob-box__qty {
+    flex: 0 0 auto;
+    opacity: 0.7;
+  }
+
+  .byob-box__remove {
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  // Removes every line belonging to one Build Your Own box in a single
+  // update, so no loose tubs are left behind. Only ever called from the
+  // grouped box line, never from a normal cart item.
+  function byobRemoveBox(e, el) {
+    if (e && e.preventDefault) e.preventDefault();
+
+    var raw = el.getAttribute('data-keys') || '';
+    var keys = raw.split(',').filter(function (k) { return k.length > 0; });
+    if (!keys.length) return;
+
+    var data = { updates: {} };
+    keys.forEach(function (k) { data.updates[k] = 0; });
+
+    jQuery.ajax({
+      type: 'POST',
+      url: '/cart/update.js',
+      data: data,
+      dataType: 'json',
+      success: function () {
+        if (typeof get_cart_details === 'function') get_cart_details();
+      }
+    });
+  }
+</script>
+
+
+{% schema %}
+{
+  "name": "Cart",
+  "tag": "section",
+  "class": "cart",
+  "settings": [
+    {
+      "type": "text",
+      "id": "shipping",
+      "label": "Top message"
+    },
+    {
+      "type": "text",
+      "id": "tax",
+      "label": "Shipping message"
+    },
+    {
+      "type": "text",
+      "id": "byob_title",
+      "label": "Build your own box title",
+      "info": "Shown on the grouped box line in the cart",
+      "default": "Build Your Own Nutrition Box"
+    },
+    {
+      "type": "image_picker",
+      "id": "byob_image",
+      "label": "Build your own box image",
+      "info": "Shown on the grouped box line. Falls back to the first tub in the box if left empty."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Upsell product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "prod",
+          "label": "Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cart"
+    }
+  ]
+}
+{% endschema %}

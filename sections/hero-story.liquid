@@ -1,0 +1,36 @@
+{% assign s = section.settings %}
+
+<div class="science-hero__inner science-hero__inner_story science-hero__inner_{{ s.page_name }}">
+  <div class="common-wrap clear">
+    <div class="science-hero__wrapper science-hero__wrapper_{{ s.page_name }}">
+      {{ s.text | replace: '<h2', '<h2 class="science-hero__heading science-hero__heading_story"' | replace: '<p', '<p class="science-hero__content science-hero__content_story"' }}
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Hero Story",
+    "tag": "section",
+    "class": "science-hero",
+    "settings": [
+      {
+        "type": "text",
+        "id": "page_name",
+        "label": "Page Name"
+      },
+
+      {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Hero Story"
+      }
+    ]
+  }
+{% endschema %}

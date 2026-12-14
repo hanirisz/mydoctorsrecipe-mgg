@@ -1,0 +1,993 @@
+<style>
+  .hcpres {
+    background: var(--hr-bg, #ffffff);
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .hcpres__inner {
+    max-width: 1700px;
+    margin-inline: auto;
+    padding-inline: 60px;
+    padding-block: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 14px;
+  }
+
+  .hcpres__eyebrow {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--hr-eyebrow, #a9762f);
+  }
+
+  .hcpres__heading {
+    margin: 0;
+    font-size: 38px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+    color: var(--hr-heading, #1a1a1a);
+  }
+
+  .hcpres__body,
+  .hcpres__body p {
+    margin: 0;
+    max-width: 82ch;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--hr-body, #4a4540);
+  }
+
+  .hcpres__filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 18px;
+  }
+
+  .hcpres__filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    padding: 11px 22px;
+    border: 1px solid var(--hr-pill-border, #e2c48d);
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--hr-pill-text, #4a4540);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .hcpres__filter.is-active {
+    background: var(--hr-pill-active-bg, #efc478);
+    border-color: var(--hr-pill-active-bg, #efc478);
+    color: var(--hr-pill-active-text, #1a1a1a);
+  }
+
+  .hcpres__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--hr-cols, 3), minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-top: 22px;
+  }
+
+  .hcpres__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 26px 26px 28px;
+    border: 1px solid var(--hr-card-border, #f0e2c8);
+    border-radius: var(--hr-radius, 14px);
+    background: var(--hr-card-bg, #ffffff);
+  }
+
+  .hcpres__card.is-hidden {
+    display: none;
+  }
+
+  .hcpres__card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--hr-icon-bg, #faeedb);
+    color: var(--hr-icon, #a9762f);
+    overflow: hidden;
+  }
+
+  .hcpres__card-icon img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+
+  .hcpres__card-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .hcpres__card-title {
+    margin: 4px 0 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    color: var(--hr-title, #1a1a1a);
+  }
+
+  .hcpres__card-text,
+  .hcpres__card-text p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--hr-text, #4a4540);
+  }
+
+  .hcpres__card-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: auto;
+    margin-top: 10px;
+    padding: 12px 26px;
+    border: 1px solid var(--hr-btn-border, #b68d40);
+    border-radius: 999px;
+    background: transparent;
+    text-decoration: none;
+    line-height: 1.2;
+    color: var(--hr-btn-text, #1a1a1a);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .hcpres__card-btn:hover {
+    transform: translateY(-1px);
+    opacity: 0.9;
+  }
+
+  .hcpres__card-btn-text {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: inherit;
+    white-space: nowrap;
+  }
+
+  .hcpres__signup {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: 48px;
+    width: 100%;
+    margin-top: 34px;
+    padding: 40px 44px;
+    border-radius: var(--hr-radius, 14px);
+    background: var(--hr-signup-bg, #cf7f4a);
+  }
+
+  .hcpres__signup-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .hcpres__signup-heading {
+    margin: 0;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    color: var(--hr-signup-heading, #1a1a1a);
+  }
+
+  .hcpres__signup-text,
+  .hcpres__signup-text p {
+    margin: 0;
+    max-width: 52ch;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--hr-signup-text, #3a2a1c);
+  }
+
+  .hcpres__form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px !important;
+    min-width: 0;
+  }
+
+  .hcpres__form form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px !important;
+    margin: 0 !important;
+    width: 100%;
+  }
+
+  .hcpres__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px !important;
+    margin: 0 !important;
+  }
+
+  .hcpres__field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  .hcpres__label {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--hr-label, #ffffff);
+  }
+
+  .hcpres__input {
+    width: 100% !important;
+    padding: 14px 20px !important;
+    border: 1px solid var(--hr-input-border, #ffffff) !important;
+    border-radius: 999px !important;
+    background: var(--hr-input-bg, #ffffff) !important;
+    box-shadow: none !important;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--hr-input-text, #1a1a1a);
+  }
+
+  .hcpres__input::placeholder {
+    color: var(--hr-placeholder, #9a8e80);
+    opacity: 1;
+  }
+
+  .hcpres__input:focus {
+    outline: 2px solid var(--hr-focus, #8a4f22);
+    outline-offset: 1px;
+  }
+
+  .hcpres__consent {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 20px !important;
+    border: 2px dashed var(--hr-consent-border, #e8b877) !important;
+    border-radius: 999px !important;
+    background: var(--hr-consent-bg, #fbe6cd) !important;
+    transition: border-color 0.15s ease, opacity 0.15s ease;
+  }
+
+  .hcpres__consent:has(input:not(:checked)) {
+    border-color: var(--hr-consent-border-off, #f0d9b8) !important;
+    opacity: 0.75;
+  }
+
+  .hcpres__consent input {
+    flex: 0 0 auto;
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: var(--hr-check, #8a4f22);
+    cursor: pointer;
+  }
+
+  .hcpres__consent label {
+    margin: 0;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--hr-consent-text, #3a2a1c);
+    cursor: pointer;
+  }
+
+  .hcpres__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    width: auto;
+    min-width: 300px;
+    padding: 14px 32px;
+    border: 1px solid var(--hr-submit-bg, #f6cf8d);
+    border-radius: 999px;
+    background: var(--hr-submit-bg, #f6cf8d);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: var(--hr-submit-text, #1a1a1a);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+
+  .hcpres__submit:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+  }
+
+  .hcpres__success {
+    margin: 0;
+    padding: 14px 18px;
+    border-radius: 999px;
+    background: var(--hr-consent-bg, #fbe6cd);
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--hr-consent-text, #3a2a1c);
+  }
+
+  .hcpres__errors {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--hr-label, #ffffff);
+  }
+
+  .hcpres,
+  .hcpres__card,
+  .hcpres__card *,
+  .hcpres__filter,
+  .hcpres__signup,
+  .hcpres__signup *,
+  .hcpres__input,
+  .hcpres__submit {
+    font-family: var(--hr-font) !important;
+  }
+
+  .hcpres__signup-heading {
+    font-family: gelica, sans-serif !important;
+  }
+
+  @media screen and (max-width: 1700px) {
+    .hcpres__inner {
+      padding-inline: 48px;
+      padding-block: 64px;
+    }
+
+    .hcpres__heading {
+      font-size: 35px;
+    }
+  }
+
+  @media screen and (max-width: 1400px) {
+    .hcpres__inner {
+      padding-block: 56px;
+    }
+
+    .hcpres__heading {
+      font-size: 31px;
+    }
+
+    .hcpres__body,
+    .hcpres__body p {
+      font-size: 15px;
+    }
+
+    .hcpres__card {
+      padding: 22px 22px 24px;
+    }
+
+    .hcpres__card-title {
+      font-size: 18px;
+    }
+
+    .hcpres__signup {
+      gap: 36px;
+      padding: 34px 36px;
+    }
+
+    .hcpres__signup-heading {
+      font-size: 25px;
+    }
+  }
+
+  @media screen and (max-width: 1350px) {
+    .hcpres__inner {
+      padding-inline: 36px;
+    }
+
+    .hcpres__heading {
+      font-size: 28px;
+    }
+
+    .hcpres__body,
+    .hcpres__body p {
+      font-size: 14px;
+      max-width: 100%;
+    }
+
+    .hcpres__filter {
+      padding: 10px 18px;
+      font-size: 11px;
+    }
+
+    .hcpres__card-title {
+      font-size: 17px;
+    }
+
+    .hcpres__card-text,
+    .hcpres__card-text p {
+      font-size: 13px;
+    }
+
+    .hcpres__signup {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 26px;
+      padding: 32px 32px;
+    }
+
+    .hcpres__signup-heading {
+      font-size: 24px;
+    }
+  }
+
+  @media screen and (max-width: 1110px) {
+    .hcpres__inner {
+      padding-inline: 0;
+      padding-block: 72px;
+    }
+
+    .hcpres__eyebrow,
+    .hcpres__heading,
+    .hcpres__body,
+    .hcpres__signup {
+      margin-inline: 36px;
+    }
+
+    .hcpres__heading {
+      font-size: 30px;
+    }
+
+    .hcpres__body,
+    .hcpres__body p {
+      font-size: 16px;
+    }
+
+    .hcpres__filters {
+      flex-wrap: nowrap;
+      padding-inline: 36px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      cursor: grab;
+      touch-action: pan-x;
+    }
+
+    .hcpres__filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hcpres__grid {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 18px;
+      padding-inline-start: 36px;
+      padding-inline-end: 36px;
+      overflow-x: auto;
+      scroll-padding-inline-start: 36px;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      cursor: grab;
+      touch-action: pan-x;
+    }
+
+    .hcpres__grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hcpres__card {
+      flex: 0 0 46%;
+      scroll-snap-align: start;
+    }
+
+    .hcpres__signup {
+      width: auto;
+      align-self: stretch;
+    }
+
+    .hcpres__card-title {
+      font-size: 19px;
+    }
+
+    .hcpres__card-text,
+    .hcpres__card-text p {
+      font-size: 14px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .hcpres__inner {
+      padding-block: 52px;
+      gap: 12px;
+    }
+
+    .hcpres__eyebrow,
+    .hcpres__heading,
+    .hcpres__body,
+    .hcpres__signup {
+      margin-inline: 24px;
+    }
+
+    .hcpres__eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .hcpres__heading {
+      font-size: 28px;
+    }
+
+    .hcpres__body,
+    .hcpres__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .hcpres__filters {
+      margin-top: 16px;
+      padding-inline: 24px;
+      gap: 8px;
+    }
+
+    .hcpres__filter {
+      padding: 11px 20px;
+      font-size: 11px;
+    }
+
+    .hcpres__grid {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      margin-top: 18px;
+      margin-inline: 0;
+      gap: 16px;
+      padding-inline-start: 24px;
+      padding-inline-end: 24px;
+      overflow-x: auto;
+      scroll-padding-inline-start: 24px;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      cursor: grab;
+      touch-action: pan-x;
+    }
+
+    .hcpres__grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hcpres__card {
+      flex: 0 0 78%;
+      scroll-snap-align: start;
+      padding: 22px 22px 24px;
+    }
+
+    .hcpres__signup {
+      margin-top: 26px;
+      padding: 28px 24px;
+      gap: 22px;
+    }
+
+    .hcpres__signup-heading {
+      font-size: 23px;
+    }
+
+    .hcpres__signup-text,
+    .hcpres__signup-text p {
+      font-size: 15px;
+    }
+
+    .hcpres__fields {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .hcpres__input {
+      font-size: 16px !important;
+    }
+
+    .hcpres__consent {
+      align-items: flex-start;
+      border-radius: 16px;
+    }
+
+    .hcpres__consent label {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+    }
+
+    .hcpres__submit {
+      align-self: stretch;
+      width: 100%;
+      min-width: 0;
+    }
+  }
+
+  @media screen and (min-width: 651px) and (max-width: 768px) {
+    .hcpres__card {
+      flex: 0 0 54%;
+    }
+  }
+
+  @media screen and (max-width: 650px) {
+    .hcpres__heading {
+      font-size: 28px;
+    }
+  }
+
+  @media screen and (max-width: 450px) {
+    .hcpres__inner {
+      padding-block: 36px;
+    }
+
+    .hcpres__eyebrow,
+    .hcpres__heading,
+    .hcpres__body,
+    .hcpres__signup {
+      margin-inline: 18px;
+    }
+
+    .hcpres__filters,
+    .hcpres__grid {
+      padding-inline-start: 18px;
+      padding-inline-end: 18px;
+      scroll-padding-inline-start: 18px;
+    }
+
+    .hcpres__filters {
+      padding-inline: 18px;
+    }
+
+    .hcpres__eyebrow {
+      font-size: 11px;
+    }
+
+    .hcpres__heading {
+      font-size: 28px;
+    }
+
+    .hcpres__body,
+    .hcpres__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .hcpres__card {
+      flex: 0 0 84%;
+    }
+
+    .hcpres__signup {
+      padding: 24px 20px;
+    }
+
+    .hcpres__signup-heading {
+      font-size: 22px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hcpres__filter,
+    .hcpres__card-btn,
+    .hcpres__submit {
+      transition: none;
+    }
+  }
+</style>
+
+<section
+  class="hcpres"
+  style="--hr-font: quasimoda, sans-serif; --hr-cols: {{ section.settings.columns }}; --hr-bg: {{ section.settings.background_color }}; --hr-eyebrow: {{ section.settings.eyebrow_color }}; --hr-heading: {{ section.settings.heading_color }}; --hr-body: {{ section.settings.body_color }}; --hr-pill-border: {{ section.settings.pill_border_color }}; --hr-pill-text: {{ section.settings.pill_text_color }}; --hr-pill-active-bg: {{ section.settings.pill_active_background }}; --hr-pill-active-text: {{ section.settings.pill_active_text }}; --hr-card-bg: {{ section.settings.card_background }}; --hr-card-border: {{ section.settings.card_border_color }}; --hr-icon-bg: {{ section.settings.icon_background }}; --hr-icon: {{ section.settings.icon_color }}; --hr-title: {{ section.settings.title_color }}; --hr-text: {{ section.settings.text_color }}; --hr-btn-border: {{ section.settings.card_button_border }}; --hr-btn-text: {{ section.settings.card_button_text }}; --hr-signup-bg: {{ section.settings.signup_background }}; --hr-signup-heading: {{ section.settings.signup_heading_color }}; --hr-signup-text: {{ section.settings.signup_text_color }}; --hr-label: {{ section.settings.field_label_color }}; --hr-input-bg: {{ section.settings.input_background }}; --hr-input-border: {{ section.settings.input_border_color }}; --hr-input-text: {{ section.settings.input_text_color }}; --hr-consent-bg: {{ section.settings.consent_background }}; --hr-consent-border: {{ section.settings.consent_border_color }}; --hr-consent-border-off: {{ section.settings.consent_border_off_color }}; --hr-consent-text: {{ section.settings.consent_text_color }}; --hr-check: {{ section.settings.checkbox_color }}; --hr-focus: {{ section.settings.checkbox_color }}; --hr-submit-bg: {{ section.settings.submit_background }}; --hr-submit-text: {{ section.settings.submit_text_color }}; --hr-radius: {{ section.settings.card_radius }}px;"
+>
+  <div class="hcpres__inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="hcpres__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="hcpres__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.body != blank -%}
+      <div class="hcpres__body">{{ section.settings.body }}</div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      {%- assign cat_string = '' -%}
+      {%- for block in section.blocks -%}
+        {%- if block.settings.category != blank -%}
+          {%- assign cat_string = cat_string | append: block.settings.category | append: '||' -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- assign cat_list = cat_string | split: '||' | uniq -%}
+
+      <div class="hcpres__filters" data-hcpres-filters>
+        <button type="button" class="hcpres__filter is-active" data-hcpres-filter="all">{{ section.settings.all_label }}</button>
+        {%- for cat in cat_list -%}
+          <button type="button" class="hcpres__filter" data-hcpres-filter="{{ cat | handle }}">{{ cat }}</button>
+        {%- endfor -%}
+      </div>
+
+      <div class="hcpres__grid" data-hcpres-track>
+        {%- for block in section.blocks -%}
+          <div class="hcpres__card" data-hcpres-cat="{{ block.settings.category | handle }}" {{ block.shopify_attributes }}>
+            <span class="hcpres__card-icon">
+              {%- if block.settings.icon != blank -%}
+                <img src="{{ block.settings.icon | image_url: width: 96 }}" width="24" height="24" loading="lazy" alt="">
+              {%- else -%}
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3v5h5M9 13h6M9 17h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              {%- endif -%}
+            </span>
+
+            {%- if block.settings.title != blank -%}
+              <p class="hcpres__card-title">{{ block.settings.title }}</p>
+            {%- endif -%}
+
+            {%- if block.settings.text != blank -%}
+              <div class="hcpres__card-text">{{ block.settings.text }}</div>
+            {%- endif -%}
+
+            {%- if block.settings.button_label != blank -%}
+              <a class="hcpres__card-btn" href="{{ block.settings.button_url | default: '#' }}"><p class="hcpres__card-btn-text">{{ block.settings.button_label }}</p></a>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.show_signup -%}
+      <div class="hcpres__signup">
+        <div class="hcpres__signup-copy">
+          {%- if section.settings.signup_heading != blank -%}
+            <h3 class="hcpres__signup-heading">{{ section.settings.signup_heading }}</h3>
+          {%- endif -%}
+          {%- if section.settings.signup_text != blank -%}
+            <div class="hcpres__signup-text">{{ section.settings.signup_text }}</div>
+          {%- endif -%}
+        </div>
+
+        <div class="hcpres__form">
+          {% form 'customer' %}
+            {% if form.posted_successfully? %}
+              <p class="hcpres__success">{{ section.settings.success_message }}</p>
+            {% else %}
+              <div class="hcpres__fields">
+                <div class="hcpres__field">
+                  <label class="hcpres__label" for="hcpres-email-{{ section.id }}">{{ section.settings.email_label }}</label>
+                  <input
+                    class="hcpres__input"
+                    id="hcpres-email-{{ section.id }}"
+                    type="email"
+                    name="contact[email]"
+                    placeholder="{{ section.settings.email_placeholder }}"
+                    required>
+                </div>
+                <div class="hcpres__field">
+                  <label class="hcpres__label" for="hcpres-org-{{ section.id }}">{{ section.settings.org_label }}</label>
+                  <input
+                    class="hcpres__input"
+                    id="hcpres-org-{{ section.id }}"
+                    type="text"
+                    name="contact[note]"
+                    placeholder="{{ section.settings.org_placeholder }}">
+                </div>
+              </div>
+
+              <div class="hcpres__consent">
+                <input
+                  id="hcpres-consent-{{ section.id }}"
+                  type="checkbox"
+                  name="contact[accepts_marketing]"
+                  value="true"
+                  checked>
+                <label for="hcpres-consent-{{ section.id }}">{{ section.settings.consent_label }}</label>
+              </div>
+
+              <div class="hcpres__errors">{{ form.errors | default_errors }}</div>
+
+              <button class="hcpres__submit" type="submit">{{ section.settings.submit_label }}</button>
+            {% endif %}
+          {% endform %}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function () {
+    function initHcpres() {
+      var sections = document.querySelectorAll('.hcpres');
+      sections.forEach(function (section) {
+        if (section.dataset.hrInit === '1') return;
+        section.dataset.hrInit = '1';
+
+        var buttons = section.querySelectorAll('[data-hcpres-filter]');
+        var cards = section.querySelectorAll('[data-hcpres-cat]');
+        var track = section.querySelector('[data-hcpres-track]');
+        var strip = section.querySelector('[data-hcpres-filters]');
+
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var value = btn.getAttribute('data-hcpres-filter');
+            buttons.forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+            cards.forEach(function (card) {
+              if (value === 'all' || card.getAttribute('data-hcpres-cat') === value) {
+                card.classList.remove('is-hidden');
+              } else {
+                card.classList.add('is-hidden');
+              }
+            });
+            if (track) track.scrollTo({ left: 0, behavior: 'smooth' });
+            if (strip) {
+              var target = btn.offsetLeft - (strip.clientWidth / 2) + (btn.offsetWidth / 2);
+              strip.scrollTo({ left: target, behavior: 'smooth' });
+            }
+          });
+        });
+
+        var rows = section.querySelectorAll('[data-hcpres-track], [data-hcpres-filters]');
+        rows.forEach(function (row) {
+          var down = false, startX = 0, startScroll = 0, moved = false;
+
+          row.addEventListener('pointerdown', function (e) {
+            if (e.pointerType === 'touch') return;
+            down = true; moved = false;
+            startX = e.clientX;
+            startScroll = row.scrollLeft;
+            row.style.cursor = 'grabbing';
+          });
+
+          row.addEventListener('pointermove', function (e) {
+            if (!down) return;
+            var dx = e.clientX - startX;
+            if (Math.abs(dx) > 6) moved = true;
+            row.scrollLeft = startScroll - dx;
+            e.preventDefault();
+          });
+
+          function endDrag() {
+            if (!down) return;
+            down = false;
+            row.style.cursor = '';
+          }
+
+          row.addEventListener('pointerup', endDrag);
+          row.addEventListener('pointerleave', endDrag);
+          row.addEventListener('pointercancel', endDrag);
+          row.addEventListener('dragstart', function (e) { e.preventDefault(); });
+          row.addEventListener('click', function (e) {
+            if (moved) { e.preventDefault(); e.stopPropagation(); }
+          }, true);
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initHcpres);
+    } else {
+      initHcpres();
+    }
+    document.addEventListener('shopify:section:load', initHcpres);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Resources",
+  "class": "custom-hcpres",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Resources" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Resources for healthcare professionals" },
+    { "type": "richtext", "id": "body", "label": "Body text", "default": "<p>Download practical product information for your team, service or organisation.</p>" },
+    { "type": "text", "id": "all_label", "label": "All filter label", "default": "All resources" },
+    { "type": "range", "id": "columns", "label": "Columns per row", "min": 2, "max": 5, "step": 1, "default": 3 },
+    { "type": "range", "id": "card_radius", "label": "Corner radius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 14 },
+    { "type": "checkbox", "id": "show_signup", "label": "Show signup panel", "default": true },
+    { "type": "text", "id": "signup_heading", "label": "Signup heading", "default": "Receive updated healthcare resources" },
+    { "type": "richtext", "id": "signup_text", "label": "Signup text", "default": "<p>We will send product and resource updates for healthcare professionals. You can unsubscribe at any time.</p>" },
+    { "type": "text", "id": "email_label", "label": "Email field label", "default": "Work email" },
+    { "type": "text", "id": "org_label", "label": "Organisation field label", "default": "Organisation" },
+    { "type": "text", "id": "email_placeholder", "label": "Email placeholder", "default": "your@email.com" },
+    { "type": "text", "id": "org_placeholder", "label": "Organisation placeholder", "default": "Your organisation" },
+    { "type": "text", "id": "consent_label", "label": "Consent text", "default": "I agree to receive professional product and resource updates." },
+    { "type": "text", "id": "submit_label", "label": "Submit label", "default": "Sign up for updates" },
+    { "type": "text", "id": "success_message", "label": "Success message", "default": "Thank you for signing up." },
+    { "type": "color", "id": "background_color", "label": "Section background", "default": "#ffffff" },
+    { "type": "color", "id": "eyebrow_color", "label": "Eyebrow", "default": "#a9762f" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#1a1a1a" },
+    { "type": "color", "id": "body_color", "label": "Body text", "default": "#4a4540" },
+    { "type": "color", "id": "pill_border_color", "label": "Filter border", "default": "#e2c48d" },
+    { "type": "color", "id": "pill_text_color", "label": "Filter text", "default": "#4a4540" },
+    { "type": "color", "id": "pill_active_background", "label": "Filter active background", "default": "#efc478" },
+    { "type": "color", "id": "pill_active_text", "label": "Filter active text", "default": "#1a1a1a" },
+    { "type": "color", "id": "card_background", "label": "Card background", "default": "#ffffff" },
+    { "type": "color", "id": "card_border_color", "label": "Card border", "default": "#f0e2c8" },
+    { "type": "color", "id": "icon_background", "label": "Icon background", "default": "#faeedb" },
+    { "type": "color", "id": "icon_color", "label": "Icon", "default": "#a9762f" },
+    { "type": "color", "id": "title_color", "label": "Card title", "default": "#1a1a1a" },
+    { "type": "color", "id": "text_color", "label": "Card text", "default": "#4a4540" },
+    { "type": "color", "id": "card_button_border", "label": "Card button border", "default": "#b68d40" },
+    { "type": "color", "id": "card_button_text", "label": "Card button text", "default": "#1a1a1a" },
+    { "type": "color", "id": "signup_background", "label": "Signup background", "default": "#cf7f4a" },
+    { "type": "color", "id": "signup_heading_color", "label": "Signup heading", "default": "#1a1a1a" },
+    { "type": "color", "id": "signup_text_color", "label": "Signup text", "default": "#3a2a1c" },
+    { "type": "color", "id": "field_label_color", "label": "Field labels", "default": "#ffffff" },
+    { "type": "color", "id": "input_background", "label": "Input background", "default": "#ffffff" },
+    { "type": "color", "id": "input_border_color", "label": "Input border", "default": "#ffffff" },
+    { "type": "color", "id": "input_text_color", "label": "Input text", "default": "#1a1a1a" },
+    { "type": "color", "id": "consent_background", "label": "Consent row background", "default": "#fbe6cd" },
+    { "type": "color", "id": "consent_border_color", "label": "Consent row border", "default": "#f6cf8d" },
+    { "type": "color", "id": "consent_border_off_color", "label": "Consent row border (unchecked)", "default": "#f0d9b8" },
+    { "type": "color", "id": "consent_text_color", "label": "Consent text", "default": "#3a2a1c" },
+    { "type": "color", "id": "checkbox_color", "label": "Checkbox", "default": "#8a4f22" },
+    { "type": "color", "id": "submit_background", "label": "Submit background", "default": "#f6cf8d" },
+    { "type": "color", "id": "submit_text_color", "label": "Submit text", "default": "#1a1a1a" }
+  ],
+  "blocks": [
+    {
+      "type": "resource",
+      "name": "Resource",
+      "settings": [
+        { "type": "image_picker", "id": "icon", "label": "Icon" },
+        { "type": "text", "id": "category", "label": "Category", "default": "Product information" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Product Specification" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Full product specification for procurement, catering and clinical review.</p>" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Download PDF" },
+        { "type": "url", "id": "button_url", "label": "Button link" }
+      ]
+    }
+  ],
+  "max_blocks": 24,
+  "presets": [
+    {
+      "name": "Resources",
+      "blocks": [
+        { "type": "resource", "settings": { "category": "Product information", "title": "Product Specification", "text": "<p>Full product specification for procurement, catering and clinical review.</p>" } },
+        { "type": "resource", "settings": { "category": "Nutrition", "title": "Nutritional Information", "text": "<p>Energy, macronutrient and micronutrient information per 100ml serving.</p>" } },
+        { "type": "resource", "settings": { "category": "Nutrition", "title": "Ingredients and Allergens", "text": "<p>Ingredient declarations and allergen information by flavour.</p>" } },
+        { "type": "resource", "settings": { "category": "Product information", "title": "Product Guide", "text": "<p>Serving, storage and handling guidance for care and catering teams.</p>" } },
+        { "type": "resource", "settings": { "category": "Wholesale", "title": "Wholesale Guide", "text": "<p>Formats, ordering and delivery information for healthcare organisations.</p>" } },
+        { "type": "resource", "settings": { "category": "Clinical", "title": "Clinical Information", "text": "<p>Product rationale and supporting information for clinical teams.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

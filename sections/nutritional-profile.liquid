@@ -1,0 +1,1009 @@
+<style>
+  .nprofile {
+    background: var(--np-bg, #fdf1ea);
+    overflow-x: hidden;
+  }
+
+  .nprofile__inner {
+    max-width: 1700px;
+    margin-inline: auto;
+    padding-inline: 60px;
+    padding-block: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .nprofile__eyebrow {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--np-eyebrow, #a9762f);
+  }
+
+  .nprofile__heading {
+    margin: 0;
+    font-size: 38px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+    color: var(--np-heading, #1a1a1a);
+  }
+
+  .nprofile__body,
+  .nprofile__body p {
+    margin: 0;
+    max-width: 82ch;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--np-body, #4a4540);
+  }
+
+  .nprofile__card {
+    width: 100%;
+    margin-top: 20px;
+    border: 1px solid var(--np-card-border, #f0e2c8);
+    border-radius: var(--np-radius, 18px);
+    background: var(--np-card-bg, #ffffff);
+    overflow: hidden;
+  }
+
+  .nprofile__tabs {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    padding-inline: 10px;
+    border-bottom: 1px solid var(--np-card-border, #f0e2c8);
+    overflow-x: auto;
+    scrollbar-width: none;
+    cursor: grab;
+    touch-action: pan-x;
+  }
+
+  .nprofile__tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nprofile__tab {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 12px 24px;
+    border: 0;
+    border-inline-start: 1px solid var(--np-card-border, #f0e2c8);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    color: var(--np-tab-text, #4a4540);
+    transition: color 0.15s ease;
+  }
+
+  .nprofile__tab:first-child {
+    border-inline-start: 0;
+  }
+
+  .nprofile__tab-thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 64px;
+    height: 64px;
+    border-radius: 10px;
+    background: transparent !important;
+    overflow: hidden;
+  }
+
+  .nprofile__tab-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .nprofile__tab-name {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: inherit;
+  }
+
+  .nprofile__tab.is-active {
+    color: var(--np-tab-active, #1a1a1a);
+    border-bottom-color: var(--np-tab-underline, #a9762f);
+  }
+
+  .nprofile__panel {
+    display: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+    align-items: stretch;
+  }
+
+  .nprofile__panel.is-active {
+    display: grid;
+  }
+
+  .nprofile__detail {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 34px 38px;
+    min-width: 0;
+  }
+
+  .nprofile__panel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .nprofile__flavour {
+    margin: 0 0 12px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    text-align: left;
+    color: var(--np-flavour, #a9762f);
+  }
+
+  .nprofile__flavour-desc,
+  .nprofile__flavour-desc p {
+    margin: 0;
+    max-width: 70ch;
+    font-size: 17px;
+    line-height: 1.6;
+    text-align: left;
+    color: var(--np-body, #4a4540);
+  }
+
+  .nprofile__flavour-thumb {
+    display: none;
+    flex: 0 0 auto;
+    width: 78px;
+    height: 78px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: transparent;
+  }
+
+  .nprofile__data {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+    align-items: stretch;
+    gap: 34px;
+    padding-top: 22px;
+    border-top: 1px solid var(--np-card-border, #f0e2c8);
+  }
+
+  .nprofile__divider {
+    width: 1px;
+    height: 100%;
+    align-self: stretch;
+    background: var(--np-card-border, #f0e2c8);
+  }
+
+  .nprofile__col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .nprofile__col-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .nprofile__col-label {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    text-align: left;
+    color: var(--np-label, #a9762f);
+  }
+
+  .nprofile__col-per {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--np-per, #6b5a44);
+    white-space: nowrap;
+  }
+
+  .nprofile__nutri {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nprofile__nutri-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 12px;
+    font-size: 13px;
+    text-align: left;
+    line-height: 1.4;
+    color: var(--np-body, #4a4540);
+  }
+
+  .nprofile__nutri-row:nth-child(odd) {
+    background: var(--np-row-shade, #faefe1);
+    border-radius: 8px;
+  }
+
+  .nprofile,
+  .nprofile__detail,
+  .nprofile__detail *,
+  .nprofile__flavour,
+  .nprofile__col-label,
+  .nprofile__col-per,
+  .nprofile__nutri-row,
+  .nprofile__nutri-name,
+  .nprofile__nutri-value,
+  .nprofile__active-row,
+  .nprofile__active-name,
+  .nprofile__active-pill,
+  .nprofile__active-notes,
+  .nprofile__active-notes p,
+  .nprofile__meta-text,
+  .nprofile__meta-text * {
+    font-family: var(--np-font) !important;
+  }
+
+  .nprofile__nutri-value {
+    font-size: 13px !important;
+    font-weight: 700;
+    color: var(--np-heading, #1a1a1a);
+    white-space: nowrap;
+  }
+
+  .nprofile__active {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nprofile__active-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 3px 0;
+    font-size: 13px;
+    text-align: left;
+    line-height: 1.4;
+    color: var(--np-body, #4a4540);
+  }
+
+  .nprofile__nutri-name {
+    font-size: 13px !important;
+  }
+
+  .nprofile__active-name {
+    font-size: 13px !important;
+    font-weight: 700;
+    color: var(--np-heading, #1a1a1a);
+  }
+
+  .nprofile__active-pill {
+    flex: 0 0 auto;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: var(--np-pill-bg, #f6e3c6);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--np-pill-text, #5f4a2c);
+    white-space: nowrap;
+  }
+
+  .nprofile__active-notes {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    text-align: left;
+  }
+
+  .nprofile__active-notes p {
+    margin: 0;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: left;
+    color: var(--np-note, #6b5a44);
+  }
+
+  .nprofile__active-notes p:first-child {
+    font-weight: 700;
+    color: var(--np-heading, #1a1a1a);
+  }
+
+  .nprofile__meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+    align-items: stretch;
+    gap: 34px;
+    padding-top: 18px;
+    border-top: 1px solid var(--np-card-border, #f0e2c8);
+  }
+
+  .nprofile__meta-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .nprofile__meta-text,
+  .nprofile__meta-text p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+    color: var(--np-body, #4a4540);
+  }
+
+  .nprofile__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 34px;
+    background: #f8e2c6;
+  }
+
+  .nprofile__media-img {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .nprofile__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    margin-top: 20px;
+    text-align: left;
+  }
+
+  .nprofile__disclaimer {
+    margin: 0;
+    max-width: 70ch;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--np-note, #6b5a44);
+  }
+
+  .nprofile__download {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    color: var(--np-download, #a9762f);
+    white-space: nowrap;
+  }
+
+  .nprofile__download svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .nprofile__download:hover {
+    opacity: 0.85;
+  }
+
+  @media screen and (max-width: 1700px) {
+    .nprofile__inner {
+      padding-inline: 48px;
+      padding-block: 64px;
+    }
+
+    .nprofile__heading {
+      font-size: 35px;
+    }
+  }
+
+  @media screen and (max-width: 1400px) {
+    .nprofile__inner {
+      padding-block: 56px;
+    }
+
+    .nprofile__heading {
+      font-size: 31px;
+    }
+
+    .nprofile__body,
+    .nprofile__body p {
+      font-size: 15px;
+    }
+
+    .nprofile__detail {
+      padding: 30px 32px;
+      gap: 20px;
+    }
+
+    .nprofile__data {
+      gap: 32px;
+    }
+
+    .nprofile__flavour {
+      font-size: 26px;
+    }
+  }
+
+  @media screen and (max-width: 1350px) {
+    .nprofile__inner {
+      padding-inline: 36px;
+    }
+
+    .nprofile__heading {
+      font-size: 28px;
+    }
+
+    .nprofile__body,
+    .nprofile__body p {
+      font-size: 14px;
+      max-width: 100%;
+    }
+
+    .nprofile__tab {
+      padding: 16px 18px;
+      gap: 10px;
+    }
+
+    .nprofile__tab-thumb {
+      width: 42px;
+      height: 42px;
+    }
+
+    .nprofile__tab-name {
+      font-size: 15px;
+    }
+
+    .nprofile__nutri-row,
+    .nprofile__active-row {
+      font-size: 14px;
+    }
+  }
+
+  @media screen and (max-width: 1110px) {
+    .nprofile__inner {
+      padding-block: 72px;
+    }
+
+    .nprofile__heading {
+      font-size: 30px;
+    }
+
+    .nprofile__body,
+    .nprofile__body p {
+      font-size: 16px;
+    }
+
+    .nprofile__panel.is-active {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .nprofile__media {
+      order: -1;
+      padding: 24px 28px 0;
+      background: transparent !important;
+    }
+
+    .nprofile__media-img {
+      max-width: 280px;
+    }
+
+    .nprofile__detail {
+      padding-top: 12px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .nprofile__inner {
+      padding-inline: 0;
+      padding-block: 52px;
+      gap: 16px;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .nprofile__eyebrow,
+    .nprofile__heading,
+    .nprofile__body,
+    .nprofile__footer {
+      padding-inline: 24px;
+    }
+
+    .nprofile__eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+    }
+
+    .nprofile__heading {
+      font-size: 28px;
+    }
+
+    .nprofile__body,
+    .nprofile__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .nprofile__card {
+      margin-top: 16px;
+      margin-inline: 24px;
+      width: auto;
+      max-width: calc(100% - 48px);
+      align-self: stretch;
+      border-radius: 14px;
+    }
+
+    .nprofile__tabs {
+      padding-inline: 0;
+      justify-content: flex-start;
+    }
+
+    .nprofile__tabs > :first-child {
+      margin-inline-start: auto;
+    }
+
+    .nprofile__tabs > :last-child {
+      margin-inline-end: auto;
+    }
+
+    .nprofile__tab {
+      flex: 0 0 auto;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 14px 12px;
+      text-align: center;
+      border-inline-start: 0;
+    }
+
+    .nprofile__tab-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+    }
+
+    .nprofile__tab-name {
+      font-size: 12px;
+    }
+
+    .nprofile__detail {
+      padding: 24px 22px;
+      gap: 20px;
+    }
+
+    .nprofile__media {
+      display: none;
+    }
+
+    .nprofile__flavour-thumb {
+      display: block;
+    }
+
+    .nprofile__panel-head {
+      flex-direction: row-reverse;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nprofile__flavour-thumb {
+      width: 120px;
+      height: 120px;
+      border-radius: 0;
+      background: transparent !important;
+      object-fit: contain;
+    }
+
+    .nprofile__flavour {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .nprofile__flavour-desc,
+    .nprofile__flavour-desc p {
+      font-size: 15px;
+    }
+
+    .nprofile__data {
+      gap: 26px;
+    }
+
+    .nprofile__nutri-row,
+    .nprofile__active-row {
+      font-size: 14px;
+    }
+
+    .nprofile__footer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      margin-top: 18px;
+    }
+  }
+
+  @media screen and (max-width: 650px) {
+    .nprofile__heading {
+      font-size: 28px;
+    }
+
+    .nprofile__data,
+    .nprofile__meta {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .nprofile__divider {
+      display: none;
+    }
+  }
+
+  @media screen and (max-width: 450px) {
+    .nprofile__inner {
+      padding-block: 36px;
+    }
+
+    .nprofile__eyebrow,
+    .nprofile__heading,
+    .nprofile__body,
+    .nprofile__footer {
+      padding-inline: 18px;
+    }
+
+    .nprofile__card {
+      margin-inline: 18px;
+      max-width: calc(100% - 36px);
+    }
+
+    .nprofile__eyebrow {
+      font-size: 11px;
+    }
+
+    .nprofile__heading {
+      font-size: 28px;
+    }
+
+    .nprofile__body,
+    .nprofile__body p {
+      font-size: 18px !important;
+      line-height: 1.6;
+    }
+
+    .nprofile__detail {
+      padding: 20px 16px;
+    }
+
+    .nprofile__flavour-thumb {
+      width: 104px;
+      height: 104px;
+      border-radius: 0;
+      background: transparent;
+      object-fit: contain;
+    }
+  }
+</style>
+
+<section
+  class="nprofile"
+  style="--np-font: quasimoda, sans-serif; --np-bg: {{ section.settings.background_color }}; --np-eyebrow: {{ section.settings.eyebrow_color }}; --np-heading: {{ section.settings.heading_color }}; --np-body: {{ section.settings.body_color }}; --np-card-bg: {{ section.settings.card_background }}; --np-card-border: {{ section.settings.card_border_color }}; --np-tab-text: {{ section.settings.tab_text_color }}; --np-tab-active: {{ section.settings.tab_active_color }}; --np-tab-underline: {{ section.settings.tab_underline_color }}; --np-flavour: {{ section.settings.flavour_color }}; --np-label: {{ section.settings.label_color }}; --np-per: {{ section.settings.per_color }}; --np-row-shade: {{ section.settings.row_shade_color }}; --np-pill-bg: {{ section.settings.pill_background }}; --np-pill-text: {{ section.settings.pill_text_color }}; --np-note: {{ section.settings.note_color }};  --np-download: {{ section.settings.download_color }}; --np-radius: {{ section.settings.card_radius }}px;"
+>
+  <div class="nprofile__inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="nprofile__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="nprofile__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.body != blank -%}
+      <div class="nprofile__body">{{ section.settings.body }}</div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="nprofile__card" data-nprofile>
+        <div class="nprofile__tabs" data-nprofile-tabs>
+          {%- for block in section.blocks -%}
+            <button
+              type="button"
+              class="nprofile__tab{% if forloop.first %} is-active{% endif %}"
+              data-nprofile-tab="{{ forloop.index0 }}"
+              {{ block.shopify_attributes }}
+            >
+              <span class="nprofile__tab-thumb">
+                {%- if block.settings.image != blank -%}
+                  <img src="{{ block.settings.image | image_url: width: 120 }}" width="46" height="46" loading="lazy" alt="{{ block.settings.name | escape }}">
+                {%- endif -%}
+              </span>
+              <span class="nprofile__tab-name">{{ block.settings.name }}</span>
+            </button>
+          {%- endfor -%}
+        </div>
+
+        {%- for block in section.blocks -%}
+          <div
+            class="nprofile__panel{% if forloop.first %} is-active{% endif %}"
+            data-nprofile-panel="{{ forloop.index0 }}"
+          >
+            <div class="nprofile__detail">
+              <div class="nprofile__panel-head">
+                {%- if block.settings.image != blank -%}
+                  <img class="nprofile__flavour-thumb" src="{{ block.settings.image | image_url: width: 240 }}" width="78" height="78" loading="lazy" alt="{{ block.settings.name | escape }}">
+                {%- endif -%}
+                <div class="nprofile__panel-head-text">
+                  {%- if block.settings.name != blank -%}
+                    <h3 class="nprofile__flavour">{{ block.settings.name }}</h3>
+                  {%- endif -%}
+                  {%- if block.settings.description != blank -%}
+                    <div class="nprofile__flavour-desc">{{ block.settings.description }}</div>
+                  {%- endif -%}
+                </div>
+              </div>
+
+              <div class="nprofile__data">
+                <div class="nprofile__col">
+                  <div class="nprofile__col-head">
+                    <span class="nprofile__col-label">{{ section.settings.values_label }}</span>
+                    {%- if block.settings.per_label != blank -%}
+                      <span class="nprofile__col-per">{{ block.settings.per_label }}</span>
+                    {%- endif -%}
+                  </div>
+                  <div class="nprofile__nutri">
+                    {%- assign nutri_lines = block.settings.nutrition | newline_to_br | split: '<br />' -%}
+                    {%- for line in nutri_lines -%}
+                      {%- assign clean = line | strip -%}
+                      {%- if clean != blank -%}
+                        {%- assign parts = clean | split: '|' -%}
+                        <div class="nprofile__nutri-row">
+                          <span class="nprofile__nutri-name">{{ parts[0] | strip }}</span>
+                          <span class="nprofile__nutri-value">{{ parts[1] | strip }}</span>
+                        </div>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                </div>
+
+                <div class="nprofile__divider"></div>
+
+                <div class="nprofile__col">
+                  <span class="nprofile__col-label">{{ section.settings.active_label }}</span>
+                  <div class="nprofile__active">
+                    {%- assign active_lines = block.settings.active | newline_to_br | split: '<br />' -%}
+                    {%- for line in active_lines -%}
+                      {%- assign clean = line | strip -%}
+                      {%- if clean != blank -%}
+                        {%- assign parts = clean | split: '|' -%}
+                        <div class="nprofile__active-row">
+                          <span class="nprofile__active-name">{{ parts[0] | strip }}</span>
+                          <span class="nprofile__active-pill">{{ parts[1] | strip }}</span>
+                        </div>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                  {%- if block.settings.active_note != blank or block.settings.nrv_note != blank -%}
+                    <div class="nprofile__active-notes">
+                      {%- if block.settings.active_note != blank -%}
+                        <p>{{ block.settings.active_note }}</p>
+                      {%- endif -%}
+                      {%- if block.settings.nrv_note != blank -%}
+                        <p>{{ block.settings.nrv_note }}</p>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+
+              {%- if block.settings.ingredients != blank or block.settings.allergens != blank -%}
+                <div class="nprofile__meta">
+                  {%- if block.settings.ingredients != blank -%}
+                    <div class="nprofile__meta-block">
+                      <span class="nprofile__col-label">{{ section.settings.ingredients_label }}</span>
+                      <div class="nprofile__meta-text">{{ block.settings.ingredients }}</div>
+                    </div>
+                  {%- endif -%}
+                  <div class="nprofile__divider"></div>
+                  {%- if block.settings.allergens != blank -%}
+                    <div class="nprofile__meta-block">
+                      <span class="nprofile__col-label">{{ section.settings.allergens_label }}</span>
+                      <div class="nprofile__meta-text">{{ block.settings.allergens }}</div>
+                    </div>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+
+            <div class="nprofile__media" style="background: {{ block.settings.media_background | default: '#f8e2c6' }};">
+              {%- if block.settings.image != blank -%}
+                <img class="nprofile__media-img" src="{{ block.settings.image | image_url: width: 840 }}" width="420" height="420" loading="lazy" alt="{{ block.settings.name | escape }}">
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.disclaimer != blank or section.settings.download_label != blank -%}
+      <div class="nprofile__footer">
+        {%- if section.settings.disclaimer != blank -%}
+          <p class="nprofile__disclaimer">{{ section.settings.disclaimer }}</p>
+        {%- endif -%}
+        {%- if section.settings.download_label != blank -%}
+          <a class="nprofile__download" href="{{ section.settings.download_url | default: '#' }}">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {{ section.settings.download_label }}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  (function () {
+    function initNprofile() {
+    var cards = document.querySelectorAll('[data-nprofile]');
+    cards.forEach(function (card) {
+      if (card.dataset.npInit === '1') return;
+      card.dataset.npInit = '1';
+      var tabs = card.querySelectorAll('[data-nprofile-tab]');
+      var panels = card.querySelectorAll('[data-nprofile-panel]');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          if (card.dataset.dragged === '1') { card.dataset.dragged = '0'; return; }
+          var index = tab.getAttribute('data-nprofile-tab');
+          tabs.forEach(function (t) { t.classList.remove('is-active'); });
+          panels.forEach(function (p) { p.classList.remove('is-active'); });
+          tab.classList.add('is-active');
+          var panel = card.querySelector('[data-nprofile-panel="' + index + '"]');
+          if (panel) panel.classList.add('is-active');
+          var target = tab.offsetLeft - (strip.clientWidth / 2) + (tab.offsetWidth / 2);
+          strip.scrollTo({ left: target, behavior: 'smooth' });
+        });
+      });
+
+      var strip = card.querySelector('[data-nprofile-tabs]');
+      if (!strip) return;
+      var down = false, startX = 0, startScroll = 0, moved = false;
+
+      strip.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'touch') return;
+        down = true; moved = false;
+        card.dataset.dragged = '0';
+        startX = e.clientX;
+        startScroll = strip.scrollLeft;
+        strip.style.cursor = 'grabbing';
+      });
+
+      strip.addEventListener('pointermove', function (e) {
+        if (!down) return;
+        var dx = e.clientX - startX;
+        if (Math.abs(dx) > 6) { moved = true; card.dataset.dragged = '1'; }
+        strip.scrollLeft = startScroll - dx;
+        e.preventDefault();
+      });
+
+      function endDrag() {
+        if (!down) return;
+        down = false;
+        strip.style.cursor = '';
+        setTimeout(function () { card.dataset.dragged = '0'; }, 0);
+      }
+
+      strip.addEventListener('pointerup', endDrag);
+      strip.addEventListener('pointerleave', endDrag);
+      strip.addEventListener('pointercancel', endDrag);
+      strip.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initNprofile);
+    } else {
+      initNprofile();
+    }
+    document.addEventListener('shopify:section:load', initNprofile);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Nutritional profile",
+  "class": "custom-nprofile",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Nutritional profile" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Complete nutrition in every 100ml pot" },
+    { "type": "richtext", "id": "body", "label": "Body text", "default": "<p>Nutri-Ice is fortified with our proprietary DJK+™ blend of seven essential vitamins and minerals</p>" },
+    { "type": "text", "id": "values_label", "label": "Nutritional values label", "default": "Typical nutritional values" },
+    { "type": "text", "id": "active_label", "label": "Active ingredients label", "default": "Active ingredients (DJK+™ blend)" },
+    { "type": "text", "id": "ingredients_label", "label": "Ingredients label", "default": "Ingredients" },
+    { "type": "text", "id": "allergens_label", "label": "Allergens label", "default": "Allergens" },
+    { "type": "text", "id": "disclaimer", "label": "Disclaimer", "default": "Nutritional values may vary slightly between flavours. Always refer to the product packaging for full information." },
+    { "type": "text", "id": "download_label", "label": "Download label", "default": "Download full product specification (PDF)" },
+    { "type": "url", "id": "download_url", "label": "Download link" },
+    { "type": "range", "id": "card_radius", "label": "Card corner radius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 18 },
+    { "type": "color", "id": "background_color", "label": "Section background", "default": "#fdf1ea" },
+    { "type": "color", "id": "eyebrow_color", "label": "Eyebrow", "default": "#a9762f" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#1a1a1a" },
+    { "type": "color", "id": "body_color", "label": "Body text", "default": "#4a4540" },
+    { "type": "color", "id": "card_background", "label": "Card background", "default": "#ffffff" },
+    { "type": "color", "id": "card_border_color", "label": "Card border", "default": "#f0e2c8" },
+    { "type": "color", "id": "tab_active_color", "label": "Tab active text", "default": "#1a1a1a" },
+    { "type": "color", "id": "tab_underline_color", "label": "Tab underline", "default": "#a9762f" },
+    { "type": "color", "id": "flavour_color", "label": "Flavour title", "default": "#a9762f" },
+    { "type": "color", "id": "label_color", "label": "Column labels", "default": "#a9762f" },
+    { "type": "color", "id": "per_color", "label": "Per serving text", "default": "#6b5a44" },
+    { "type": "color", "id": "row_shade_color", "label": "Table row shade", "default": "#faefe1" },
+    { "type": "color", "id": "pill_background", "label": "NRV pill background", "default": "#f6e3c6" },
+    { "type": "color", "id": "pill_text_color", "label": "NRV pill text", "default": "#5f4a2c" },
+    { "type": "color", "id": "note_color", "label": "Note text", "default": "#6b5a44" },
+    { "type": "color", "id": "download_color", "label": "Download link", "default": "#a9762f" }
+  ],
+  "blocks": [
+    {
+      "type": "flavour",
+      "name": "Flavour",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Flavour name", "default": "Cappuccino" },
+        { "type": "richtext", "id": "description", "label": "Description", "default": "<p>Fortified dairy ice cream with real coffee, developed to deliver meaningful nutrition in a small, enjoyable serving.</p>" },
+        { "type": "image_picker", "id": "image", "label": "Product image" },
+        { "type": "text", "id": "per_label", "label": "Per serving label", "default": "Per 100ml" },
+        { "type": "textarea", "id": "nutrition", "label": "Nutritional values", "default": "Energy|413 kcal/1710 kJ\nFat|34.43g\nof which saturates|21.19g\nCarbohydrates|13.15g\nof which sugars|11.54g\nFibre|0.25g\nProtein|12.38g\nSalt|0.26g" },
+        { "type": "textarea", "id": "active", "label": "Active ingredients", "default": "Vitamin B12|30% NRV\nVitamin C|47% NRV\nVitamin D|84% NRV\nVitamin B6|464% NRV\nIron|31% NRV\nZinc|45% NRV\nMagnesium|40% NRV" },
+        { "type": "text", "id": "active_note", "label": "Active note", "default": "Each nutrient provides over 30% NRV." },
+        { "type": "text", "id": "nrv_note", "label": "NRV note", "default": "%NRV = Nutrient Reference Value" },
+        { "type": "richtext", "id": "ingredients", "label": "Ingredients", "default": "<p>Double Cream (58.3%) (<strong>Milk</strong>), Whey protein (<strong>Milk</strong>), Date syrup, Evaporated <strong>milk</strong>, Coffee instant (1%), Coffee Grinds</p>" },
+        { "type": "richtext", "id": "allergens", "label": "Allergens", "default": "<p>Contains <strong>milk</strong></p>" },
+        { "type": "color", "id": "media_background", "label": "Image panel background", "default": "#f8e2c6" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Nutritional profile",
+      "blocks": [
+        { "type": "flavour", "settings": { "name": "Cappuccino" } },
+        { "type": "flavour", "settings": { "name": "Chocolate" } },
+        { "type": "flavour", "settings": { "name": "Strawberry" } },
+        { "type": "flavour", "settings": { "name": "Vanilla" } },
+        { "type": "flavour", "settings": { "name": "Banana" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

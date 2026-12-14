@@ -1,0 +1,30 @@
+{% assign s = section.settings %}
+
+<div class="science-hero__inner science-hero__inner_story science-hero__inner_{{ s.page_name }}">
+  <div class="common-wrap clear">
+    <div class="science-hero__wrapper science-hero__wrapper_{{ s.page_name }}">
+      <h2 class="science-hero__heading science-hero__heading_{{ s.page_name }}">Support</h2>
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Hero Page",
+    "tag": "section",
+    "class": "science-hero",
+    "settings": [
+      {
+        "type": "text",
+        "id": "page_name",
+        "label": "Page Name"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Hero Page"
+      }
+    ]
+  }
+{% endschema %}

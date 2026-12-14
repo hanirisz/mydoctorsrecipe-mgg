@@ -1,0 +1,67 @@
+{% assign s = section.settings %}
+
+<div class="product-faq__inner">
+  <div class="common-wrap clear">
+    <div class="product-faq__wrapper">
+      <div class="product-faq__side product-faq__side_left">
+        <div class="product-faq__heading faq-w-img">
+          <img src='https://cdn.shopify.com/s/files/1/0875/3417/4528/files/image_2_2.png?v=1743011901'>
+          {{ s.heading }}
+        </div>
+      </div>
+      <div class="product-faq__side product-faq__side_right">
+        <div class="product-faq__items">
+          {% for block in section.blocks %}
+            {% assign b = block.settings %}
+            <div class="product-faq__item">
+              <div class="product-faq__title">
+                <h4>{{ b.title }}</h4>
+              </div>
+              <div class="product-faq__content">
+                {{ b.content }}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Product FAQ",
+    "tag": "section",
+    "class": "product-faq",
+    "settings": [
+      {
+        "type": "richtext",
+        "id": "heading",
+        "label": "Heading"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "text",
+        "name": "faq",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          }, {
+            "type": "richtext",
+            "id": "content",
+            "label": "Content"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Product FAQ"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,116 @@
+{% assign s = section.settings %}
+
+{% style %}
+  .{{ s.section_name }} .wellness-scoop-inner-row-reverse {
+    flex-direction: row-reverse;
+
+  }
+
+{% endstyle %}
+
+
+<section class="wellness-scoop-wrap {{ s.section_name }}" style="background-color: {{ s.bg_color }};">
+
+  <div class="common-wrap clear">
+
+
+    <div class="wellness-scoop-inner flex-box {% if s.row_reverse %} wellness-scoop-inner-row-reverse {% endif %}">
+
+      {% assign star_image_url = 'djk1.svg' | asset_url %}
+      {% assign star_image_tag = '<img src="' | append: star_image_url | append: '" alt="">' %}
+      <div class="wellness-scoop-content wellness-scoop-content_{{ s.section_name }}">
+        {{ s.text | replace: 'djk', star_image_tag }}
+        {% if s.btn != blank %}
+          <div class="wellness-scoop-btn wellness-scoop-btn_{{ s.section_name }}">
+            <a href="{{ s.btn_url }}" class="btn">{{ s.btn }}</a>
+          </div>
+        {% endif %}
+
+        <div class="wellness-scoop-list">
+          {{ s.bottom_txt }}
+        </div>
+      </div>
+      <div class="wellness-scoop-thumb wellness-scoop-thumb_{{ s.section_name }}">
+        <figure>
+          {% render 'smart-image' with image, image: s.img, image_mob: s.img_mobi %}
+        </figure>
+
+        {% if s.txt_over_img != blank %}
+          <h5 class="wellness-scoop-thumb-text">{{ s.txt_over_img }}</h5>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{% schema %}
+  {
+    "name": "Image with Text",
+    "settings": [
+      {
+        "type": "text",
+        "id": "section_name",
+        "label": "Section Name"
+      },
+      {
+        "type": "image_picker",
+        "id": "img",
+        "label": "Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "img_mobi",
+        "label": "Mobile Image"
+      },
+      {
+        "type": "text",
+        "id": "txt_over_img",
+        "label": "Text Over Image"
+      }, {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text"
+      }, {
+        "type": "text",
+        "id": "btn",
+        "label": "Button Label",
+        "default": "our science"
+      }, {
+        "type": "url",
+        "id": "btn_url",
+        "label": "Button URL"
+      }, {
+        "type": "richtext",
+        "id": "bottom_txt",
+        "label": "Bottom Text"
+      }, {
+        "type": "color",
+        "id": "bg_color",
+        "label": "Background Color"
+      }, {
+        "type": "checkbox",
+        "id": "row_reverse",
+        "label": "Reverse For Desktop",
+        "default": false
+      }
+
+    ],
+    "presets": [
+      {
+        "name": "Image with Text"
+      }
+    ]
+  }
+{% endschema %}{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {% render 'smart-image' with image: s.img
+                , image_mob: s.img_mobi %}
+  to: "{% render 'smart-image' with image, image: s.img, image_mob: s.img_mobi %}"
+  position: 1144..1218
+{%- endcomment -%}

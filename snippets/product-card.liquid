@@ -1,0 +1,88 @@
+<a href="{{ product.url }}" class="best-sellers-item">
+  <div class="best-sellers-product">
+    {% if b.img != blank %}
+      {% render 'responsive-image' with image, image: b.img %}
+    {% else %}
+      {% render 'responsive-image' with image, image: product.featured_image %}
+    {% endif %}
+
+    {% if product.images.size > 2 %}
+      {% render 'responsive-image' with image, image: product.images[2], image_class: 'thumb-hover' %}
+    {% elsif product.images.size > 1 %}
+      {% render 'responsive-image' with image, image: product.images[1], image_class: 'thumb-hover' %}
+    {% endif %}
+  </div>
+
+  <div class="product-title">
+    <span>{{ product.title }}</span>
+    <dfn>{{ product.price | money_with_currency }}</dfn>
+
+    <div class="product-title-btn mobi">
+      {% if product.available %}
+        <button
+          type="button"
+          class="btn-black card-button"
+          aria-label="Add {{ product.title | escape }} to cart"
+        >
+          ADD TO CART
+        </button>
+
+        {% form 'product', product, class: 'card-form' %}
+          <input
+            type="hidden"
+            name="id"
+            value="{{ product.selected_or_first_available_variant.id }}"
+          >
+
+          <input
+            type="hidden"
+            name="quantity"
+            value="1"
+          >
+        {% endform %}
+      {% else %}
+        <button
+          type="button"
+          class="btn-black card-button is-sold-out"
+          disabled
+          aria-disabled="true"
+        >
+          SOLD OUT
+        </button>
+      {% endif %}
+    </div>
+  </div>
+</a>
+
+<style>
+  .card-button.is-sold-out,
+  .card-button:disabled {
+    background: #b5b5b5 !important;
+    color: #ffffff !important;
+    cursor: not-allowed !important;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+</style>{%- comment -%}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'responsive-image' with image: b.img %}"
+  to: "{% render 'responsive-image' with image, image: b.img %}"
+  position: 126..182
+- from: "{% render 'responsive-image' with image: product.featured_image %}"
+  to: "{% render 'responsive-image' with image, image: product.featured_image %}"
+  position: 204..277
+- from: "{% render 'responsive-image' with image: product.images[2], image_class:
+    'thumb-hover' %}"
+  to: "{% render 'responsive-image' with image, image: product.images[2], image_class:
+    'thumb-hover' %}"
+  position: 338..434
+- from: "{% render 'responsive-image' with image: product.images[1], image_class:
+    'thumb-hover' %}"
+  to: "{% render 'responsive-image' with image, image: product.images[1], image_class:
+    'thumb-hover' %}"
+  position: 481..577
+{%- endcomment -%}

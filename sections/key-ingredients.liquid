@@ -1,0 +1,169 @@
+<section class="key-ing-wrapper">
+  <div class="key__ingre-main ">
+    <!-- Swiper container -->
+
+<div class="key__ing-header">
+  <h3>{{ section.settings.heading }}</h3>
+</div>
+    
+    <div class="swiper-key key__ingre-content">
+      <div class="swiper-wrapper">
+        {% for block in section.blocks %}
+          <div class="swiper-slide">
+
+            <div class="swiper-key-wrapper">
+
+              <div class="swiper-key-mainflex">
+
+                <div class="swiper-first-col">
+                  <div class="swiper-key-fflex">
+                    <div class="swiper-key-ing-img">
+                      <div class="swiper-key-ing-img-inside">
+                    {% if block.settings.image != blank %}
+                      <img src="{{ block.settings.image | image_url }}" alt="{{ block.settings.name }}">
+                    {% endif %}</div>
+                    </div>
+                    <div class="swiper-key-desc">
+                    <h4>{{ block.settings.name }}</h4>
+                    <p>{{ block.settings.description }}</p>
+                    </div>
+                  </div>
+                  <div class="swiper-key-fflex">
+                    <div class="swiper-key-ing-img">
+                      <div class="swiper-key-ing-img-inside">
+                    {% if block.settings.image2 != blank %}
+                      <img src="{{ block.settings.image2 | image_url }}" alt="{{ block.settings.name }}">
+                    {% endif %}</div>
+                    </div>
+                    <div class="swiper-key-desc">
+                    <h4>{{ block.settings.name2 }}</h4>
+                    <p>{{ block.settings.description2 }}</p>
+                    </div>
+                  </div>
+                    <div class="key-full-ing">
+                      <h4>{{ block.settings.ing_text }}</h4>
+                      {{ block.settings.full_ing }}
+                    </div>
+                </div>
+
+                <div class="swiper-second-col">
+                  <div class="swiper-key-sflex">
+                    <div class="imgtable">
+                      <div class="imgtable-inside">
+                        {% if block.settings.table_image != blank %}
+                          <img src="{{ block.settings.table_image | image_url }}" alt="{{ block.settings.name }}">
+                        {% endif %}
+                      </div>
+                    </div>
+                    {% comment %}
+                    <div class="key-full-ing">
+                      <h4>{{ block.settings.ing_text }}</h4>
+                      {{ block.settings.full_ing }}
+                    </div>
+                    {% endcomment %}
+                  </div>
+                </div>
+                
+              </div>
+
+              
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Navigation buttons -->
+      <div class="swiper-button-next"><img src="{{'arrow_right.svg' | asset_url}}" alt=""></div>
+      <div class="swiper-button-prev"><img src="{{'arrow_left.svg' | asset_url}}" alt=""></div>
+
+      <!-- Pagination dots 
+      <div class="swiper-pagination"></div>-->
+    </div>
+  </div>
+</section>
+
+<style>
+section.key-ing-wrapper {
+    background: {{ section.settings.bg_color }};
+}
+</style>
+
+{% schema %}
+{
+  "name": "Ingredient Carousel",
+  "settings": [
+    {
+      "type": "text",
+      "id":"heading",
+      "label":"Heading"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label":"Background Color",
+      "default":"#f6f5f1"
+    }
+  ],
+  "tag": "section",
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Ingredient Image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Ingredient Name"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Short Description"
+        },
+        {
+          "type": "image_picker",
+          "id": "image2",
+          "label": "Ingredient Image"
+        },
+        {
+          "type": "text",
+          "id": "name2",
+          "label": "Ingredient Name"
+        },
+        {
+          "type": "richtext",
+          "id": "description2",
+          "label": "Short Description"
+        },
+        {
+          "type": "image_picker",
+          "id":"table_image",
+          "label":"Table image"
+        },
+        {
+          "type": "text",
+          "id":"ing_text",
+          "label":"Text",
+          "default":"Full Ingredients"
+        },
+        {
+          "type": "richtext",
+          "id":"full_ing",
+          "label":"Full ingredients"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ingredient Carousel"
+    }
+  ]
+}
+{% endschema %}
+

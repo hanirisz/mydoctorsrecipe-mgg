@@ -1,0 +1,90 @@
+<div class="faq__inner">
+  <div class="common-wrap clear">
+    <div class="faq__wrapper">
+      <div class="faq__side faq__side_left">
+        <div class="faq__tab-wrap">
+
+
+          {% for block in section.blocks %}
+            {% assign b = block.settings %}
+            {% if block.type == 'tab' %}
+              {% assign title = page.title | handleize %}
+              {% assign tab-name = b.tab | handleize %}
+              <a href="{{ b.url }}" class="faq__tab {% if title == tab-name %}active{% endif %}">{{ b.tab }}</a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+      <div class="faq__side faq__side_right">
+        <div class="faq__item-wrap">
+          {% for block in section.blocks %}
+            {% assign b = block.settings %}
+            {% if block.type == 'faq' %}
+
+              <div class="faq__item">
+                <div class="faq__item-title">
+                  <h4>{{ b.title }}</h4>
+                </div>
+                <div class="faq__content">
+                  {{ b.content }}
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Faq",
+    "tag": "section",
+    "class": "faq",
+    "settings": [
+
+      {
+        "type": "header",
+        "content": "FAQ section"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "tab",
+        "name": "Tab",
+        "settings": [
+          {
+            "type": "text",
+            "id": "tab",
+            "label": "Tab"
+          }, {
+            "type": "url",
+            "id": "url",
+            "label": "URL"
+          }
+        ]
+      }, {
+        "type": "faq",
+        "name": "FAQ",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          }, {
+            "type": "richtext",
+            "id": "content",
+            "label": "Content"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Faq"
+      }
+    ]
+  }
+{% endschema %}

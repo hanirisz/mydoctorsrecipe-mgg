@@ -893,7 +893,9 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    padding: 14px;
+    box-sizing: border-box;
+    object-fit: contain;
   }
 
   .byob__range-body {
@@ -1227,7 +1229,7 @@
     .byob__range { flex-direction: column; }
     .byob__range-media {
       flex: none;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 4 / 3;
       align-self: stretch;
       max-width: none;
       width: 100%;
@@ -2220,8 +2222,11 @@
             action.className = 'byob__btn byob__btn--primary';
           } else {
             var f = currentFreq();
-            main.textContent = money(chargedTotal(f.discount)) + ' per delivery';
-            sub.textContent = state.size + ' tubs, ' + f.title.toLowerCase();
+            var barCharged = chargedTotal(f.discount);
+            var barSaved = subtotal() - barCharged;
+            main.textContent = money(barCharged) + ' per delivery';
+            sub.textContent = state.size + ' tubs, ' + f.title.toLowerCase() +
+              (barSaved > 0 ? ', save ' + money(barSaved) : '');
             actionLabel.textContent = 'Add to cart';
             action.dataset.target = 'add';
             action.className = 'byob__btn byob__btn--dark';
@@ -2231,9 +2236,20 @@
         function renderSheet() {
           var ids = chosenIds();
           var total = totalTubs();
+          var sheetFreq = currentFreq();
+          var sheetPrice;
+          if (sheetFreq && state.frequency) {
+            var sheetCharged = chargedTotal(sheetFreq.discount);
+            var sheetSaved = subtotal() - sheetCharged;
+            sheetPrice = money(sheetCharged) + ' per delivery' +
+              (sheetSaved > 0 ? ', save ' + money(sheetSaved) : '');
+          } else {
+            sheetPrice = money(subtotal());
+          }
+
           el('[data-byob-sheet-sub]').textContent = state.size === null
             ? 'No size chosen'
-            : total + ' of ' + state.size + ' tubs, ' + money(subtotal());
+            : total + ' of ' + state.size + ' tubs, ' + sheetPrice;
 
           if (!ids.length) {
             el('[data-byob-sheet-body]').innerHTML = '<p class="byob__summary-empty">Nothing in your box yet.</p>';

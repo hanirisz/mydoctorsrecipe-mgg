@@ -256,7 +256,7 @@
         "promise_delivery": {
           "type": "promise",
           "settings": {
-            "text": "Delivery charges are added at checkout.",
+            "text": "Free delivery on orders over £60, otherwise delivery is added at checkout.",
             "short_label": "Mix all three ranges"
           }
         },
@@ -390,7 +390,7 @@
         "step_one_label": "Step 1",
         "size_heading": "Choose your box size",
         "size_hint": "Prices below assume delivery every 4 weeks, the schedule with the biggest saving. You can pick a different schedule in step 3.",
-        "pricing_note": "Delivery charges are added at checkout.",
+        "pricing_note": "Free delivery on orders over £60. Below that, delivery is £14.95 and is added at checkout.",
         "step_two_label": "Step 2",
         "flavour_heading": "Mix your flavours",
         "flavour_hint": "Add as many of any flavour as you like. Your choices are kept when you switch filters.",

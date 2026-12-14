@@ -133,6 +133,7 @@
                 {%- for byob_id in byob_box_ids -%}
                   {%- assign byob_qty = 0 -%}
                   {%- assign byob_total = 0 -%}
+                  {%- assign byob_rrp = 0 -%}
                   {%- assign byob_keys = '' -%}
                   {%- assign byob_schedule = '' -%}
                   {%- assign byob_size = '' -%}
@@ -143,6 +144,13 @@
                     {%- if item.properties._byob_box == byob_id -%}
                       {%- assign byob_qty = byob_qty | plus: item.quantity -%}
                       {%- assign byob_total = byob_total | plus: item.final_line_price -%}
+                      {%- if item.selling_plan_allocation.compare_at_price != blank -%}
+                        {%- assign byob_unit_rrp = item.selling_plan_allocation.compare_at_price -%}
+                      {%- else -%}
+                        {%- assign byob_unit_rrp = item.variant.price -%}
+                      {%- endif -%}
+                      {%- assign byob_line_rrp = byob_unit_rrp | times: item.quantity -%}
+                      {%- assign byob_rrp = byob_rrp | plus: byob_line_rrp -%}
                       {%- assign byob_keys = byob_keys | append: item.key | append: ',' -%}
                       {%- if item.properties._byob_schedule != blank -%}
                         {%- assign byob_schedule = item.properties._byob_schedule -%}
@@ -155,6 +163,8 @@
                       {%- endif -%}
                     {%- endif -%}
                   {%- endfor -%}
+
+                  {%- assign byob_saving = byob_rrp | minus: byob_total -%}
 
                   {%- if byob_qty > 0 -%}
                     <div class="cart__item byob-box">
@@ -170,9 +180,15 @@
                             <div class="cart__item-variant">
                               {{ byob_qty }} tubs{% if byob_schedule != blank %}, {{ byob_schedule | downcase }}{% endif %}
                             </div>
+                            {%- if byob_saving > 0 -%}
+                              <div class="byob-box__save">You save {{ byob_saving | money }} on this delivery</div>
+                            {%- endif -%}
                           </div>
                           <div class="cart__item-info-right">
                             <div class="cart__item-price">{{ byob_total | money }}</div>
+                            {%- if byob_saving > 0 -%}
+                              <div class="byob-box__was">{{ byob_rrp | money }}</div>
+                            {%- endif -%}
                           </div>
                         </div>
 
@@ -344,6 +360,22 @@
     height: 100%;
     object-fit: cover;
     display: block;
+  }
+
+  .byob-box .byob-box__was {
+    margin-top: 2px;
+    font-size: 13px;
+    color: #6b6a70;
+    text-decoration: line-through;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .byob-box .byob-box__save {
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #17161a;
   }
 
   .byob-box__details {

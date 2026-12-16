@@ -15,7 +15,7 @@
         "range_nutri_ice": {
           "type": "range",
           "settings": {
-            "range_name": "Nutri-Ice",
+            "range_name": "Nutri-Ice®",
             "products": [
               "nutri-ice-vanilla",
               "nutri-ice-chocolate",
@@ -34,7 +34,7 @@
         "range_nutri_scoop": {
           "type": "range",
           "settings": {
-            "range_name": "Nutri-Scoop",
+            "range_name": "Nutri-Scoop®",
             "products": [
               "vanilla-nutri-scoop®",
               "chocolate-nutri-scoop®",
@@ -53,7 +53,7 @@
         "range_smile_heroes": {
           "type": "range",
           "settings": {
-            "range_name": "Smile Heroes",
+            "range_name": "Smile Heroes®",
             "products": [
               "smile-heroes®-valliant-vanilla-kids-fortified-ice-cream",
               "smile-heroes®-captain-chocolate-kids-fortified-ice-cream",
@@ -263,7 +263,7 @@
           "type": "promise",
           "settings": {
             "text": "Free frozen delivery on every box, whatever size you choose.",
-            "short_label": "Free frozen delivery"
+            "short_label": "FREE frozen delivery"
           }
         },
         "info_frozen": {
@@ -373,6 +373,46 @@
             "question": "What happens if I am not home when my delivery arrives?",
             "answer": "<p>Your box is packed with dry ice and stays frozen for 24 to 36 hours, so a short delay is not a problem. Move the tubs to your freezer as soon as you can after the box arrives.</p>"
           }
+        },
+        "review_harriet": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "<p>My 6yr old son is currently going through treatment for Leukaemia and weight gain is an ongoing issue - finding the kids ice cream here has been game changing! He absolutely loves the vanilla one, long may it continue.</p>",
+            "name": "Harriet B.",
+            "detail": "28 November 2025 · Smile Heroes® Valliant Vanilla",
+            "verified": true
+          }
+        },
+        "review_marilia": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "<p>This has been wonderful for my mother who has dementia and only eats chocolate!</p>",
+            "name": "Marilia D.",
+            "detail": "22 May 2026 · Nutri-Scoop® Chocolate 100ml",
+            "verified": true
+          }
+        },
+        "review_mrsc": {
+          "type": "review",
+          "settings": {
+            "stars": 4,
+            "quote": "<p>Lovely texture and flavours. I have achalasia and was easy to swallow.</p>",
+            "name": "Mrs C.",
+            "detail": "23 October 2025 · Nutri-Ice®",
+            "verified": true
+          }
+        },
+        "review_jennifer": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "<p>May have restored lost appetite.</p>",
+            "name": "Jennifer C.",
+            "detail": "24 April 2026 · The Full Scoop Bundle",
+            "verified": true
+          }
         }
       },
       "block_order": [
@@ -402,6 +442,10 @@
         "info_frozen",
         "info_skip",
         "info_flavours",
+        "review_harriet",
+        "review_marilia",
+        "review_mrsc",
+        "review_jennifer",
         "faq_free_delivery",
         "faq_minimum",
         "faq_first_box",
@@ -486,7 +530,7 @@
         "size_delivery": "FREE",
         "size_basis": "Based on delivery every four weeks.",
         "tubs_per_week": "Around [count] [tubs] a week",
-        "freq_delivery": "Free frozen delivery",
+        "freq_delivery": "FREE frozen delivery",
         "summary_unit": "100ml tubs",
         "summary_save": "You save [amount] on every box.",
         "summary_renew": "Your subscription renews automatically [frequency]. Skip a delivery or cancel whenever you need to. No minimum commitment.",
@@ -498,10 +542,13 @@
         "faq_cta_text": "Ready to put your box together?",
         "faq_cta": "Build your box",
         "hide_referral": true,
-        "review_score": 5,
-        "review_text": "",
+        "review_score": 4,
+        "review_text": "3.9 from 19 reviews",
         "review_url": "",
-        "hide_newsletter": true
+        "hide_newsletter": true,
+        "reviews_eyebrow": "Reviews",
+        "reviews_heading": "What customers tell us",
+        "reviews_note": "Verified reviews from our customers. Rated 3.9 from 19 product reviews."
       }
     }
   },

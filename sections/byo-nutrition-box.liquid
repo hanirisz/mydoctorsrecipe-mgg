@@ -380,8 +380,21 @@
     color: var(--byob-muted);
   }
   .byob__size-row b { font-weight: 700; color: var(--byob-ink); text-align: right; white-space: nowrap; }
-  .byob__size-save { font-style: normal; color: var(--byob-green); }
-  .byob__size-free { letter-spacing: 0.04em; text-transform: uppercase; }
+  .byob__size-save {
+    font-style: normal;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--byob-green-bg);
+    color: var(--byob-green);
+  }
+  .byob__size-free {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--byob-green-bg);
+    color: var(--byob-green);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
   .byob__size-basis { margin-top: 9px; font-size: 11px; line-height: 1.35; color: var(--byob-muted); }
 
   .byob__pricing-note { margin-top: 14px; font-size: 13px; color: var(--byob-muted); line-height: 1.5; }
@@ -395,9 +408,31 @@
 
   .byob__filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 
-  .byob__range-note:not(:empty) { margin-bottom: 18px; display: grid; gap: 4px; }
-  .byob__range-line { font-size: 13px; line-height: 1.5; color: var(--byob-muted); }
-  .byob__range-line b { font-weight: 700; color: var(--byob-ink); }
+  .byob__range-note:not(:empty) {
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+  }
+  .byob__range-line {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 13px 15px;
+    border-radius: var(--byob-radius-sm);
+    border: 1px solid var(--byob-rule-soft);
+    background: #ffffff;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--byob-muted);
+  }
+  .byob__range-line--solo { grid-column: 1 / -1; }
+  .byob__range-line b {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--byob-ink);
+  }
 
   .byob__filter {
     padding: 10px 17px;
@@ -661,37 +696,35 @@
     background: var(--byob-gold-deep);
   }
 
-  .byob__freq-text { flex: 1 1 auto; min-width: 0; }
+  .byob__freq-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
   .byob__freq-title { display: block; font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--byob-ink); }
   .byob__freq-sub { display: block; margin-top: 3px; font-size: 14px; line-height: 1.4; color: var(--byob-muted); }
   .byob__freq-ship {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    margin-top: 7px;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.3;
+    align-self: flex-start;
+    margin-top: 8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--byob-green-bg);
     color: var(--byob-green);
-  }
-  .byob__freq-ship::before {
-    content: "";
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: currentColor;
-    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
   }
   .byob__freq-right { flex: 0 0 auto; text-align: right; }
 
   .byob__freq-off {
     display: inline-block;
-    padding: 5px 11px;
+    padding: 6px 13px;
     border-radius: 999px;
-    background: var(--byob-butter-soft);
-    color: var(--byob-amber);
+    background: var(--byob-ink);
+    color: #ffffff;
     font-size: 12px;
     font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
 
   .byob__freq-total { display: block; margin-top: 6px; font-size: 15px; font-weight: 700; color: var(--byob-ink); }
@@ -777,7 +810,20 @@
     color: var(--byob-muted);
     text-align: center;
   }
-  .byob__summary-free { font-weight: 700; color: var(--byob-green); letter-spacing: 0.04em; text-transform: uppercase; }
+  .byob__summary-free {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--byob-green-bg);
+    color: var(--byob-green);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .byob__summary-row--save span:last-child {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--byob-green-bg);
+  }
   .byob__summary-saveline {
     margin-top: 11px;
     padding: 10px 12px;
@@ -969,10 +1015,57 @@
     object-fit: cover;
   }
   .byob__life-text { display: flex; flex-direction: column; align-items: flex-start; gap: 13px; }
-  .byob__life-body { font-size: 16px; line-height: 1.65; color: var(--byob-body); }
-  .byob__life-body p { margin: 0 0 12px; }
+  .byob__life-body { max-width: 54ch; }
+  .byob__life-body,
+  .byob__life-body p { font-size: 15px !important; line-height: 1.65; color: var(--byob-body); }
+  .byob__life-body p { margin: 0 0 20px; }
   .byob__life-body p:last-child { margin-bottom: 0; }
   .byob__life-text .byob__btn { margin-top: 7px; }
+
+  .byob__section-head--center { align-items: center; text-align: center; margin-inline: auto; }
+  .byob__reviews-note { font-size: 14px; line-height: 1.6; color: var(--byob-muted); }
+
+  .byob__reviews {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 16px;
+  }
+  .byob__review {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin: 0;
+    padding: 22px;
+    border-radius: var(--byob-radius);
+    border: 1px solid var(--byob-rule-soft);
+    background: #ffffff;
+  }
+  .byob__review-stars { display: inline-flex; gap: 2px; color: var(--byob-gold-deep); }
+  .byob__review-text,
+  .byob__review-text p {
+    margin: 0;
+    font-size: 15px !important;
+    line-height: 1.6;
+    color: var(--byob-ink);
+  }
+  .byob__review-by {
+    margin-top: auto;
+    padding-top: 11px;
+    border-top: 1px solid var(--byob-rule-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .byob__review-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--byob-ink);
+  }
+  .byob__review-tick { width: 15px; height: 15px; color: var(--byob-green); flex: 0 0 auto; }
+  .byob__review-detail { font-size: 12px; line-height: 1.4; color: var(--byob-muted); }
 
   .byob__faq-foot {
     margin-top: 36px;
@@ -1228,10 +1321,18 @@
     .byob__eyebrow { font-size: 12px; letter-spacing: 0.1em; }
     .byob__heading { font-size: 28px; }
 
-    .byob__life { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .byob__life { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .byob__life-media { aspect-ratio: 3 / 2; border-radius: var(--byob-radius-sm); }
-    .byob__life-text { align-items: center; text-align: center; }
-    .byob__life-text .byob__btn { width: 100%; }
+    .byob__life-text { align-items: stretch; text-align: left; gap: 14px; }
+    .byob__life-body { max-width: none; }
+    .byob__life-body,
+    .byob__life-body p { font-size: 15px !important; line-height: 1.7; }
+    .byob__life-body p { margin: 0 0 18px; }
+    .byob__life-text .byob__btn { width: 100%; margin-top: 2px; }
+    .byob__range-note:not(:empty) { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .byob__reviews { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .byob__review { padding: 18px; }
+    .byob__range-line { padding: 12px 14px; }
     .byob__faq-foot { margin-top: 26px; }
     .byob__faq-foot .byob__btn { width: 100%; }
 
@@ -1958,6 +2059,55 @@
     </div>
   {%- endif -%}
 
+  {%- comment -%} Reviews {%- endcomment -%}
+  {%- assign review_blocks = section.blocks | where: 'type', 'review' -%}
+  {%- if review_blocks.size > 0 -%}
+    <div class="byob__section">
+      <div class="byob__wrap">
+        <div class="byob__section-head byob__section-head--center">
+          {%- if section.settings.reviews_eyebrow != blank -%}
+            <p class="byob__eyebrow">{{ section.settings.reviews_eyebrow }}</p>
+          {%- endif -%}
+          {%- if section.settings.reviews_heading != blank -%}
+            <h2 class="byob__heading">{{ section.settings.reviews_heading }}</h2>
+          {%- endif -%}
+          {%- if section.settings.reviews_note != blank -%}
+            <p class="byob__reviews-note">{{ section.settings.reviews_note }}</p>
+          {%- endif -%}
+        </div>
+
+        <div class="byob__reviews">
+          {%- for block in review_blocks -%}
+            <figure class="byob__review" {{ block.shopify_attributes }}>
+              {%- assign stars = block.settings.stars | default: 5 -%}
+              <span class="byob__review-stars" aria-label="{{ stars }} out of 5">
+                {%- for i in (1..5) -%}
+                  {%- if i <= stars -%}
+                    <svg class="byob__star byob__star--on" viewBox="0 0 24 24" focusable="false"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z" fill="currentColor"/></svg>
+                  {%- else -%}
+                    <svg class="byob__star" viewBox="0 0 24 24" fill="none" focusable="false"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                  {%- endif -%}
+                {%- endfor -%}
+              </span>
+              <blockquote class="byob__review-text">{{ block.settings.quote }}</blockquote>
+              <figcaption class="byob__review-by">
+                <span class="byob__review-name">
+                  {{ block.settings.name }}
+                  {%- if block.settings.verified -%}
+                    <svg class="byob__review-tick" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M8.3 12.2 11 15l4.8-5.4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  {%- endif -%}
+                </span>
+                {%- if block.settings.detail != blank -%}
+                  <span class="byob__review-detail">{{ block.settings.detail }}</span>
+                {%- endif -%}
+              </figcaption>
+            </figure>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
   {%- comment -%} Lifestyle {%- endcomment -%}
   {%- if section.settings.life_heading != blank or section.settings.life_text != blank -%}
     <div class="byob__section byob__section--life">
@@ -2257,8 +2407,10 @@
                 : '';
             }).join('');
           } else {
+            var oneName = (ranges.filter(function (r) { return r.id === state.filter; })[0] || {}).name || '';
             noteBox.innerHTML = RANGE_NOTES[state.filter]
-              ? '<span class="byob__range-line">' + esc(RANGE_NOTES[state.filter]) + '</span>'
+              ? '<span class="byob__range-line byob__range-line--solo"><b>' + esc(oneName) + '</b>' +
+                esc(RANGE_NOTES[state.filter]) + '</span>'
               : '';
           }
         }
@@ -3044,6 +3196,11 @@
     { "type": "text", "id": "carer_title", "label": "Carer note title", "default": "Ordering or managing a box for someone else" },
     { "type": "richtext", "id": "carer_text", "label": "Carer note text", "default": "<p>Many boxes are bought by family and friends, and you can have the box delivered straight to their address. If you later need to skip, change or stop a delivery, email <a href=\"mailto:hello@mydoctorsrecipe.com\">hello@mydoctorsrecipe.com</a> and the team will talk you through what they need in order to help.</p>" },
 
+    { "type": "header", "content": "Reviews section" },
+    { "type": "text", "id": "reviews_eyebrow", "label": "Eyebrow", "default": "Reviews" },
+    { "type": "text", "id": "reviews_heading", "label": "Heading", "default": "What customers tell us" },
+    { "type": "text", "id": "reviews_note", "label": "Note under the heading", "info": "Use the real figure from the reviews app." },
+
     { "type": "header", "content": "Lifestyle section" },
     { "type": "text", "id": "life_eyebrow", "label": "Eyebrow" },
     { "type": "text", "id": "life_heading", "label": "Heading", "default": "A little less to think about" },
@@ -3134,6 +3291,17 @@
         { "type": "number", "id": "weeks", "label": "Weeks between deliveries", "default": 4, "info": "Used to work out the tubs a week line from the box size." },
         { "type": "number", "id": "discount_percent", "label": "Discount shown", "default": 15, "info": "Display only. The real discount must be set on the matching selling plan in Loop so checkout matches." },
         { "type": "text", "id": "selling_plan_id", "label": "Selling plan ID", "info": "Numeric ID from the Loop selling plan. Leave empty to add as a one-off purchase while testing." }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "richtext", "id": "quote", "label": "Review" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "detail", "label": "Detail", "info": "Date and product, as the reviews app shows it." },
+        { "type": "checkbox", "id": "verified", "label": "Verified buyer", "default": true }
       ]
     },
     {

@@ -118,7 +118,7 @@
     border-color: var(--byob-ink);
   }
 
-  .byob__btn--full { width: 100%; }
+  .byob__btn--full { width: 100%; padding-inline: 20px; }
 
   .byob__btn[aria-disabled="true"] {
     background: #e9e4dc;
@@ -283,7 +283,7 @@
 
   .byob__layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 362px;
+    grid-template-columns: minmax(0, 1fr) 392px;
     gap: 40px;
     align-items: start;
   }
@@ -1326,7 +1326,7 @@
     .byob__hero .byob__heading { font-size: 42px; }
     .byob__heading { font-size: 31px; }
     .byob__lede, .byob__lede p { font-size: 15px !important; }
-    .byob__layout { grid-template-columns: minmax(0, 1fr) 330px; gap: 28px; }
+    .byob__layout { grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; }
   }
 
   @media screen and (max-width: 1350px) {
@@ -1511,6 +1511,7 @@
     .byob__notice { padding: 11px 12px; font-size: 13px; margin-bottom: 14px; gap: 9px; }
     .byob__summary-top { padding: 16px 18px; }
     .byob__summary-body { padding: 16px 18px; }
+    .byob__btn--full { padding-inline: 14px; }
     .byob__faq-q { font-size: 15px; }
 
     .byob__freq { padding: 15px; gap: 12px; }

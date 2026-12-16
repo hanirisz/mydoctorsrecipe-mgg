@@ -242,22 +242,22 @@
         "promise_frozen": {
           "type": "promise",
           "settings": {
-            "text": "Delivered frozen in dry ice, stays frozen for 24 to 36 hours.",
-            "short_label": "Delivered frozen in dry ice"
+            "text": "No minimum commitment. Stay for one box or stay for good.",
+            "short_label": "No minimum commitment"
           }
         },
         "promise_flexible": {
           "type": "promise",
           "settings": {
-            "text": "Skip a delivery or cancel when you need to. No minimum number of boxes.",
-            "short_label": "Hand whisked in Kent"
+            "text": "Skip a delivery or cancel whenever you need to.",
+            "short_label": "Skip or cancel anytime"
           }
         },
         "promise_delivery": {
           "type": "promise",
           "settings": {
-            "text": "Free delivery on every box, with no minimum spend.",
-            "short_label": "Mix all three ranges"
+            "text": "Free frozen delivery on every box, whatever size you choose.",
+            "short_label": "Free frozen delivery"
           }
         },
         "info_frozen": {
@@ -358,9 +358,6 @@
         "freq_4",
         "freq_8",
         "freq_12",
-        "promise_frozen",
-        "promise_flexible",
-        "promise_delivery",
         "info_frozen",
         "info_skip",
         "info_flavours",
@@ -370,15 +367,18 @@
         "faq_cancel",
         "faq_swap",
         "faq_carer",
-        "faq_delivery"
+        "faq_delivery",
+        "promise_delivery",
+        "promise_frozen",
+        "promise_flexible"
       ],
       "settings": {
-        "save_label": "Save up to 15%",
-        "save_note": "on every delivery",
+        "save_label": "Subscribe & save",
+        "save_note": "",
         "save_text_color": "#000000",
-        "heading": "Build Your Own | Nutrition Box",
-        "hero_text": "<p>Mix Nutri-Ice, Nutri-Scoop and Smile Heroes in one box. Choose 12, 15 or 20 tubs, pick the flavours you actually want, and set how often it arrives.</p>",
-        "cta_label": "Build my box",
+        "heading": "Build Your Own | Nutrition Subscription Box",
+        "hero_text": "<p><strong>Save up to 15% PLUS enjoy FREE frozen delivery on every box.</strong></p><p>Make it easier to keep your freezer stocked with delicious, nutrient-enriched ice cream for you or someone you love.</p><p>Mix and match your favourite flavours across Nutri-Ice®, Nutri-Scoop® and Smile Heroes®, choose your box size and we’ll deliver straight to your door every 4, 8 or 12 weeks.</p>",
+        "cta_label": "Build my subscription box",
         "secondary_label": "How it works",
         "hero_image": "shopify://shop_images/website.png",
         "hero_image_two": "shopify://shop_images/PremiumNutritionDessertSubscriptionBox.png",
@@ -392,16 +392,16 @@
         "size_hint": "Prices below assume delivery every 4 weeks, the schedule with the biggest saving. You can pick a different schedule in step 3.",
         "pricing_note": "Free delivery on every subscription box, whatever size and schedule you choose.",
         "step_two_label": "Step 2",
-        "flavour_heading": "Mix your flavours",
-        "flavour_hint": "Add as many of any flavour as you like. Your choices are kept when you switch filters.",
+        "flavour_heading": "Choose your favourites",
+        "flavour_hint": "Mix and match across our three delicious ranges, or fill your box with the flavours you love most. Each individually portioned 100ml tub is enriched with vitamins and minerals.",
         "tracker_position": "inline",
         "shorten_names": true,
         "name_remove": "Kids Fortified Ice Cream, Ice Cream, 100ml, ®",
         "step_three_label": "Step 3",
-        "delivery_heading": "Choose your delivery",
-        "delivery_hint": "The discount applies to the whole box on every delivery, for as long as the subscription is active.",
-        "summary_title": "Your box",
-        "add_label": "Add box to cart",
+        "delivery_heading": "How often would you like your box?",
+        "delivery_hint": "Choose a delivery schedule that suits you. The more frequently you receive your box, the more you save.",
+        "summary_title": "Your subscription box",
+        "add_label": "Add subscription to basket",
         "review_label": "Review box",
         "cart_behaviour": "drawer",
         "redirect_url": "",
@@ -414,10 +414,10 @@
         "ranges_text": "<p>All three are hand whisked in Kent by Simply Ice Cream and enriched with DJK+, the blend of vitamin C, B6, B12, D, zinc, magnesium and iron developed by our founding oncologist.</p>",
         "info_eyebrow": "Delivery and flexibility",
         "info_heading": "What to expect once you order",
-        "carer_title": "Ordering or managing a box for someone else",
-        "carer_text": "<p>Many boxes are bought by family and friends, and you can have the box delivered straight to their address. If you later need to skip, change or stop a delivery, email <a href=\"mailto:hello@mydoctorsrecipe.com\">hello@mydoctorsrecipe.com</a> and the team will talk you through what they need in order to help. If things have changed and a box is no longer wanted, tell us and we will deal with it quickly and without fuss.</p>",
+        "carer_title": "Ordering for someone you love?",
+        "carer_text": "<p>You can have your subscription box delivered directly to a family member or friend. If their needs change or you need help managing their deliveries, simply get in touch with our friendly team at <a href=\"mailto:hello@mydoctorsrecipe.com\">hello@mydoctorsrecipe.com</a>. We’re here to help.</p>",
         "faq_eyebrow": "FAQs",
-        "faq_heading": "Before you build",
+        "faq_heading": "Your subscription questions answered",
         "faq_alignment": "center",
         "corner_radius": 18,
         "sticky_offset": 100,

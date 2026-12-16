@@ -256,7 +256,7 @@
         "promise_delivery": {
           "type": "promise",
           "settings": {
-            "text": "Free delivery on orders over £60, otherwise delivery is added at checkout.",
+            "text": "Free delivery on every box, with no minimum spend.",
             "short_label": "Mix all three ranges"
           }
         },
@@ -265,7 +265,7 @@
           "settings": {
             "icon_preset": "snowflake",
             "title": "Delivered frozen",
-            "text": "<p>Boxes go to mainland UK addresses with a specialist frozen courier, packed in dry ice so everything stays frozen for 24 to 36 hours. Delivery charges are shown at checkout.</p>"
+            "text": "<p>Boxes go to mainland UK addresses with a specialist frozen courier, packed in dry ice so everything stays frozen for 24 to 36 hours. Delivery is free on every subscription box.</p>"
           }
         },
         "info_skip": {
@@ -288,7 +288,7 @@
           "type": "faq",
           "settings": {
             "question": "How much does a box cost?",
-            "answer": "<p>The box total is the price of the tubs you pick, so it updates as you build. Your discount depends on how often you want it delivered: 15% off every 4 weeks, 10% off every 8 weeks or 5% off every 12 weeks. The builder shows the exact total per delivery as you go. Delivery charges are added at checkout.</p>"
+            "answer": "<p>The box total is the price of the tubs you pick, so it updates as you build. Your discount depends on how often you want it delivered: 15% off every 4 weeks, 10% off every 8 weeks or 5% off every 12 weeks. The builder shows the exact total per delivery as you go. Delivery is free on every subscription box, whatever size you choose.</p>"
           }
         },
         "faq_mix": {
@@ -390,7 +390,7 @@
         "step_one_label": "Step 1",
         "size_heading": "Choose your box size",
         "size_hint": "Prices below assume delivery every 4 weeks, the schedule with the biggest saving. You can pick a different schedule in step 3.",
-        "pricing_note": "Free delivery on orders over £60. Below that, delivery is £14.95 and is added at checkout.",
+        "pricing_note": "Free delivery on every subscription box, whatever size and schedule you choose.",
         "step_two_label": "Step 2",
         "flavour_heading": "Mix your flavours",
         "flavour_hint": "Add as many of any flavour as you like. Your choices are kept when you switch filters.",

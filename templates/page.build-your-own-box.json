@@ -304,27 +304,6 @@
             "answer": "<p>Yes. Nutri-Ice, Nutri-Scoop and Smile Heroes can all go in the same box in any combination, and you can add more than one of any flavour. The only rule is that the box has to be exactly full before you can add it to your cart.</p>"
           }
         },
-        "faq_skip": {
-          "type": "faq",
-          "settings": {
-            "question": "How do I skip a delivery?",
-            "answer": "<p>Sign in to your account and skip the next delivery from your subscription. Your following delivery carries on as normal and your discount is not affected.</p><p>If you would rather not do it yourself, email hello@mydoctorsrecipe.com and the team will skip it for you.</p>"
-          }
-        },
-        "faq_cancel": {
-          "type": "faq",
-          "settings": {
-            "question": "How do I cancel?",
-            "answer": "<p>You can cancel your subscription from your account, or email hello@mydoctorsrecipe.com and the team will cancel it and confirm by reply. There is no minimum number of boxes and no cancellation fee.</p>"
-          }
-        },
-        "faq_swap": {
-          "type": "faq",
-          "settings": {
-            "question": "Can I change the flavours in my box?",
-            "answer": "<p>Flavours cannot be swapped inside an active subscription. To change your mix, cancel the current subscription and build a new box with the flavours you want.</p>"
-          }
-        },
         "faq_carer": {
           "type": "faq",
           "settings": {
@@ -332,11 +311,67 @@
             "answer": "<p>Many boxes are bought by family and friends, and you can have the box delivered straight to their address.</p><p>If you later need to skip, change or stop a delivery, email hello@mydoctorsrecipe.com with the name and delivery address on the order and the team will talk you through what they need to make the change.</p>"
           }
         },
-        "faq_delivery": {
+        "faq_free_delivery": {
           "type": "faq",
           "settings": {
-            "question": "How is the box delivered?",
-            "answer": "<p>Boxes go to mainland UK addresses with a specialist frozen courier and are packed in dry ice, which keeps everything frozen for 24 to 36 hours in transit.</p><p>Delivery charges and available dates are shown at checkout before you pay.</p>"
+            "question": "Is frozen delivery free on every subscription order?",
+            "answer": "<p>Yes. Frozen delivery is free on every subscription box, whatever size you choose and however often it arrives. That applies to your first box and to every delivery after it.</p>"
+          }
+        },
+        "faq_minimum": {
+          "type": "faq",
+          "settings": {
+            "question": "Am I tied into a minimum number of deliveries?",
+            "answer": "<p>No. There is no minimum commitment. You can skip a delivery or cancel at any time from your account.</p>"
+          }
+        },
+        "faq_first_box": {
+          "type": "faq",
+          "settings": {
+            "question": "When will my first box arrive?",
+            "answer": "<p>Your first box is prepared as soon as you order and we will email you when it is on its way.</p>"
+          }
+        },
+        "faq_next_charge": {
+          "type": "faq",
+          "settings": {
+            "question": "When will I be charged for my next box?",
+            "answer": "<p>Your first payment is taken when you place your order. Each payment after that is taken automatically at the start of your next cycle, so every 4, 8 or 12 weeks depending on the schedule you chose.</p>"
+          }
+        },
+        "faq_reminder": {
+          "type": "faq",
+          "settings": {
+            "question": "Will I receive a reminder before my subscription renews?",
+            "answer": "<p>Yes. We email you before each renewal so you have time to skip, change or cancel that delivery.</p>"
+          }
+        },
+        "faq_change": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I change my box size or delivery frequency?",
+            "answer": "<p>You can change how often your box arrives at any time from your account. To change the size of your box, or the flavours inside it, get in touch and we will set it up for you.</p>"
+          }
+        },
+        "faq_stacking": {
+          "type": "faq",
+          "settings": {
+            "question": "Can I use another discount code with my subscription?",
+            "answer": "<p>No. The subscription saving cannot be combined with other discount codes or promotions. Your box already carries the saving for the schedule you chose, plus free frozen delivery.</p>"
+          }
+        },
+        "faq_freezer": {
+          "type": "faq",
+          "settings": {
+            "question": "How much freezer space will I need?",
+            "answer": "<p>Every tub is a single 100ml portion and they stack neatly, so a 12 tub box needs the least room and a 20 tub box the most. If freezer space is tight, a smaller box delivered more often may suit you better.</p>"
+          }
+        },
+        "faq_not_home": {
+          "type": "faq",
+          "settings": {
+            "question": "What happens if I am not home when my delivery arrives?",
+            "answer": "<p>Your box is packed with dry ice and stays frozen for 24 to 36 hours, so a short delay is not a problem. Move the tubs to your freezer as soon as you can after the box arrives.</p>"
           }
         }
       },
@@ -367,13 +402,18 @@
         "info_frozen",
         "info_skip",
         "info_flavours",
+        "faq_free_delivery",
+        "faq_minimum",
+        "faq_first_box",
+        "faq_next_charge",
+        "faq_reminder",
+        "faq_change",
+        "faq_stacking",
+        "faq_freezer",
+        "faq_not_home",
         "faq_cost",
         "faq_mix",
-        "faq_skip",
-        "faq_cancel",
-        "faq_swap",
         "faq_carer",
-        "faq_delivery",
         "promise_delivery",
         "promise_frozen",
         "promise_flexible"
@@ -449,7 +489,14 @@
         "freq_delivery": "Free frozen delivery",
         "summary_unit": "100ml tubs",
         "summary_save": "You save [amount] on every box.",
-        "summary_renew": "Your subscription renews automatically [frequency]. Skip a delivery or cancel whenever you need to. No minimum commitment."
+        "summary_renew": "Your subscription renews automatically [frequency]. Skip a delivery or cancel whenever you need to. No minimum commitment.",
+        "life_eyebrow": "",
+        "life_heading": "A little less to think about",
+        "life_text": "<p>When eating becomes difficult, having something delicious and nourishing in the freezer can make everyday life a little easier.</p><p>Whether you are ordering for yourself or supporting someone you love, our flexible subscription takes one thing off your to-do list.</p><p>Choose the flavours they enjoy, decide how often you would like them delivered and leave the rest to us.</p><p>And if circumstances change, so can your subscription.</p>",
+        "life_image": "shopify://shop_images/website.png",
+        "life_cta": "Build your box",
+        "faq_cta_text": "Ready to put your box together?",
+        "faq_cta": "Build your box"
       }
     }
   },

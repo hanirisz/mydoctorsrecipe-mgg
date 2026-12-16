@@ -389,6 +389,9 @@
   {%- if section.settings.hide_referral -%}
     #loox-visitor-level-referral-btn { display: none !important; }
   {%- endif -%}
+  {%- if section.settings.hide_newsletter -%}
+    shopify-forms-embed { display: none !important; }
+  {%- endif -%}
 
   .byob__filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 
@@ -3010,6 +3013,7 @@
     { "type": "range", "id": "review_score", "label": "Filled stars", "min": 0, "max": 5, "step": 1, "default": 5 },
     { "type": "url", "id": "review_url", "label": "Rating link" },
     { "type": "checkbox", "id": "hide_referral", "label": "Hide the referral button on this page", "default": true },
+    { "type": "checkbox", "id": "hide_newsletter", "label": "Hide the newsletter pop up on this page", "default": true },
 
     { "type": "header", "content": "Cart behaviour" },
     {

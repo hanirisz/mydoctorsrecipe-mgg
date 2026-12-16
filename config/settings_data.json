@@ -1,1 +1,145 @@
-{"current":{"prod":"nutri-bean®-rise-shine-coffee","colors_solid_button_labels":"#f8cb79","colors_outline_button_labels":"#f8cb79","social_twitter_link":"","social_facebook_link":"https:\/\/www.facebook.com\/p\/My-Doctors-Recipe-61553829471398\/","social_pinterest_link":"","social_instagram_link":"https:\/\/www.instagram.com\/mydoctorsrecipeofficial\/ @mydoctorsrecipeofficial","favicon":"shopify:\/\/shop_images\/MyDoctorsRecipe-Favicon.png","currency_code_enabled":false,"sections":{"header":{"type":"header","settings":{"logo":"shopify:\/\/shop_images\/MDR_1line_Logo_Tagline_1b9b51e8-ad0d-4e88-bf78-ed8aecbefb2e.png","menu":"header-menu-3-not-live","menu_r":"","menu_extra":"","menu_mob":"","title":"SHOP BY RANGE","collection_1":"nutri-ice™-cream-vanilla","pd_text1":"Low Fibre","collection_2":"nutri-ice-cream®-plys-vanilla","pd_text2":"high Fibre","menu_title":"SHOP BY FLAVOUR","mega_menu":"shop-by-flavour"}},"footer":{"type":"footer","blocks":{"menu_qRz6nk":{"type":"menu","settings":{"menu":""}}},"block_order":["menu_qRz6nk"],"settings":{"txt":"<p>Reinventing healthcare focused nutrition with delicious food that promotes recovery and well-being.<br\/>Nutri-Ice®, Nutri-Scoop®, and Smile Heroes® are Patent Pending. All rights reserved.<br\/><br\/><\/p>","partner_logo":"shopify:\/\/shop_images\/Care_England_Supporter-Silver-Logo_Colour_2025.png","partner_logo_text":"","menu_left_title":"All Categories","menu_left":"all-categories","menu_right_title":"SUPPORT","menu_right":"support","bottom_txt":"Silver Partner to Care England 24\/25","copy_txt":"© My Doctor’s Recipe 2024","menu":"footer"}},"announcement-bar":{"type":"announcement-bar","settings":{"on":true,"text":"<p>🎄 Christmas deliveries: Order by 14th December. Dispatches resume 6th January. Minimum £30 order. Pay in instalments with Shop Pay. <a href=\"https:\/\/mydoctorsrecipe.com\/collections\/all\" title=\"https:\/\/mydoctorsrecipe.com\/collections\/all\">SHOP NOW<\/a><\/p>","text_mobile":"<p>🎄 Christmas deliveries: Order by 14th December. Dispatches resume 6th January. Frozen delivery £14.95. Free delivery over £60.<\/p>"}},"cart-drawer":{"type":"cart-drawer","blocks":{"product_WxqeJi":{"type":"product","settings":{"prod":"nutri-ice-chocolate"}},"product_FcVBiX":{"type":"product","settings":{"prod":"strawberry-nutri-ice®"}},"product_P9XKcV":{"type":"product","settings":{"prod":"nutri-ice-vanilla"}}},"block_order":["product_WxqeJi","product_FcVBiX","product_P9XKcV"],"settings":{"shipping":"","tax":"Frozen delivery in dry ice £14.95 (keeps products frozen for 24-36 hours). Free delivery over £60.","byob_title":"Build Your Own Nutrition Box","byob_image":"shopify:\/\/shop_images\/PremiumNutritionDessertSubscriptionBox.png"}}},"content_for_index":[],"blocks":{"13768625480086291342":{"type":"shopify:\/\/apps\/forms\/blocks\/forms\/8744a304-fcb1-4347-b211-bb6b4759a76a","disabled":false,"settings":{}},"14060646107696862457":{"type":"shopify:\/\/apps\/judge-me-reviews\/blocks\/judgeme_core\/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8","disabled":false,"settings":{}},"11532412952436166569":{"type":"shopify:\/\/apps\/loox-reviews\/blocks\/loox-inject\/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e","disabled":false,"settings":{}},"2567389343055140935":{"type":"shopify:\/\/apps\/microsoft-clarity\/blocks\/clarity_js\/31c3d126-8116-4b4a-8ba1-baeda7c4aeea","disabled":false,"settings":{}},"2153490007123654574":{"type":"shopify:\/\/apps\/consentmo-gdpr\/blocks\/gdpr_cookie_consent\/4fbe573f-a377-4fea-9801-3ee0858cae41","disabled":false,"settings":{}},"15079184273603081885":{"type":"shopify:\/\/apps\/essential-free-shipping\/blocks\/app_embed\/4125375e-37c8-4137-949d-c4e1a3aac572","disabled":false,"settings":{}},"144831480468751239":{"type":"shopify:\/\/apps\/essential-upsell\/blocks\/app-embed\/50627fd9-24fd-4250-8614-accc12826d80","disabled":false,"settings":{}},"15472879455061085326":{"type":"shopify:\/\/apps\/avada-order-limits\/blocks\/app-embed\/d3021427-4f7b-49c8-8963-29d1d52b8956","disabled":false,"settings":{}}}}}
+{
+  "current": {
+    "prod": "nutri-bean®-rise-shine-coffee",
+    "colors_solid_button_labels": "#f8cb79",
+    "colors_outline_button_labels": "#f8cb79",
+    "social_twitter_link": "",
+    "social_facebook_link": "https://www.facebook.com/p/My-Doctors-Recipe-61553829471398/",
+    "social_pinterest_link": "",
+    "social_instagram_link": "https://www.instagram.com/mydoctorsrecipeofficial/ @mydoctorsrecipeofficial",
+    "favicon": "shopify://shop_images/MyDoctorsRecipe-Favicon.png",
+    "currency_code_enabled": false,
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {
+          "logo": "shopify://shop_images/MDR_1line_Logo_Tagline_1b9b51e8-ad0d-4e88-bf78-ed8aecbefb2e.png",
+          "menu": "header-menu-3-not-live",
+          "menu_r": "",
+          "menu_extra": "",
+          "menu_mob": "",
+          "title": "SHOP BY RANGE",
+          "collection_1": "nutri-ice™-cream-vanilla",
+          "pd_text1": "Low Fibre",
+          "collection_2": "nutri-ice-cream®-plys-vanilla",
+          "pd_text2": "high Fibre",
+          "menu_title": "SHOP BY FLAVOUR",
+          "mega_menu": "shop-by-flavour"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "blocks": {
+          "menu_qRz6nk": {
+            "type": "menu",
+            "settings": {
+              "menu": ""
+            }
+          }
+        },
+        "block_order": [
+          "menu_qRz6nk"
+        ],
+        "settings": {
+          "txt": "<p>Reinventing healthcare focused nutrition with delicious food that promotes recovery and well-being.<br/>Nutri-Ice®, Nutri-Scoop®, and Smile Heroes® are Patent Pending. All rights reserved.<br/><br/></p>",
+          "partner_logo": "shopify://shop_images/Care_England_Supporter-Silver-Logo_Colour_2025.png",
+          "partner_logo_text": "",
+          "menu_left_title": "All Categories",
+          "menu_left": "all-categories",
+          "menu_right_title": "SUPPORT",
+          "menu_right": "support",
+          "bottom_txt": "Silver Partner to Care England 24/25",
+          "copy_txt": "© My Doctor’s Recipe 2024",
+          "menu": "footer"
+        }
+      },
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "on": true,
+          "text": "<p>🎄 Christmas deliveries: Order by 14th December. Dispatches resume 6th January. Minimum £30 order. Pay in instalments with Shop Pay. <a href=\"https://mydoctorsrecipe.com/collections/all\" title=\"https://mydoctorsrecipe.com/collections/all\">SHOP NOW</a></p>",
+          "text_mobile": "<p>🎄 Christmas deliveries: Order by 14th December. Dispatches resume 6th January. Frozen delivery £14.95. Free delivery over £60.</p>",
+          "override_handle": "build-your-own-box",
+          "override_text": "<p>Subscribe &amp; save up to 15% PLUS enjoy FREE frozen delivery on every box.</p>"
+        }
+      },
+      "cart-drawer": {
+        "type": "cart-drawer",
+        "blocks": {
+          "product_WxqeJi": {
+            "type": "product",
+            "settings": {
+              "prod": "nutri-ice-chocolate"
+            }
+          },
+          "product_FcVBiX": {
+            "type": "product",
+            "settings": {
+              "prod": "strawberry-nutri-ice®"
+            }
+          },
+          "product_P9XKcV": {
+            "type": "product",
+            "settings": {
+              "prod": "nutri-ice-vanilla"
+            }
+          }
+        },
+        "block_order": [
+          "product_WxqeJi",
+          "product_FcVBiX",
+          "product_P9XKcV"
+        ],
+        "settings": {
+          "shipping": "",
+          "tax": "Frozen delivery in dry ice £14.95 (keeps products frozen for 24-36 hours). Free delivery over £60.",
+          "byob_title": "Build Your Own Nutrition Box",
+          "byob_image": "shopify://shop_images/PremiumNutritionDessertSubscriptionBox.png"
+        }
+      }
+    },
+    "content_for_index": [],
+    "blocks": {
+      "13768625480086291342": {
+        "type": "shopify://apps/forms/blocks/forms/8744a304-fcb1-4347-b211-bb6b4759a76a",
+        "disabled": false,
+        "settings": {}
+      },
+      "14060646107696862457": {
+        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": false,
+        "settings": {}
+      },
+      "11532412952436166569": {
+        "type": "shopify://apps/loox-reviews/blocks/loox-inject/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+        "disabled": false,
+        "settings": {}
+      },
+      "2567389343055140935": {
+        "type": "shopify://apps/microsoft-clarity/blocks/clarity_js/31c3d126-8116-4b4a-8ba1-baeda7c4aeea",
+        "disabled": false,
+        "settings": {}
+      },
+      "2153490007123654574": {
+        "type": "shopify://apps/consentmo-gdpr/blocks/gdpr_cookie_consent/4fbe573f-a377-4fea-9801-3ee0858cae41",
+        "disabled": false,
+        "settings": {}
+      },
+      "15079184273603081885": {
+        "type": "shopify://apps/essential-free-shipping/blocks/app_embed/4125375e-37c8-4137-949d-c4e1a3aac572",
+        "disabled": false,
+        "settings": {}
+      },
+      "144831480468751239": {
+        "type": "shopify://apps/essential-upsell/blocks/app-embed/50627fd9-24fd-4250-8614-accc12826d80",
+        "disabled": false,
+        "settings": {}
+      },
+      "15472879455061085326": {
+        "type": "shopify://apps/avada-order-limits/blocks/app-embed/d3021427-4f7b-49c8-8963-29d1d52b8956",
+        "disabled": false,
+        "settings": {}
+      }
+    }
+  }
+}

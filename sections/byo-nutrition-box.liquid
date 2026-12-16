@@ -187,6 +187,12 @@
     align-items: center;
   }
 
+  .byob__rating { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .byob__rating-stars { display: inline-flex; gap: 2px; color: var(--byob-gold-deep); }
+  .byob__star { width: 17px; height: 17px; flex: 0 0 auto; }
+  .byob__rating-text { font-size: 14px; font-weight: 600; color: var(--byob-ink); }
+  a.byob__rating-text { text-decoration: underline; text-underline-offset: 3px; }
+
   .byob__facts { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 
   .byob__fact {
@@ -379,6 +385,10 @@
   .byob__size-basis { margin-top: 9px; font-size: 11px; line-height: 1.35; color: var(--byob-muted); }
 
   .byob__pricing-note { margin-top: 14px; font-size: 13px; color: var(--byob-muted); line-height: 1.5; }
+
+  {%- if section.settings.hide_referral -%}
+    #loox-visitor-level-referral-btn { display: none !important; }
+  {%- endif -%}
 
   .byob__filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 
@@ -1247,6 +1257,7 @@
       text-align: center;
     }
     .byob__facts { justify-content: center; }
+    .byob__rating { justify-content: center; }
     .byob__section-head {
       align-items: center;
       text-align: center;
@@ -1591,6 +1602,29 @@
               {%- unless forloop.last -%}<br class="byob__heading-br"> {%- endunless -%}
             {%- endfor -%}
           </h1>
+        {%- endif -%}
+
+        {%- if section.settings.review_text != blank -%}
+          {%- liquid
+            assign review_score = section.settings.review_score | default: 0
+            assign review_full = review_score | floor
+          -%}
+          <div class="byob__rating">
+            <span class="byob__rating-stars" aria-hidden="true">
+              {%- for i in (1..5) -%}
+                {%- if i <= review_full -%}
+                  <svg class="byob__star byob__star--on" viewBox="0 0 24 24" focusable="false"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z" fill="currentColor"/></svg>
+                {%- else -%}
+                  <svg class="byob__star" viewBox="0 0 24 24" fill="none" focusable="false"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                {%- endif -%}
+              {%- endfor -%}
+            </span>
+            {%- if section.settings.review_url != blank -%}
+              <a class="byob__rating-text" href="{{ section.settings.review_url }}">{{ section.settings.review_text }}</a>
+            {%- else -%}
+              <span class="byob__rating-text">{{ section.settings.review_text }}</span>
+            {%- endif -%}
+          </div>
         {%- endif -%}
 
         {%- if section.settings.hero_text != blank -%}
@@ -2970,6 +3004,12 @@
     { "type": "text", "id": "summary_renew", "label": "Summary renewal line", "default": "Your subscription renews automatically [frequency]. Skip a delivery or cancel whenever you need to. No minimum commitment.", "info": "Use [frequency] for the chosen schedule." },
     { "type": "text", "id": "add_label", "label": "Add to cart label", "default": "Add box to cart" },
     { "type": "text", "id": "review_label", "label": "Mobile review link label", "default": "Review box" },
+
+    { "type": "header", "content": "Hero rating" },
+    { "type": "text", "id": "review_text", "label": "Rating text", "info": "Leave empty to hide the rating. Use the real figure from the reviews app." },
+    { "type": "range", "id": "review_score", "label": "Filled stars", "min": 0, "max": 5, "step": 1, "default": 5 },
+    { "type": "url", "id": "review_url", "label": "Rating link" },
+    { "type": "checkbox", "id": "hide_referral", "label": "Hide the referral button on this page", "default": true },
 
     { "type": "header", "content": "Cart behaviour" },
     {

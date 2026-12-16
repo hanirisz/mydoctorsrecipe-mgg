@@ -1,10 +1,14 @@
+{%- liquid
+  assign bar_text = section.settings.text
+  if section.settings.override_handle != blank and page.handle == section.settings.override_handle and section.settings.override_text != blank
+    assign bar_text = section.settings.override_text
+  endif
+-%}
+
 {% if section.settings.on %}
 
-  {% comment %} <div class="container-text mobi">
-    {{ section.settings.text_mobile | replace: "<p", "<span" | replace: "</p", "</span" }}
-  </div> {% endcomment %}
   <div class="container-text">
-    {{ section.settings.text | replace: "<p", "<span" | replace: "</p", "</span" }}
+    {{ bar_text | replace: "<p", "<span" | replace: "</p", "</span" }}
   </div>
 
 {% endif %}
@@ -29,6 +33,15 @@
         "type": "richtext",
         "id": "text_mobile",
         "label": "Add a text here for mobile"
+      }, {
+        "type": "text",
+        "id": "override_handle",
+        "label": "Page handle to override on",
+        "info": "The part of the page URL after /pages/. Leave empty to show the same message everywhere."
+      }, {
+        "type": "richtext",
+        "id": "override_text",
+        "label": "Message for that page"
       }
     ]
   }

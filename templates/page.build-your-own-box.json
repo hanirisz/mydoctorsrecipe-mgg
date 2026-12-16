@@ -496,7 +496,11 @@
         "life_image": "shopify://shop_images/website.png",
         "life_cta": "Build your box",
         "faq_cta_text": "Ready to put your box together?",
-        "faq_cta": "Build your box"
+        "faq_cta": "Build your box",
+        "hide_referral": true,
+        "review_score": 5,
+        "review_text": "",
+        "review_url": ""
       }
     }
   },

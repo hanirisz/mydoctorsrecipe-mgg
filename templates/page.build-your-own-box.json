@@ -374,7 +374,7 @@
             "answer": "<p>Your box is packed with dry ice and stays frozen for 24 to 36 hours, so a short delay is not a problem. Move the tubs to your freezer as soon as you can after the box arrives.</p>"
           }
         },
-        "review_harriet": {
+        "rev_harriet": {
           "type": "review",
           "settings": {
             "stars": 5,
@@ -384,7 +384,7 @@
             "verified": true
           }
         },
-        "review_marilia": {
+        "rev_marilia_mum": {
           "type": "review",
           "settings": {
             "stars": 5,
@@ -394,23 +394,83 @@
             "verified": true
           }
         },
-        "review_mrsc": {
+        "rev_rona": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "<p>Very tasty and nutritious. Thank you to the people who developed such a nice food for us cancer patients. 10/10</p>",
+            "name": "Rona P.",
+            "detail": "30 May 2025 · Nutri-Scoop® Cappuccino 100ml",
+            "verified": true
+          }
+        },
+        "rev_marilia_peace": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "<p>Delicious! My mom has dementia and she loves these. She refuses to eat any real food so it really gives us so much peace of mind that she is getting nutrients and calories while enjoying her food. Great product and we will definitely be stocking up!</p>",
+            "name": "Marilia D.",
+            "detail": "8 August 2025 · Nutri-Scoop® Chocolate 100ml",
+            "verified": true
+          }
+        },
+        "rev_mrsc": {
           "type": "review",
           "settings": {
             "stars": 4,
             "quote": "<p>Lovely texture and flavours. I have achalasia and was easy to swallow.</p>",
             "name": "Mrs C.",
-            "detail": "23 October 2025 · Nutri-Ice®",
+            "detail": "23 October 2025 · The Nutri-Ice® Super Set",
             "verified": true
           }
         },
-        "review_jennifer": {
+        "rev_jennifer_appetite": {
           "type": "review",
           "settings": {
             "stars": 5,
             "quote": "<p>May have restored lost appetite.</p>",
             "name": "Jennifer C.",
             "detail": "24 April 2026 · The Full Scoop Bundle",
+            "verified": true
+          }
+        },
+        "rev_mick": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "<p>Excellent product. Eaten within 24 hours. Arrived at -5°C.</p>",
+            "name": "Mick D.",
+            "detail": "15 August 2025 · Nutri-Scoop® Chocolate 100ml",
+            "verified": true
+          }
+        },
+        "rev_marilia_strawberry": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "<p>Good flavour! Devoured in a second!</p>",
+            "name": "Marilia D.",
+            "detail": "8 August 2025 · Nutri-Scoop® Strawberry 100ml",
+            "verified": true
+          }
+        },
+        "rev_tracey": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "<p>So far my husband is enjoying.</p>",
+            "name": "Tracey S.",
+            "detail": "18 September 2025 · The Daily Nourish Set (7 x 100ml tubs)",
+            "verified": true
+          }
+        },
+        "rev_jennifer_service": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "<p>Excellent product and service.</p>",
+            "name": "Jennifer C.",
+            "detail": "13 June 2026 · The Nutri-Ice® Super Set",
             "verified": true
           }
         }
@@ -442,10 +502,16 @@
         "info_frozen",
         "info_skip",
         "info_flavours",
-        "review_harriet",
-        "review_marilia",
-        "review_mrsc",
-        "review_jennifer",
+        "rev_harriet",
+        "rev_marilia_mum",
+        "rev_rona",
+        "rev_marilia_peace",
+        "rev_mrsc",
+        "rev_jennifer_appetite",
+        "rev_mick",
+        "rev_marilia_strawberry",
+        "rev_tracey",
+        "rev_jennifer_service",
         "faq_free_delivery",
         "faq_minimum",
         "faq_first_box",
@@ -543,12 +609,14 @@
         "faq_cta": "Build your box",
         "hide_referral": true,
         "review_score": 4,
-        "review_text": "3.9 from 19 reviews",
+        "review_text": "",
         "review_url": "",
         "hide_newsletter": true,
         "reviews_eyebrow": "Reviews",
         "reviews_heading": "What customers tell us",
-        "reviews_note": "Verified reviews from our customers. Rated 3.9 from 19 product reviews."
+        "reviews_note": "Verified reviews left by our customers.",
+        "all_ranges_name": "All ranges",
+        "all_ranges_note": "Mix and match across all three ranges in one box."
       }
     }
   },

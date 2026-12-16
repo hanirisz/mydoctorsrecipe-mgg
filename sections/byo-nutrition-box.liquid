@@ -80,6 +80,7 @@
     line-height: 1.6;
     color: var(--byob-body);
   }
+  .byob__lede p + p { margin-top: 16px; }
 
   .byob__btn {
     display: inline-flex;
@@ -380,21 +381,8 @@
     color: var(--byob-muted);
   }
   .byob__size-row b { font-weight: 700; color: var(--byob-ink); text-align: right; white-space: nowrap; }
-  .byob__size-save {
-    font-style: normal;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--byob-green-bg);
-    color: var(--byob-green);
-  }
-  .byob__size-free {
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--byob-green-bg);
-    color: var(--byob-green);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
+  .byob__size-save { font-style: normal; color: var(--byob-green); }
+  .byob__size-free { color: var(--byob-green); letter-spacing: 0.05em; text-transform: uppercase; }
   .byob__size-basis { margin-top: 9px; font-size: 11px; line-height: 1.35; color: var(--byob-muted); }
 
   .byob__pricing-note { margin-top: 14px; font-size: 13px; color: var(--byob-muted); line-height: 1.5; }
@@ -406,48 +394,81 @@
     shopify-forms-embed { display: none !important; }
   {%- endif -%}
 
-  .byob__filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-
-  .byob__range-note:not(:empty) {
-    margin-bottom: 20px;
+  .byob__rangepick {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 11px;
+    margin-bottom: 22px;
   }
-  .byob__range-line {
+
+  .byob__pick {
     display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding: 13px 15px;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 12px;
+    text-align: left;
     border-radius: var(--byob-radius-sm);
-    border: 1px solid var(--byob-rule-soft);
+    border: 1.5px solid var(--byob-rule);
     background: #ffffff;
-    font-size: 13px;
-    line-height: 1.5;
-    color: var(--byob-muted);
+    transition: border-color 0.15s ease, background 0.15s ease;
   }
-  .byob__range-line--solo { grid-column: 1 / -1; }
-  .byob__range-line b {
+  .byob__pick:hover { border-color: var(--byob-gold-light); }
+  .byob__pick[aria-pressed="true"] { border-color: var(--byob-gold-deep); background: var(--byob-cream); }
+
+  .byob__pick-media {
+    position: relative;
+    flex: 0 0 auto;
+    width: 62px;
+    height: 62px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid var(--byob-rule-soft);
+    overflow: hidden;
+  }
+  .byob__pick-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 5px;
+    box-sizing: border-box;
+    object-fit: contain;
+  }
+  .byob__pick-media--all { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; padding: 3px; gap: 2px; }
+  .byob__pick-media--all img {
+    position: static;
+    width: 100%;
+    height: 100%;
+    padding: 1px;
+    border-radius: 6px;
+    background: #ffffff;
+  }
+  .byob__pick-media--all img:nth-child(3) { grid-column: 1 / -1; }
+
+  .byob__pick-text { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .byob__pick-name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
     font-size: 14px;
     font-weight: 700;
-    letter-spacing: 0.01em;
+    line-height: 1.25;
     color: var(--byob-ink);
   }
-
-  .byob__filter {
-    padding: 10px 17px;
+  .byob__pick-n {
+    flex: 0 0 auto;
+    min-width: 20px;
+    padding: 1px 6px;
     border-radius: 999px;
-    border: 1px solid var(--byob-rule);
-    background: #ffffff;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--byob-body);
-    transition: all 0.15s ease;
+    background: var(--byob-ink);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
   }
+  .byob__pick-note { font-size: 12px; line-height: 1.45; color: var(--byob-muted); }
 
-  .byob__filter:hover { border-color: var(--byob-gold-light); }
-  .byob__filter[aria-pressed="true"] { background: var(--byob-ink); border-color: var(--byob-ink); color: #ffffff; }
-  .byob__filter-n { opacity: 0.55; margin-left: 5px; font-size: 12px; }
 
   /* Sits in the flow above the grid by default. The sticky right hand
      summary already carries the running count and total on desktop, and
@@ -812,18 +833,10 @@
     text-align: center;
   }
   .byob__summary-free {
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--byob-green-bg);
     color: var(--byob-green);
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-  }
-  .byob__summary-row--save span:last-child {
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: var(--byob-green-bg);
   }
   .byob__summary-saveline {
     margin-top: 11px;
@@ -1028,9 +1041,52 @@
 
   .byob__reviews {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 48px) / 4);
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .byob__reviews::-webkit-scrollbar { display: none; }
+  .byob__review { scroll-snap-align: start; }
+
+  .byob__slider-foot {
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 16px;
   }
+  .byob__slider-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1.5px solid var(--byob-rule);
+    background: #ffffff;
+    color: var(--byob-ink);
+    transition: border-color 0.15s ease, opacity 0.15s ease;
+  }
+  .byob__slider-arrow svg { width: 19px; height: 19px; }
+  .byob__slider-arrow:hover:not([disabled]) { border-color: var(--byob-gold-deep); }
+  .byob__slider-arrow[disabled] { opacity: 0.3; cursor: not-allowed; }
+
+  .byob__dots { display: flex; align-items: center; gap: 7px; }
+  .byob__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 0;
+    padding: 0;
+    background: var(--byob-rule);
+    transition: background 0.15s ease, width 0.15s ease;
+  }
+  .byob__dot[aria-current="true"] { width: 22px; border-radius: 999px; background: var(--byob-ink); }
   .byob__review {
     display: flex;
     flex-direction: column;
@@ -1330,9 +1386,13 @@
     .byob__life-body p { font-size: 15px !important; line-height: 1.7; }
     .byob__life-body p { margin: 0 0 18px; }
     .byob__life-text .byob__btn { width: 100%; margin-top: 2px; }
-    .byob__range-note:not(:empty) { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-    .byob__reviews { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .byob__rangepick { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 18px; }
+    .byob__pick { padding: 11px; gap: 12px; }
+    .byob__pick-media { width: 56px; height: 56px; }
+    .byob__reviews { grid-auto-columns: 84%; gap: 12px; }
     .byob__review { padding: 18px; }
+    .byob__slider-foot { margin-top: 18px; gap: 12px; }
+    .byob__slider-arrow { width: 38px; height: 38px; }
     .byob__range-line { padding: 12px 14px; }
     .byob__faq-foot { margin-top: 26px; }
     .byob__faq-foot .byob__btn { width: 100%; }
@@ -1439,7 +1499,6 @@
     .byob__tracker-count, .byob__tracker-money { font-size: 13px; }
     .byob__tracker-money small { font-size: 11px; }
     .byob__filters { gap: 6px; margin-bottom: 14px; }
-    .byob__filter { padding: 6px 11px; font-size: 12px; }
     .byob__filter-n { font-size: 11px; margin-left: 4px; }
     .byob__bar-main { font-size: 13px; line-height: 1.3; }
     .byob__bar-sub { font-size: 11px; gap: 2px 8px; }
@@ -1645,6 +1704,37 @@
 ]
 {%- endcapture -%}
 
+{%- capture byob_ranges -%}
+[
+{%- for block in range_blocks -%}
+  {%- unless forloop.first -%},{%- endunless -%}
+  {%- liquid
+    assign pick_key = block.settings.range_name | handle | prepend: 'range-'
+    assign pick_img = blank
+    if block.settings.image != blank
+      assign pick_img = block.settings.image
+    elsif block.settings.collection != blank and block.settings.collection.featured_image != blank
+      assign pick_img = block.settings.collection.featured_image
+    elsif block.settings.products != blank
+      for p in block.settings.products limit: 1
+        assign pick_img = p.featured_image
+      endfor
+    elsif block.settings.collection != blank
+      for p in block.settings.collection.products limit: 1
+        assign pick_img = p.featured_image
+      endfor
+    endif
+  -%}
+  {
+    "id": {{ pick_key | json }},
+    "name": {{ block.settings.range_name | json }},
+    "note": {{ block.settings.tagline | json }},
+    "image": {%- if pick_img != blank -%}{{ pick_img | image_url: width: 300 | json }}{%- else -%}""{%- endif -%}
+  }
+{%- endfor -%}
+]
+{%- endcapture -%}
+
 {%- capture byob_sizes -%}
 [
 {%- for block in size_blocks -%}
@@ -1683,6 +1773,7 @@
   data-cart-refresh-fn="{{ section.settings.cart_refresh_fn | default: 'get_cart_details' | escape }}"
 >
   <script type="application/json" data-byob-products>{{ byob_products }}</script>
+  <script type="application/json" data-byob-ranges>{{ byob_ranges }}</script>
   <script type="application/json" data-byob-sizes>{{ byob_sizes }}</script>
   <script type="application/json" data-byob-freqs>{{ byob_freqs }}</script>
 
@@ -1865,8 +1956,7 @@
                 <p class="byob__panel-hint">{{ section.settings.flavour_hint }}</p>
               {%- endif -%}
 
-              <div class="byob__filters" data-byob-filters></div>
-              <div class="byob__range-note" data-byob-range-note></div>
+              <div class="byob__rangepick" data-byob-filters></div>
 
               <div class="byob__tracker">
                 <div class="byob__tracker-row">
@@ -2077,7 +2167,8 @@
           {%- endif -%}
         </div>
 
-        <div class="byob__reviews">
+        <div class="byob__slider" data-byob-slider>
+          <div class="byob__reviews" data-byob-track>
           {%- for block in review_blocks -%}
             <figure class="byob__review" {{ block.shopify_attributes }}>
               {%- assign stars = block.settings.stars | default: 5 -%}
@@ -2104,6 +2195,17 @@
               </figcaption>
             </figure>
           {%- endfor -%}
+          </div>
+
+          <div class="byob__slider-foot" data-byob-slider-foot hidden>
+            <button class="byob__slider-arrow" type="button" data-byob-slide="-1" aria-label="Previous reviews">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="byob__dots" data-byob-dots></div>
+            <button class="byob__slider-arrow" type="button" data-byob-slide="1" aria-label="More reviews">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -2233,6 +2335,7 @@
         }
 
         var PRODUCTS = read('[data-byob-products]');
+        var RANGE_CARDS = read('[data-byob-ranges]');
         var SIZES = read('[data-byob-sizes]');
         var FREQS = read('[data-byob-freqs]');
         var CURRENCY = root.dataset.currency || 'GBP';
@@ -2245,6 +2348,8 @@
         var SUM_SAVE = {{ section.settings.summary_save | default: 'You save [amount] on every box.' | json }};
         var SUM_RENEW = {{ section.settings.summary_renew | json }};
         var TUBS_PER_WEEK = {{ section.settings.tubs_per_week | json }};
+        var ALL_RANGES_NAME = {{ section.settings.all_ranges_name | default: 'All ranges' | json }};
+        var ALL_RANGES_NOTE = {{ section.settings.all_ranges_note | json }};
         var RANGE_NOTES = {
           {%- for block in range_blocks -%}
             {%- unless forloop.first -%},{%- endunless -%}
@@ -2375,6 +2480,13 @@
           }).join('');
         }
 
+        function rangeCardById(id) {
+          for (var i = 0; i < RANGE_CARDS.length; i++) {
+            if (RANGE_CARDS[i].id === id) return RANGE_CARDS[i];
+          }
+          return null;
+        }
+
         function renderFilters() {
           var counts = { all: 0 };
           var ranges = [];
@@ -2391,29 +2503,35 @@
             counts.all += state.picks[id];
           });
 
-          var items = [{ id: 'all', name: 'All ranges' }].concat(ranges);
+          var items = [{ id: 'all', name: ALL_RANGES_NAME }].concat(ranges);
           el('[data-byob-filters]').innerHTML = items.map(function (r) {
             var n = counts[r.id] || 0;
-            return '<button class="byob__filter" type="button" data-filter="' + esc(r.id) + '" aria-pressed="' + (state.filter === r.id) + '">' +
-              esc(r.name) + (n > 0 ? '<span class="byob__filter-n">' + n + '</span>' : '') +
+            var card = rangeCardById(r.id);
+            var label = (card && card.name) ? card.name : r.name;
+            var note = r.id === 'all' ? ALL_RANGES_NOTE : (RANGE_NOTES[r.id] || '');
+            var media;
+            if (r.id === 'all') {
+              var shots = RANGE_CARDS.filter(function (c) { return c.image; }).slice(0, 3);
+              media = shots.length
+                ? '<span class="byob__pick-media byob__pick-media--all">' + shots.map(function (c) {
+                    return '<img src="' + esc(c.image) + '" alt="" loading="lazy">';
+                  }).join('') + '</span>'
+                : '';
+            } else {
+              media = card && card.image
+                ? '<span class="byob__pick-media"><img src="' + esc(card.image) + '" alt="" loading="lazy"></span>'
+                : '';
+            }
+            return '<button class="byob__pick" type="button" data-filter="' + esc(r.id) + '" aria-pressed="' + (state.filter === r.id) + '">' +
+              media +
+              '<span class="byob__pick-text">' +
+                '<span class="byob__pick-name">' + esc(label) +
+                  (n > 0 ? '<span class="byob__pick-n">' + n + '</span>' : '') +
+                '</span>' +
+                (note ? '<span class="byob__pick-note">' + esc(note) + '</span>' : '') +
+              '</span>' +
             '</button>';
           }).join('');
-
-          var noteBox = el('[data-byob-range-note]');
-          if (!noteBox) return;
-          if (state.filter === 'all') {
-            noteBox.innerHTML = ranges.map(function (r) {
-              return RANGE_NOTES[r.id]
-                ? '<span class="byob__range-line"><b>' + esc(r.name) + '</b> ' + esc(RANGE_NOTES[r.id]) + '</span>'
-                : '';
-            }).join('');
-          } else {
-            var oneName = (ranges.filter(function (r) { return r.id === state.filter; })[0] || {}).name || '';
-            noteBox.innerHTML = RANGE_NOTES[state.filter]
-              ? '<span class="byob__range-line byob__range-line--solo"><b>' + esc(oneName) + '</b>' +
-                esc(RANGE_NOTES[state.filter]) + '</span>'
-              : '';
-          }
         }
 
         function renderGrid() {
@@ -3076,7 +3194,65 @@
         window.addEventListener('scroll', checkBar, { passive: true });
         window.addEventListener('resize', checkBar);
 
+        var track = el('[data-byob-track]');
+        var sliderFoot = el('[data-byob-slider-foot]');
+
+        function pageCount() {
+          if (!track) return 1;
+          return Math.max(1, Math.round(track.scrollWidth / track.clientWidth));
+        }
+
+        function currentPage() {
+          if (!track || !track.clientWidth) return 0;
+          return Math.round(track.scrollLeft / track.clientWidth);
+        }
+
+        function renderSlider() {
+          if (!track || !sliderFoot) return;
+          var pages = pageCount();
+          sliderFoot.hidden = pages < 2;
+          if (pages < 2) return;
+          var page = Math.min(currentPage(), pages - 1);
+          var dots = el('[data-byob-dots]');
+          if (dots.children.length !== pages) {
+            var html = '';
+            for (var i = 0; i < pages; i++) {
+              html += '<button class="byob__dot" type="button" data-byob-dot="' + i + '" aria-label="Reviews page ' + (i + 1) + '"></button>';
+            }
+            dots.innerHTML = html;
+          }
+          [].forEach.call(dots.children, function (d, i) {
+            d.setAttribute('aria-current', i === page ? 'true' : 'false');
+          });
+          root.querySelectorAll('[data-byob-slide]').forEach(function (btn) {
+            var dir = parseInt(btn.dataset.byobSlide, 10);
+            btn.disabled = dir < 0 ? page === 0 : page >= pages - 1;
+          });
+        }
+
+        if (track) {
+          var sliderTimer;
+          track.addEventListener('scroll', function () {
+            clearTimeout(sliderTimer);
+            sliderTimer = setTimeout(renderSlider, 90);
+          }, { passive: true });
+          window.addEventListener('resize', function () {
+            clearTimeout(sliderTimer);
+            sliderTimer = setTimeout(renderSlider, 150);
+          });
+          root.addEventListener('click', function (e) {
+            var arrow = e.target.closest('[data-byob-slide]');
+            if (arrow) {
+              track.scrollLeft += parseInt(arrow.dataset.byobSlide, 10) * track.clientWidth;
+              return;
+            }
+            var dot = e.target.closest('[data-byob-dot]');
+            if (dot) track.scrollLeft = parseInt(dot.dataset.byobDot, 10) * track.clientWidth;
+          });
+        }
+
         renderAll();
+        renderSlider();
         checkBar();
       });
     }
@@ -3140,6 +3316,8 @@
     { "type": "text", "id": "freq_delivery", "label": "Delivery card shipping line", "default": "Free frozen delivery" },
     { "type": "text", "id": "step_three_label", "label": "Step 3 label", "default": "Step 3" },
     { "type": "text", "id": "flavour_heading", "label": "Step 3 heading", "default": "Choose your favourites" },
+    { "type": "text", "id": "all_ranges_name", "label": "All ranges card title", "default": "All ranges" },
+    { "type": "text", "id": "all_ranges_note", "label": "All ranges card line", "default": "Mix and match across all three ranges in one box." },
     { "type": "text", "id": "flavour_hint", "label": "Step 3 hint", "default": "Add as many of any flavour as you like. Your choices are kept when you switch filters." },
     {
       "type": "select",

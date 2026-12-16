@@ -27,7 +27,8 @@
             "unit_label": "100ml tub",
             "description": "<p>Naturally sweetened with date syrup and fruit, with no refined sugars and more fibre than traditional ice cream. The original range, made for people who are unwell, in treatment or recovering.</p>",
             "specs": "No refined sugars, Higher in fibre",
-            "link_label": "Browse Nutri-Ice flavours"
+            "link_label": "Browse Nutri-Ice flavours",
+            "tagline": "High-calorie, high-protein ice cream, naturally sweetened with dates and fruit."
           }
         },
         "range_nutri_scoop": {
@@ -45,7 +46,8 @@
             "unit_label": "100ml tub",
             "description": "<p>Made with double cream, whole milk, whey protein and real bananas, strawberries, dark chocolate and vanilla bean paste. Contains a small amount of refined sugar and is built for everyday enjoyment with added benefits.</p>",
             "specs": "Double cream base, Whey protein, Everyday treat",
-            "link_label": "Browse Nutri-Scoop flavours"
+            "link_label": "Browse Nutri-Scoop flavours",
+            "tagline": "High-calorie, high-protein ice cream."
           }
         },
         "range_smile_heroes": {
@@ -62,7 +64,8 @@
             "unit_label": "100ml tub",
             "description": "<p>Made for children, using the same base as Nutri-Scoop with the DJK+ vitamin and mineral levels adjusted to suit children's dietary needs. Over 300 calories and more than 10g of protein per tub.</p>",
             "specs": "For children, 300+ calories, 10g+ protein",
-            "link_label": "Browse Smile Heroes flavours"
+            "link_label": "Browse Smile Heroes flavours",
+            "tagline": "Fortified ice cream specially developed for children."
           }
         },
         "flavour_ni_vanilla": {
@@ -218,7 +221,8 @@
             "title": "Every 4 weeks",
             "subtitle": "Around three tubs a week",
             "discount_percent": 15,
-            "selling_plan_id": "715238637953"
+            "selling_plan_id": "715238637953",
+            "weeks": 4
           }
         },
         "freq_8": {
@@ -227,7 +231,8 @@
             "title": "Every 8 weeks",
             "subtitle": "A steadier pace",
             "discount_percent": 10,
-            "selling_plan_id": "715238670721"
+            "selling_plan_id": "715238670721",
+            "weeks": 8
           }
         },
         "freq_12": {
@@ -236,7 +241,8 @@
             "title": "Every 12 weeks",
             "subtitle": "For a slower pace or a full freezer",
             "discount_percent": 5,
-            "selling_plan_id": "715238703489"
+            "selling_plan_id": "715238703489",
+            "weeks": 12
           }
         },
         "promise_frozen": {
@@ -385,11 +391,11 @@
         "hero_image_three": "",
         "hero_ratio": "1 / 1",
         "step_one": "Pick a size",
-        "step_two": "Mix your flavours",
-        "step_three": "Choose delivery",
+        "step_two": "Choose delivery",
+        "step_three": "Mix your flavours",
         "step_one_label": "Step 1",
         "size_heading": "Choose your box size",
-        "size_hint": "Prices below assume delivery every 4 weeks, the schedule with the biggest saving. You can pick a different schedule in step 3.",
+        "size_hint": "Prices below assume delivery every 4 weeks, the schedule with the biggest saving. You can pick a different schedule in step 2.",
         "pricing_note": "Free delivery on every subscription box, whatever size and schedule you choose.",
         "step_two_label": "Step 2",
         "flavour_heading": "Choose your favourites",
@@ -436,7 +442,14 @@
         "success_color": "#2f6b44",
         "success_background": "#eaf4ec",
         "warning_color": "#8a5a16",
-        "warning_background": "#fdf0db"
+        "warning_background": "#fdf0db",
+        "size_delivery": "FREE",
+        "size_basis": "Based on delivery every four weeks.",
+        "tubs_per_week": "Around [count] [tubs] a week",
+        "freq_delivery": "Free frozen delivery",
+        "summary_unit": "100ml tubs",
+        "summary_save": "You save [amount] on every box.",
+        "summary_renew": "Your subscription renews automatically [frequency]. Skip a delivery or cancel whenever you need to. No minimum commitment."
       }
     }
   },

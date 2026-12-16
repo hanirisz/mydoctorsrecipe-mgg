@@ -350,14 +350,41 @@
 
   .byob__size-count { font-size: 32px; font-weight: 700; color: var(--byob-ink); line-height: 1.05; }
   .byob__size-label { font-size: 13px; color: var(--byob-muted); }
-  .byob__size-rrp { margin-top: 9px; font-size: 14px; color: var(--byob-muted); }
-  .byob__size-from { font-size: 15px; font-weight: 700; color: var(--byob-ink); }
+
+  .byob__size-price { display: block; margin-top: 11px; }
+  .byob__size-was {
+    display: block;
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--byob-muted);
+    text-decoration: line-through;
+  }
+  .byob__size-now { display: block; font-size: 19px; font-weight: 700; line-height: 1.25; color: var(--byob-ink); }
+
+  .byob__size-rows { display: block; margin-top: 11px; border-top: 1px solid var(--byob-rule-soft); }
+  .byob__size-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding-block: 7px;
+    border-bottom: 1px solid var(--byob-rule-soft);
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--byob-muted);
+  }
+  .byob__size-row b { font-weight: 700; color: var(--byob-ink); text-align: right; white-space: nowrap; }
   .byob__size-save { font-style: normal; color: var(--byob-green); }
-  .byob__size-basis { margin-top: 5px; font-size: 11px; line-height: 1.35; color: var(--byob-muted); }
+  .byob__size-free { letter-spacing: 0.04em; text-transform: uppercase; }
+  .byob__size-basis { margin-top: 9px; font-size: 11px; line-height: 1.35; color: var(--byob-muted); }
 
   .byob__pricing-note { margin-top: 14px; font-size: 13px; color: var(--byob-muted); line-height: 1.5; }
 
-  .byob__filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .byob__filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+  .byob__range-note:not(:empty) { margin-bottom: 18px; display: grid; gap: 4px; }
+  .byob__range-line { font-size: 13px; line-height: 1.5; color: var(--byob-muted); }
+  .byob__range-line b { font-weight: 700; color: var(--byob-ink); }
 
   .byob__filter {
     padding: 10px 17px;
@@ -624,6 +651,24 @@
   .byob__freq-text { flex: 1 1 auto; min-width: 0; }
   .byob__freq-title { display: block; font-size: 17px; font-weight: 700; line-height: 1.3; color: var(--byob-ink); }
   .byob__freq-sub { display: block; margin-top: 3px; font-size: 14px; line-height: 1.4; color: var(--byob-muted); }
+  .byob__freq-ship {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--byob-green);
+  }
+  .byob__freq-ship::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: 0 0 auto;
+  }
   .byob__freq-right { flex: 0 0 auto; text-align: right; }
 
   .byob__freq-off {
@@ -651,7 +696,9 @@
 
   .byob__summary-top { padding: 20px 22px; background: var(--byob-cream); border-bottom: 1px solid var(--byob-rule-soft); }
   .byob__summary-title { font-size: 21px; font-weight: 700; color: var(--byob-ink); }
-  .byob__summary-sub { font-size: 13px; color: var(--byob-muted); margin-top: 2px; }
+  .byob__summary-sub { font-size: 13px; color: var(--byob-muted); margin-top: 4px; }
+  .byob__summary-line { display: block; line-height: 1.45; }
+  .byob__summary-line b { font-weight: 700; color: var(--byob-ink); }
   .byob__summary-body { padding: 20px 22px; }
   .byob__summary-empty { font-size: 14px; color: var(--byob-muted); }
 
@@ -710,6 +757,25 @@
 
   .byob__summary-cta { margin-top: 18px; }
   .byob__summary-todo { margin-top: 11px; font-size: 13px; color: var(--byob-muted); text-align: center; line-height: 1.5; }
+  .byob__summary-renew:not(:empty) {
+    margin-top: 9px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--byob-muted);
+    text-align: center;
+  }
+  .byob__summary-free { font-weight: 700; color: var(--byob-green); letter-spacing: 0.04em; text-transform: uppercase; }
+  .byob__summary-saveline {
+    margin-top: 11px;
+    padding: 10px 12px;
+    border-radius: var(--byob-radius-sm);
+    background: var(--byob-green-bg);
+    color: var(--byob-green);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+  }
 
   .byob__promises {
     margin-top: 16px;
@@ -1183,8 +1249,18 @@
     .byob__size { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 4px 14px; padding: 16px; }
     .byob__size-count { font-size: 26px; }
     .byob__size-label { flex: 1 1 auto; }
-    .byob__size-rrp { margin-top: 0; width: 100%; font-size: 13px; }
-    .byob__size-basis { width: 100%; margin-top: 2px; }
+    .byob__size-price {
+      width: 100%;
+      margin-top: 2px;
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .byob__size-now { font-size: 17px; }
+    .byob__size-rows { width: 100%; margin-top: 8px; }
+    .byob__size-row { padding-block: 6px; }
+    .byob__size-basis { width: 100%; margin-top: 8px; }
 
     .byob__flavours { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .byob__flavour-media { aspect-ratio: 4 / 3; }
@@ -1426,6 +1502,7 @@
     "id": {{ block.id | json }},
     "title": {{ block.settings.title | json }},
     "sub": {{ block.settings.subtitle | json }},
+    "weeks": {{ block.settings.weeks | json }},
     "discount": {{ block.settings.discount_percent | json }},
     "sellingPlan": {{ block.settings.selling_plan_id | strip | json }}
   }
@@ -1585,9 +1662,20 @@
               {%- endif -%}
             </div>
 
-            <div class="byob__panel" data-byob-panel="panelFlavours">
+            <div class="byob__panel" data-byob-panel="panelDelivery">
               <div class="byob__panel-head">
                 <span class="byob__panel-step">{{ section.settings.step_two_label | default: 'Step 2' }}</span>
+                <h2 class="byob__panel-title">{{ section.settings.delivery_heading | default: 'Choose your delivery' }}</h2>
+              </div>
+              {%- if section.settings.delivery_hint != blank -%}
+                <p class="byob__panel-hint">{{ section.settings.delivery_hint }}</p>
+              {%- endif -%}
+              <div class="byob__freqs" data-byob-freqs-grid></div>
+            </div>
+
+            <div class="byob__panel" data-byob-panel="panelFlavours">
+              <div class="byob__panel-head">
+                <span class="byob__panel-step">{{ section.settings.step_three_label | default: 'Step 3' }}</span>
                 <h2 class="byob__panel-title">{{ section.settings.flavour_heading | default: 'Mix your flavours' }}</h2>
               </div>
               {%- if section.settings.flavour_hint != blank -%}
@@ -1595,6 +1683,7 @@
               {%- endif -%}
 
               <div class="byob__filters" data-byob-filters></div>
+              <div class="byob__range-note" data-byob-range-note></div>
 
               <div class="byob__tracker">
                 <div class="byob__tracker-row">
@@ -1606,17 +1695,6 @@
 
               <div data-byob-notice></div>
               <div class="byob__flavours" data-byob-grid></div>
-            </div>
-
-            <div class="byob__panel" data-byob-panel="panelDelivery">
-              <div class="byob__panel-head">
-                <span class="byob__panel-step">{{ section.settings.step_three_label | default: 'Step 3' }}</span>
-                <h2 class="byob__panel-title">{{ section.settings.delivery_heading | default: 'Choose your delivery' }}</h2>
-              </div>
-              {%- if section.settings.delivery_hint != blank -%}
-                <p class="byob__panel-hint">{{ section.settings.delivery_hint }}</p>
-              {%- endif -%}
-              <div class="byob__freqs" data-byob-freqs-grid></div>
             </div>
 
           </div>
@@ -1635,6 +1713,7 @@
                     <span class="byob__btn-text" data-byob-add-label>{{ section.settings.add_label | default: 'Add box to cart' }}</span>
                   </button>
                   <p class="byob__summary-todo" data-byob-todo></p>
+                  <p class="byob__summary-renew" data-byob-renew></p>
                 </div>
 
                 {%- if promise_blocks.size > 0 -%}
@@ -1879,6 +1958,20 @@
         var CURRENCY = root.dataset.currency || 'GBP';
         var BEHAVIOUR = root.dataset.cartBehaviour || 'drawer';
         var REDIRECT = root.dataset.redirectUrl || '/cart';
+        var SIZE_DELIVERY = {{ section.settings.size_delivery | default: 'FREE' | json }};
+        var SIZE_BASIS = {{ section.settings.size_basis | json }};
+        var FREQ_DELIVERY = {{ section.settings.freq_delivery | json }};
+        var SUM_UNIT = {{ section.settings.summary_unit | default: '100ml tubs' | json }};
+        var SUM_SAVE = {{ section.settings.summary_save | default: 'You save [amount] on every box.' | json }};
+        var SUM_RENEW = {{ section.settings.summary_renew | json }};
+        var TUBS_PER_WEEK = {{ section.settings.tubs_per_week | json }};
+        var RANGE_NOTES = {
+          {%- for block in range_blocks -%}
+            {%- unless forloop.first -%},{%- endunless -%}
+            {%- assign note_key = block.settings.range_name | handle | prepend: 'range-' -%}
+            {{ note_key | json }}: {{ block.settings.tagline | json }}
+          {%- endfor -%}
+        };
 
         if (!SIZES.length || !FREQS.length) return;
 
@@ -1983,13 +2076,21 @@
             var rrp = s.tubs * unit.min;
             var per = unitAfter(unit.min, best.discount || 0) * s.tubs;
             var fromWord = unit.uniform ? '' : 'From ';
+            var perTub = unitAfter(unit.min, best.discount || 0);
             return '<button class="byob__size" type="button" data-size="' + s.tubs + '" aria-pressed="' + (state.size === s.tubs) + '">' +
               (s.tag ? '<span class="byob__size-tag">' + esc(s.tag) + '</span>' : '') +
               '<span class="byob__size-count">' + s.tubs + '</span>' +
               '<span class="byob__size-label">tubs</span>' +
-              '<span class="byob__size-rrp">' + fromWord + money(rrp) + ' of tubs</span>' +
-              '<span class="byob__size-from">From ' + money(per) + ' <em class="byob__size-save">save ' + money(rrp - per) + '</em></span>' +
-              '<span class="byob__size-basis">per delivery, ' + esc(best.title || '').toLowerCase() + ' at ' + (best.discount || 0) + '% off</span>' +
+              '<span class="byob__size-price">' +
+                '<span class="byob__size-was">' + money(rrp) + '</span>' +
+                '<span class="byob__size-now">' + fromWord + money(per) + '</span>' +
+              '</span>' +
+              '<span class="byob__size-rows">' +
+                '<span class="byob__size-row">Price per tub <b>' + fromWord.toLowerCase() + money(perTub) + '</b></span>' +
+                '<span class="byob__size-row">Save up to <b class="byob__size-save">' + money(rrp - per) + '</b></span>' +
+                '<span class="byob__size-row">Frozen delivery <b class="byob__size-free">' + esc(SIZE_DELIVERY) + '</b></span>' +
+              '</span>' +
+              (SIZE_BASIS ? '<span class="byob__size-basis">' + esc(SIZE_BASIS) + '</span>' : '') +
             '</button>';
           }).join('');
         }
@@ -2017,6 +2118,20 @@
               esc(r.name) + (n > 0 ? '<span class="byob__filter-n">' + n + '</span>' : '') +
             '</button>';
           }).join('');
+
+          var noteBox = el('[data-byob-range-note]');
+          if (!noteBox) return;
+          if (state.filter === 'all') {
+            noteBox.innerHTML = ranges.map(function (r) {
+              return RANGE_NOTES[r.id]
+                ? '<span class="byob__range-line"><b>' + esc(r.name) + '</b> ' + esc(RANGE_NOTES[r.id]) + '</span>'
+                : '';
+            }).join('');
+          } else {
+            noteBox.innerHTML = RANGE_NOTES[state.filter]
+              ? '<span class="byob__range-line">' + esc(RANGE_NOTES[state.filter]) + '</span>'
+              : '';
+          }
         }
 
         function renderGrid() {
@@ -2105,32 +2220,44 @@
             notice = '<div class="byob__notice byob__notice--ok">' +
               '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
               '<span>Your box is full.</span>' +
-              '<button class="byob__notice-cta" type="button" data-jump="panelDelivery">Choose delivery</button>' +
+              (state.frequency ? '' : '<button class="byob__notice-cta" type="button" data-jump="panelDelivery">Choose delivery</button>') +
             '</div>';
           }
           el('[data-byob-notice]').innerHTML = notice;
         }
 
+        function tubsAWeek(weeks) {
+          if (state.size === null || !weeks || !TUBS_PER_WEEK) return '';
+          var n = state.size / weeks;
+          var shown = n < 1 ? Math.round(n * 10) / 10 : Math.round(n);
+          return TUBS_PER_WEEK
+            .split('[count]').join(String(shown))
+            .split('[tubs]').join(shown === 1 ? 'tub' : 'tubs');
+        }
+
         function renderFreqs() {
           var ready = state.size !== null && totalTubs() === state.size;
-          var base = ready ? subtotal() : (state.size !== null ? state.size * unitPrice().min : 0);
+          var unit = unitPrice();
+          var base = ready ? subtotal() : (state.size !== null ? state.size * unit.min : 0);
 
           el('[data-byob-freqs-grid]').innerHTML = FREQS.map(function (f) {
             var total = ready
               ? chargedTotal(f.discount)
-              : (state.size !== null ? unitAfter(unitPrice().min, f.discount) * state.size : 0);
+              : (state.size !== null ? unitAfter(unit.min, f.discount) * state.size : 0);
             var saved = base - total;
-            var label = ready ? 'per delivery, saving ' + money(saved)
-              : state.size !== null ? 'estimated for a full ' + state.size + ' tub box'
-              : 'choose a box size first';
+            var label = state.size === null ? 'choose a box size first'
+              : (ready || unit.uniform) ? 'per delivery, saving ' + money(saved)
+              : 'estimated, saving ' + money(saved);
+            var sub = tubsAWeek(f.weeks) || f.sub;
             return '<button class="byob__freq" type="button" data-freq="' + esc(f.id) + '" aria-pressed="' + (state.frequency === f.id) + '">' +
               '<span class="byob__freq-radio"></span>' +
               '<span class="byob__freq-text">' +
                 '<span class="byob__freq-title">' + esc(f.title) + '</span>' +
-                '<span class="byob__freq-sub">' + esc(f.sub) + '</span>' +
+                (sub ? '<span class="byob__freq-sub">' + esc(sub) + '</span>' : '') +
+                (FREQ_DELIVERY ? '<span class="byob__freq-ship">' + esc(FREQ_DELIVERY) + '</span>' : '') +
               '</span>' +
               '<span class="byob__freq-right">' +
-                '<span class="byob__freq-off">' + f.discount + '% off</span>' +
+                '<span class="byob__freq-off">Save ' + f.discount + '%</span>' +
                 '<span class="byob__freq-total">' + (base > 0 ? money(total) : '&mdash;') + '<small>' + label + '</small></span>' +
               '</span>' +
             '</button>';
@@ -2144,9 +2271,18 @@
           var discounted = freq ? chargedTotal(freq.discount) : sub;
           var saved = sub - discounted;
 
-          el('[data-byob-summary-sub]').textContent = state.size === null
-            ? 'No size chosen yet'
-            : total + ' of ' + state.size + ' tubs';
+          if (state.size === null) {
+            el('[data-byob-summary-sub]').innerHTML = '<span class="byob__summary-line">No size chosen yet</span>';
+          } else {
+            var lines = '<span class="byob__summary-line"><b>' + state.size + ' &times; ' + esc(SUM_UNIT) + '</b></span>';
+            lines += '<span class="byob__summary-line">' + (freq
+              ? 'Delivered ' + esc(freq.title).toLowerCase()
+              : 'Choose a delivery schedule') + '</span>';
+            if (total !== state.size) {
+              lines += '<span class="byob__summary-line">' + total + ' of ' + state.size + ' chosen</span>';
+            }
+            el('[data-byob-summary-sub]').innerHTML = lines;
+          }
 
           var ids = chosenIds();
           if (!ids.length) {
@@ -2164,13 +2300,26 @@
 
           var rows = '';
           if (ids.length) {
-            rows += '<div class="byob__summary-row"><span>' + plural(total, 'tub') + '</span><span>' + money(sub) + '</span></div>';
+            rows += '<div class="byob__summary-row"><span>Standard price</span><span>' + money(sub) + '</span></div>';
             if (freq) {
-              rows += '<div class="byob__summary-row"><span>' + esc(freq.title) + '</span><span>' + freq.discount + '% off</span></div>';
-              rows += '<div class="byob__summary-row byob__summary-row--save"><span>You save</span><span>' + money(saved) + '</span></div>';
-              rows += '<div class="byob__summary-row byob__summary-row--total"><span>Total</span><span>' + money(discounted) + '<small>per delivery</small></span></div>';
+              rows += '<div class="byob__summary-row byob__summary-row--save">' +
+                '<span>Subscription saving (' + freq.discount + '%)</span>' +
+                '<span>&minus;' + money(saved) + '</span></div>';
             } else {
-              rows += '<div class="byob__summary-row"><span>Discount</span><span>Choose a schedule</span></div>';
+              rows += '<div class="byob__summary-row"><span>Subscription saving</span><span>Choose a schedule</span></div>';
+            }
+            if (SIZE_DELIVERY) {
+              rows += '<div class="byob__summary-row">' +
+                '<span>Frozen delivery</span>' +
+                '<span class="byob__summary-free">' + esc(SIZE_DELIVERY) + '</span></div>';
+            }
+            if (freq) {
+              rows += '<div class="byob__summary-row byob__summary-row--total">' +
+                '<span>Total per delivery</span><span>' + money(discounted) + '</span></div>';
+              if (SUM_SAVE && saved > 0) {
+                rows += '<p class="byob__summary-saveline">' +
+                  esc(SUM_SAVE.split('[amount]').join(money(saved))) + '</p>';
+              }
             }
           }
           el('[data-byob-summary-rows]').innerHTML = rows;
@@ -2183,6 +2332,16 @@
           else todo = 'Ready to go.';
 
           el('[data-byob-todo]').textContent = todo;
+
+          var renewBox = el('[data-byob-renew]');
+          if (renewBox) {
+            var renewText = '';
+            if (SUM_RENEW && freq) {
+              renewText = SUM_RENEW.split('[frequency]').join(freq.title.toLowerCase());
+            }
+            renewBox.textContent = renewText;
+          }
+
           el('[data-byob-add]').setAttribute('aria-disabled', isComplete() && !state.busy ? 'false' : 'true');
         }
 
@@ -2202,6 +2361,12 @@
             actionLabel.textContent = 'Choose size';
             action.dataset.target = 'panelSize';
             action.className = 'byob__btn byob__btn--primary';
+          } else if (!state.frequency) {
+            main.textContent = state.size + ' tub box';
+            sub.textContent = 'Pick how often it arrives';
+            actionLabel.textContent = 'Choose delivery';
+            action.dataset.target = 'panelDelivery';
+            action.className = 'byob__btn byob__btn--primary';
           } else if (total < state.size) {
             main.textContent = total + ' of ' + state.size + ' tubs';
             sub.textContent = plural(state.size - total, 'tub') + ' to go';
@@ -2213,12 +2378,6 @@
             sub.textContent = (total - state.size) + ' too many';
             actionLabel.textContent = 'Review box';
             action.dataset.target = 'sheet';
-            action.className = 'byob__btn byob__btn--primary';
-          } else if (!state.frequency) {
-            main.textContent = 'Box full, ' + money(subtotal());
-            sub.textContent = 'Pick how often it arrives';
-            actionLabel.textContent = 'Choose delivery';
-            action.dataset.target = 'panelDelivery';
             action.className = 'byob__btn byob__btn--primary';
           } else {
             var f = currentFreq();
@@ -2238,7 +2397,7 @@
           var total = totalTubs();
           var sheetFreq = currentFreq();
           var sheetPrice;
-          if (sheetFreq && state.frequency) {
+          if (sheetFreq && state.frequency && state.size !== null && total === state.size) {
             var sheetCharged = chargedTotal(sheetFreq.discount);
             var sheetSaved = subtotal() - sheetCharged;
             sheetPrice = money(sheetCharged) + ' per delivery' +
@@ -2273,7 +2432,7 @@
           }
 
           var label, target, cls;
-          if (state.size !== null && total === state.size && !state.frequency) {
+          if (state.size !== null && !state.frequency) {
             label = 'Choose delivery'; target = 'panelDelivery'; cls = 'byob__btn--primary';
           } else if (isComplete()) {
             label = 'Add box to cart'; target = 'add'; cls = 'byob__btn--dark';
@@ -2585,7 +2744,7 @@
           if (rangeJump && root.contains(rangeJump)) {
             state.filter = rangeJump.dataset.byobRangeJump;
             renderFilters(); renderGrid();
-            scrollToPanel(state.size === null ? 'panelSize' : 'panelFlavours');
+            scrollToPanel(state.size === null ? 'panelSize' : (state.frequency ? 'panelFlavours' : 'panelDelivery'));
             return;
           }
 
@@ -2682,17 +2841,24 @@
 
     { "type": "header", "content": "Three step strip" },
     { "type": "text", "id": "step_one", "label": "Step 1", "default": "Pick a size" },
-    { "type": "text", "id": "step_two", "label": "Step 2", "default": "Mix your flavours" },
-    { "type": "text", "id": "step_three", "label": "Step 3", "default": "Choose delivery" },
+    { "type": "text", "id": "step_two", "label": "Step 2", "default": "Choose delivery" },
+    { "type": "text", "id": "step_three", "label": "Step 3", "default": "Mix your flavours" },
 
     { "type": "header", "content": "Builder copy" },
     { "type": "text", "id": "step_one_label", "label": "Step 1 label", "default": "Step 1" },
     { "type": "text", "id": "size_heading", "label": "Step 1 heading", "default": "Choose your box size" },
     { "type": "text", "id": "size_hint", "label": "Step 1 hint", "default": "Prices below assume the schedule with the biggest saving. You can pick a different schedule in step 3." },
+    { "type": "text", "id": "size_delivery", "label": "Step 1 delivery value", "default": "FREE", "info": "Shown on the frozen delivery row of each size card and in the summary." },
+    { "type": "text", "id": "size_basis", "label": "Step 1 basis line", "default": "Based on delivery every four weeks." },
     { "type": "text", "id": "pricing_note", "label": "Pricing note", "default": "Delivery charges are added at checkout." },
     { "type": "text", "id": "step_two_label", "label": "Step 2 label", "default": "Step 2" },
-    { "type": "text", "id": "flavour_heading", "label": "Step 2 heading", "default": "Mix your flavours" },
-    { "type": "text", "id": "flavour_hint", "label": "Step 2 hint", "default": "Add as many of any flavour as you like. Your choices are kept when you switch filters." },
+    { "type": "text", "id": "delivery_heading", "label": "Step 2 heading", "default": "How often would you like your box?" },
+    { "type": "text", "id": "delivery_hint", "label": "Step 2 hint", "default": "The discount applies to the whole box on every delivery, for as long as the subscription is active." },
+    { "type": "text", "id": "tubs_per_week", "label": "Tubs a week line", "default": "Around [count] [tubs] a week", "info": "Worked out from the box size. Use [count] for the number and [tubs] for tub or tubs." },
+    { "type": "text", "id": "freq_delivery", "label": "Delivery card shipping line", "default": "Free frozen delivery" },
+    { "type": "text", "id": "step_three_label", "label": "Step 3 label", "default": "Step 3" },
+    { "type": "text", "id": "flavour_heading", "label": "Step 3 heading", "default": "Choose your favourites" },
+    { "type": "text", "id": "flavour_hint", "label": "Step 3 hint", "default": "Add as many of any flavour as you like. Your choices are kept when you switch filters." },
     {
       "type": "select",
       "id": "tracker_position",
@@ -2706,10 +2872,10 @@
     },
     { "type": "checkbox", "id": "shorten_names", "label": "Shorten flavour names", "default": true, "info": "Strips the range name and the words below from each product title, so tiles read Vanilla rather than Nutri-Ice Vanilla 100ml." },
     { "type": "text", "id": "name_remove", "label": "Words to strip", "info": "Comma separated. Longest phrases first.", "default": "Kids Fortified Ice Cream, Ice Cream, 100ml, ®" },
-    { "type": "text", "id": "step_three_label", "label": "Step 3 label", "default": "Step 3" },
-    { "type": "text", "id": "delivery_heading", "label": "Step 3 heading", "default": "Choose your delivery" },
-    { "type": "text", "id": "delivery_hint", "label": "Step 3 hint", "default": "The discount applies to the whole box on every delivery, for as long as the subscription is active." },
-    { "type": "text", "id": "summary_title", "label": "Summary title", "default": "Your box" },
+    { "type": "text", "id": "summary_title", "label": "Summary title", "default": "Your subscription box" },
+    { "type": "text", "id": "summary_unit", "label": "Summary unit", "default": "100ml tubs" },
+    { "type": "text", "id": "summary_save", "label": "Summary saving line", "default": "You save [amount] on every box.", "info": "Use [amount] for the saving." },
+    { "type": "text", "id": "summary_renew", "label": "Summary renewal line", "default": "Your subscription renews automatically [frequency]. Skip a delivery or cancel whenever you need to. No minimum commitment.", "info": "Use [frequency] for the chosen schedule." },
     { "type": "text", "id": "add_label", "label": "Add to cart label", "default": "Add box to cart" },
     { "type": "text", "id": "review_label", "label": "Mobile review link label", "default": "Review box" },
 
@@ -2789,6 +2955,7 @@
         { "type": "text", "id": "unit_label", "label": "Unit label", "default": "100ml tub" },
         { "type": "image_picker", "id": "image", "label": "Range photo" },
         { "type": "richtext", "id": "description", "label": "Description" },
+        { "type": "text", "id": "tagline", "label": "Short line", "info": "Shown under the range pills while that range is selected." },
         { "type": "text", "id": "specs", "label": "Spec pills", "info": "Comma separated", "default": "No refined sugars, Higher in fibre" },
         { "type": "text", "id": "link_label", "label": "Link label", "default": "Browse these flavours" }
       ]
@@ -2819,6 +2986,7 @@
       "settings": [
         { "type": "text", "id": "title", "label": "Title", "default": "Every 4 weeks" },
         { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Around three tubs a week" },
+        { "type": "number", "id": "weeks", "label": "Weeks between deliveries", "default": 4, "info": "Used to work out the tubs a week line from the box size." },
         { "type": "number", "id": "discount_percent", "label": "Discount shown", "default": 15, "info": "Display only. The real discount must be set on the matching selling plan in Loop so checkout matches." },
         { "type": "text", "id": "selling_plan_id", "label": "Selling plan ID", "info": "Numeric ID from the Loop selling plan. Leave empty to add as a one-off purchase while testing." }
       ]
@@ -2876,9 +3044,9 @@
         { "type": "size", "settings": { "tubs": 12 } },
         { "type": "size", "settings": { "tubs": 15, "tag": "Most popular" } },
         { "type": "size", "settings": { "tubs": 20, "tag": "Best value" } },
-        { "type": "frequency", "settings": { "title": "Every 4 weeks", "subtitle": "Around three tubs a week", "discount_percent": 15 } },
-        { "type": "frequency", "settings": { "title": "Every 8 weeks", "subtitle": "A steadier pace", "discount_percent": 10 } },
-        { "type": "frequency", "settings": { "title": "Every 12 weeks", "subtitle": "For a slower pace or a full freezer", "discount_percent": 5 } },
+        { "type": "frequency", "settings": { "title": "Every 4 weeks", "subtitle": "Around three tubs a week", "weeks": 4, "discount_percent": 15 } },
+        { "type": "frequency", "settings": { "title": "Every 8 weeks", "subtitle": "A steadier pace", "weeks": 8, "discount_percent": 10 } },
+        { "type": "frequency", "settings": { "title": "Every 12 weeks", "subtitle": "For a slower pace or a full freezer", "weeks": 12, "discount_percent": 5 } },
         { "type": "promise", "settings": { "text": "Delivered frozen in dry ice, stays frozen for 24 to 36 hours.", "short_label": "Delivered frozen in dry ice" } },
         { "type": "promise", "settings": { "text": "Skip a delivery or cancel when you need to. No minimum number of boxes.", "short_label": "Hand whisked in Kent" } },
         { "type": "promise", "settings": { "text": "Delivery charges are added at checkout.", "short_label": "Mix all three ranges" } },

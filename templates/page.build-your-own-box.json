@@ -329,7 +329,7 @@
           "type": "faq",
           "settings": {
             "question": "When will my first box arrive?",
-            "answer": "<p>Your first box is prepared as soon as you order and we will email you when it is on its way.</p>"
+            "answer": "<p>Our cut-off for same-day dispatch is 8am, with next-day delivery. Our standard dispatch days are Monday to Thursday, with deliveries taking place Tuesday to Friday.</p><p>Delivery is available across mainland UK, excluding certain areas of Scotland, the Highlands, Islands and Ireland.</p>"
           }
         },
         "faq_next_charge": {
@@ -350,7 +350,7 @@
           "type": "faq",
           "settings": {
             "question": "Can I change my box size or delivery frequency?",
-            "answer": "<p>You can change how often your box arrives at any time from your account. To change the size of your box, or the flavours inside it, get in touch and we will set it up for you.</p>"
+            "answer": "<p>Yes. You can change the number of tubs in a delivery by logging in to your subscription account and choosing 12, 15 or 20. You can change how often your box arrives from there too.</p>"
           }
         },
         "faq_stacking": {

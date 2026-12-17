@@ -1,1 +1,847 @@
-{"sections":{"hero_Memn9N":{"type":"hero","disabled":true,"settings":{"img":"shopify:\/\/shop_images\/hero.png","img_mobi":"shopify:\/\/shop_images\/hero_mobi.png","video":"","text":"<h2>Nutritional support when you need it most<\/h2><p><\/p><p>Developed by a leading London Oncologist.<\/p>","sticker_text":"","btn":"Shop Now","btn_url":"shopify:\/\/collections\/the-nutri-ice®","under_txt_btn":"Listed in private hospitals and medical centres.","bottom_txt":"Delivered frozen to your door. UK delivery only.","review_txt":"<h4>\"Nutri-Ice® is a vast improvement on Fortisip & Ensure shakes. I would have one daily.\"<\/h4>","author":"Patient Review"}},"img_with_text_4KPjb7":{"type":"img-with-text","name":"Image with Text","settings":{"section_name":"","img":"shopify:\/\/shop_images\/SI_RM_PRD_MDR_NUTRI_ICE_CHOC.jpg","img_mobi":"shopify:\/\/shop_images\/SI_RM_PRD_MDR_NUTRI_ICE_CHOC.jpg","txt_over_img":"","text":"<h3>Nutritional ice cream created by a Doctor & Chef<\/h3><p><\/p><p>When appetite drops, nutrition shouldn’t. Our fortified ice creams help you eat more easily and nourish your body. Delivered frozen to your door.<br\/><\/p>","btn":"discover the range","btn_url":"shopify:\/\/collections\/shop-all","bottom_txt":"","bg_color":"","row_reverse":false}},"1770898566693b4642":{"type":"_blocks","blocks":{"ai_gen_block_d19a7aa_GzV3LG":{"type":"ai_gen_block_d19a7aa","settings":{"usp_1_text":"Free Delivery Over £60","usp_1_icon":"truck","usp_2_text":"100% Natural Ingredients","usp_2_icon":"checkmark","usp_3_text":"Delivered Frozen (in dry ice)","usp_3_icon":"clock","usp_4_text":"Halal & Kosher","usp_4_icon":"award","show_icons":true,"icon_size":24,"icon_text_gap":8,"text_size":14,"text_weight":"500","text_alignment":"center","background_color":"#f8cb79","text_color":"#121212","icon_color":"#f8cb79","max_width":1200,"padding_vertical":16,"gap":30},"blocks":{}}},"block_order":["ai_gen_block_d19a7aa_GzV3LG"],"settings":{}},"img_with_text_UUzGtd":{"type":"img-with-text","settings":{"section_name":"story","img":"shopify:\/\/shop_images\/img_txt11.png","img_mobi":"shopify:\/\/shop_images\/img_txt_mobi11.png","txt_over_img":"","text":"<h2>A personal story<\/h2><p>My Doctor’s Recipe was created following the heartbreak of one of our founders, who sadly lost his wife to cancer. It became his mission to provide great-tasting, nutritious food that people could genuinely enjoy.&nbsp;<\/p>","btn":"Our story","btn_url":"shopify:\/\/pages\/our-story","bottom_txt":"","bg_color":"#f6f5f1","row_reverse":false}},"img_with_video_ebWthP":{"type":"img-with-video","settings":{"video":"","video_thumb":"shopify:\/\/shop_images\/poster.png","text":"<h3>“Our research shows that 80% of people dislike the synthetic taste of current health supplements and fortified shakes available”<\/h3>","founder_img":"shopify:\/\/shop_images\/co-funder.png","founder_designation":"DR JON KRELL, ONCOLOGIST & CO-FOUNDER","bottom_text":"*96 patients in My Doctor’s Recipe trial"}},"shop_collection_8xchEy":{"type":"shop-collection","blocks":{"text_r9UkrA":{"type":"text","settings":{"img":"shopify:\/\/shop_images\/Ing_chocolate.png","title":"Nutri-Ice® 100ml","text":"naturally sweetened nutrition","url":"shopify:\/\/collections\/the-nutri-ice®","coming":""}},"text_XwqPq7":{"type":"text","settings":{"img":"shopify:\/\/shop_images\/4_2.png","title":"Nutri-Scoop® 100ml","text":"everyday nutrition","url":"shopify:\/\/collections\/nutri-scoop®","coming":""}},"text_nQGkeR":{"type":"text","settings":{"img":"shopify:\/\/shop_images\/6.png","title":"Smile Heroes® 100ml","text":"kids nutrition","url":"shopify:\/\/collections\/smile-heroes®-fortified-kids-ice-cream","coming":""}},"text_N9KKgt":{"type":"text","disabled":true,"settings":{"img":"shopify:\/\/shop_images\/MDR_Coffee_Group.png","title":"Nutri-Bean®","text":"Protein Coffee","url":"shopify:\/\/collections\/nutri-coffee®","coming":""}}},"block_order":["text_r9UkrA","text_XwqPq7","text_nQGkeR","text_N9KKgt"],"disabled":true,"settings":{"page_name":"home","heading":"Our Range","bg_color":"#f6f5f1","show_btn":false}},"1771242910bb4724a8":{"type":"_blocks","blocks":{"ai_gen_block_9ee7fc1_fKpBiT":{"type":"ai_gen_block_9ee7fc1","settings":{"section_title":"Our Product Ranges","section_subtitle":"Discover the perfect range for your needs","section_padding":60,"range_1_image":"shopify:\/\/shop_images\/Ing_Vanilla.png","range_1_title":"Nutri-Ice®","range_1_description":"A nutritionally fortified ice cream sweetened naturally with date syrup. Available in five flavours.","range_1_target":"Designed for those who find it difficult to eat full meals or are struggling with malnutrition, and want something lower in sugar.","range_1_link":"https:\/\/mydoctorsrecipe.com\/collections\/the-nutri-ice%C2%AE","range_1_button_text":"Shop now","range_2_image":"shopify:\/\/shop_images\/3_3.png","range_2_title":"Nutri-Scoop®","range_2_description":"A fortified ice cream that tastes just like traditional ice cream. Available in five flavours.","range_2_target":"Great for busy adults & families who want the added nutrition but prefer the familiar taste and ease of traditional ice cream.","range_2_link":"https:\/\/mydoctorsrecipe.com\/collections\/nutri-scoop%C2%AE","range_2_button_text":"Shop now","range_3_image":"shopify:\/\/shop_images\/7.png","range_3_title":"Smile Heroes®","range_3_description":"A children’s fortified ice cream designed to support growing bodies. Available in 4 flavours.","range_3_target":"Perfect for parents who want to support their child's nutrition during fussy phases, low appetite, illness, or busy active days.","range_3_link":"https:\/\/mydoctorsrecipe.com\/collections\/smile-heroes%C2%AE-fortified-kids-ice-cream","range_3_button_text":"Shop now","target_heading":"Who it's for","button_background":"#f8cb79","button_hover_background":"#e6b866","button_text_color":"#121212","button_text_size":17,"button_border_radius":4,"grid_gap":30,"card_padding":30,"card_border_radius":8,"image_border_radius":4,"card_border_width":1,"background_color":"#ffffff","card_background":"#f9f9f9","card_border_color":"#e5e5e5","title_color":"#121212","subtitle_color":"#666666","range_title_color":"#121212","range_description_color":"#666666","target_label_color":"#f8cb79","target_text_color":"#121212","title_size":36,"subtitle_size":18,"range_title_size":26,"range_description_size":18,"target_label_size":16,"target_text_size":16},"blocks":{}}},"block_order":["ai_gen_block_9ee7fc1_fKpBiT"],"settings":{}},"testimonial_WmjkRB":{"type":"testimonial","blocks":{"text_LEgVAB":{"type":"text","settings":{"title":"","text":"<p>“Due to my difficulty with eating, this is really helping me to keep up with my nutritional needs”.<\/p><p><em>Patient.<\/em><\/p>"}},"text_yYBpaj":{"type":"text","settings":{"title":"","text":"<p>“Nutri-Ice® is very enjoyable, especially in hospital. I would take them at home as well.”<\/p><p><em>Patient undergoing treatment.<\/em><\/p>"}},"text_FMAHFt":{"type":"text","settings":{"title":"","text":"<p>“This ice cream is an impressive product. What stands out to me most is how it manages to be rich in protein while maintaining a smooth texture.”<\/p><p><em>Advanced Dietician.<\/em><\/p>"}}},"block_order":["text_LEgVAB","text_yYBpaj","text_FMAHFt"],"settings":{"bg_img":"shopify:\/\/shop_images\/Vanilla-BG-Pattern.png","bg_img_mobi":"shopify:\/\/shop_images\/Vanilla-BG-Pattern-mobi.png","heading":"What our customers are saying"}},"img_with_text_cmUznc":{"type":"img-with-text","settings":{"section_name":"ultra-processed","img":"shopify:\/\/shop_images\/SI_RM_PRD_MDR-0074.jpg","img_mobi":"shopify:\/\/shop_images\/SI_RM_PRD_MDR-0074.jpg","txt_over_img":"","text":"<h3>Made with natural ingredients. Never ultra-processed.<\/h3><h3><br\/>We don’t use any artificial colours, flavours or preservatives.<\/h3><p>Our products are handcrafted in small batches using only natural ingredients. <\/p>","btn":"Shop now","btn_url":"shopify:\/\/collections\/shop-all","bottom_txt":"","bg_color":"","row_reverse":false}},"17618259148fd51c6d":{"type":"_blocks","settings":{}},"hero_banner_KFken6":{"type":"hero-banner","disabled":true,"settings":{"heading":"Nutritional Support When You Need It Most","topheading":"Listed in private hospitals and medical centres.","subheading":"Developed By A Leading London Oncologist.","image":"shopify:\/\/shop_images\/desktop-gray.png","mobile_image":"shopify:\/\/shop_images\/Frame_5_1_1.png","button_text":"Shop Now","button_link":"shopify:\/\/collections\/all","bottom_note":"","bg_color":"#ffeed7","heading_color":"#d88150","desc_color":"#000000","btnbg_color":"#d88150","btntext_color":"#000000"}},"blocks_fXeDpx":{"type":"_blocks","blocks":{"ai_gen_block_a3296c5_kU8XNf":{"type":"ai_gen_block_a3296c5","settings":{"section_title":"All the goodness, none of the guilt","title_size":36,"title_color":"#000000","icon_size":112,"circle_background_color":"#ffeed7","circle_border_color":"#ffeed7","circle_border_width":1,"icon_padding":16,"shield_color":"#f8cb79","leaf_color":"#334fb4","whisk_color":"#f8cb79","stethoscope_color":"#334fb4","item_1_image":"shopify:\/\/shop_images\/6264824691586787880-128.png","item_1_title":"DJK+® Fortified","item_1_description":"30% of your essential vitamins and minerals and 10g protein in every scoop.","item_2_image":"shopify:\/\/shop_images\/15622541101579605512-128.png","item_2_title":"All Natural Ingredients","item_2_description":"No artificial colours, flavours, preservatives or emulsifiers. Just real ingredients.","item_3_image":"shopify:\/\/shop_images\/102518071916310003113998-128.png","item_3_title":"Hand-Whisked","item_3_description":"Handmade in small batches by our expert artisans. From our kitchen to yours.","item_4_image":"shopify:\/\/shop_images\/11391248971624459689-128.png","item_4_title":"Doctor-Recommended","item_4_description":"Developed by a leading London Oncologist and a published Chef. Nutrition AND taste.","background_color":"#ffffff","text_color":"#000000","item_title_size":20,"description_size":19,"columns_mobile":"2"},"blocks":{}},"ai_gen_block_4fbc9de_zUwJGe":{"type":"ai_gen_block_4fbc9de","settings":{"image":"shopify:\/\/shop_images\/vsvsvsv_1.png","image_width":50,"image_border_radius":0,"heading":"Discover DJK+®: The Pinnacle of Nutritional Science","heading_size":36,"heading_spacing":16,"text":"<p>Our unique blend of seven essential vitamins and minerals is encapsulated, meaning each nutrient is carefully coated to prevent any impact on flavour. This clever delivery system ensures they’re released at the optimal point in digestion, allowing your body to absorb them for maximum benefit.<br\/><br\/><\/p>","text_size":16,"button_text":"DISCOVER NOW","button_link":"shopify:\/\/collections\/shop-all","button_text_size":20,"button_padding_vertical":16,"button_padding_horizontal":32,"button_border_radius":28,"button_spacing":16,"button_background_color":"#f8cb79","button_text_color":"#121212","button_hover_color":"#f8cb79","background_color":"#ffffff","heading_color":"#121212","text_color":"#121212","container_width":1200,"gap":60,"padding_top":56,"padding_bottom":52},"blocks":{}}},"block_order":["ai_gen_block_a3296c5_kU8XNf","ai_gen_block_4fbc9de_zUwJGe"],"name":"All the goodness section","settings":{}},"img_with_text_AnMzjh":{"type":"img-with-text","custom_css":[],"name":"creamotherapy","settings":{"section_name":"creamotherapy","img":"shopify:\/\/shop_images\/Banner_Final-03.jpg","img_mobi":"shopify:\/\/shop_images\/Banner_Final-03.jpg","txt_over_img":"","text":"<h2>1 in 5 cancer patients don't die from cancer. They die from malnutrition.<\/h2><h6><\/h6><p>Find out more about the frozen solution for cancer malnutrition.<\/p>","btn":"Discover Creamotherapy","btn_url":"https:\/\/www.creamotherapy.co.uk\/","bottom_txt":"","bg_color":"#e5aec3","row_reverse":true}},"video_section_3Lpmza":{"type":"video-section","name":"Custom Video Section","settings":{"heading":"","video_url":"https:\/\/cdn.shopify.com\/videos\/c\/o\/v\/63e2b3472ed540e495d5c74ce3a52fe4.mp4"}},"1754922736568584a9":{"type":"apps","blocks":{"loox_reviews_loox_trust_badge_h36C3P":{"type":"shopify:\/\/apps\/loox-reviews\/blocks\/loox-trust-badge\/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e","settings":{"layout":"horizontal","alignment":"left","scheme-type":"default","review-title":"reviews","rating-icon":true,"average-rating":true,"loox-branding":true,"review-count":true,"open-reviews":true,"show-border":true,"border-radius":8,"font-size":20,"background-color":"","secondary-background-color":"","text-color":"","rating-icon-color":"","border-color":""}}},"block_order":["loox_reviews_loox_trust_badge_h36C3P"],"settings":{}},"tabs_7UiDn9":{"type":"tabs","blocks":{"text_tg9F4V":{"type":"text","disabled":true,"settings":{"name":"Karen Shrimpton","img":"shopify:\/\/shop_images\/endorsement_1_1.jpg","text":"<p>“ We have seen some improvement in markers for residents who are eating Nutri-Ice consistently. It has resulted in excellent weight maintenance and has clear nutritional benefits.\"<\/p><p>Care Home Manager<\/p>"}},"text_YQWhtg":{"type":"text","disabled":true,"settings":{"name":"Clinical Lead","img":"shopify:\/\/shop_images\/Endorsement_2.jpg","text":"<p>“The My Doctor's Recipe team has been really lovely and easy to communicate with. They have always been helpful and informative in regards to their product. I can see some real improvements in some of my resident’s in terms of weight gain and I'm looking forward to any new products that come on the market from them.”<\/p><p>Fulford Care & Nursing Home<\/p>"}},"text_aMpLiR":{"type":"text","disabled":true,"settings":{"name":"Toby Amidor","img":"shopify:\/\/shop_images\/Amidor.png","text":"<p>“This product stands out as a groundbreaking and delicious option for athletes and fitness enthusiasts. It's already a hit in my bodybuilding circle, captivating everyone with its fabulous taste and innovative appeal.”<\/p><p><em>Fitness Instructor, with expertise in Sports Nutrition<\/em><\/p>"}}},"block_order":["text_tg9F4V","text_YQWhtg","text_aMpLiR"],"disabled":true,"settings":{"heading":"Endorsed by Health Experts"}},"img_with_text_k467iL":{"type":"img-with-text","disabled":true,"settings":{"section_name":"ice-cream","img":"shopify:\/\/shop_images\/img_txt7.png","img_mobi":"shopify:\/\/shop_images\/img_txt7.png","txt_over_img":"","text":"<h3>The first doctor-led, recovery boosting nutrition<\/h3><p><\/p><h6>Our foods are enriched with djk<\/h6><p>The unique blend of encapsulated vitamins and minerals are carefully selected to support health & well-being, aid recovery, and help maintain an active lifestyle.<\/p>","btn":"Our Science","btn_url":"shopify:\/\/pages\/science","bottom_txt":"","bg_color":"","row_reverse":true}},"img_with_text_cqEzth":{"type":"img-with-text","name":"Image with Text","settings":{"section_name":"Doctor Approved Ice Cream","img":"shopify:\/\/shop_images\/Title_7.png","img_mobi":"shopify:\/\/shop_images\/Title_7.png","txt_over_img":"","text":"<h4>Fortified ice cream made with real ingredients<\/h4><p><\/p><p>Handmade ice cream fortified with our unique DJK+® blend of encapsulated vitamins and minerals.<\/p>","btn":"Shop Starter Set","btn_url":"shopify:\/\/products\/the-nutri-ice®-starter-set-3-x-100ml-tubs","bottom_txt":"","bg_color":"","row_reverse":false}},"home_faq_MjVihG":{"type":"home-faq","blocks":{"title_bKPPXM":{"type":"title","settings":{"title":"THE LOWDOWN ON DJK+®","content":"<p>Enriched with DJK+® a unique fusion of encapsulated vitamins and minerals for supporting well-being, aiding recovery, and sustaining an active lifestyle. Enhanced with cutting-edge protein mix crafted in partnership with a top-tier nutritional lab.\"<\/p>"}},"title_4MePUG":{"type":"title","settings":{"title":"DOCTOR APPROVED FORMULA","content":"<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam corporis quia vel ipsam. Tempore, nostrum.<\/p>"}},"title_FzgEak":{"type":"title","settings":{"title":"DAILY NUTRITION","content":"<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam corporis quia vel ipsam. Tempore, nostrum. Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam corporis quia vel ipsam. Tempore, nostrum.<\/p>"}}},"block_order":["title_bKPPXM","title_4MePUG","title_FzgEak"],"disabled":true,"settings":{"img_1":"shopify:\/\/shop_images\/made-with.svg","img_2":"shopify:\/\/shop_images\/djk.svg","text":"<h4>MDR is the first ever doctor led indulgence brand.<\/h4><p>Enhanced with DJK+® for wellness and vitality, alongside a pioneering protein mix crafted by nutritional experts.<\/p>","btn":"Learn more","btn_url":"#"}},"compare_37mNe3":{"type":"compare","blocks":{"text_3tbLJm":{"type":"text","settings":{"title":"Over 300 calories","product_1":true,"product_2":false,"product_3":false}},"text_TP7HCU":{"type":"text","settings":{"title":"Over 10g protein","product_1":true,"product_2":true,"product_3":false}},"text_HexiAz":{"type":"text","settings":{"title":"Over 27g fat for weight gain","product_1":true,"product_2":false,"product_3":false}},"text_DHKqL7":{"type":"text","settings":{"title":"Smaller volume, easier to digest","product_1":true,"product_2":false,"product_3":false}},"text_ptpBbT":{"type":"text","settings":{"title":"6 ingredients or less","product_1":true,"product_2":false,"product_3":false}},"text_qn6UkU":{"type":"text","settings":{"title":"No emulsifiers","product_1":true,"product_2":false,"product_3":false}},"text_HxfQ7D":{"type":"text","settings":{"title":"No refined sugar","product_1":true,"product_2":false,"product_3":false}},"text_qCkYC3":{"type":"text","disabled":true,"settings":{"title":"Vitamins encapsulated to aid absorbtion","product_1":true,"product_2":false,"product_3":false}},"text_mYPPpH":{"type":"text","disabled":true,"settings":{"title":"Made in the UK","product_1":true,"product_2":false,"product_3":false}}},"block_order":["text_3tbLJm","text_TP7HCU","text_HexiAz","text_DHKqL7","text_ptpBbT","text_qn6UkU","text_HxfQ7D","text_qCkYC3","text_mYPPpH"],"disabled":true,"settings":{"heading":"Us vs Them","left_img":"shopify:\/\/shop_images\/comparison_table_image.png","left_img_mobi":"shopify:\/\/shop_images\/Untitled_design_13.png","title_1":"NUTRI-ICE®","title_2":"MyProtein chocolate ice cream","title_3":"judes protein speculoos ice cream","bottom_txt":"*based on 100g serving size"}},"best_sellers_rqzgrW":{"type":"best-sellers","blocks":{"text_crwaH4":{"type":"text","settings":{"img":"shopify:\/\/shop_images\/SI_RM_PRD_MDR_NUTRI_ICE_VANILLA_POT.png","product":"nutri-ice-vanilla"}},"text_Vn8VbG":{"type":"text","settings":{"img":"shopify:\/\/shop_images\/SI_RM_MDR_Nutri_Scoop_Straw.png","product":"strawberry-nutri-scoop®"}},"text_dgtyHm":{"type":"text","settings":{"img":"shopify:\/\/shop_images\/SI_RM_PRD_MDR_NUTRI_ICE_CHOC_POT.png","product":"nutri-ice-chocolate"}},"text_zakapE":{"type":"text","settings":{"img":"shopify:\/\/shop_images\/SI_RM_MDR_Smile_Heroes_Vanilla_Pot.png","product":"smile-heroes®-valliant-vanilla-kids-fortified-ice-cream"}}},"block_order":["text_crwaH4","text_Vn8VbG","text_dgtyHm","text_zakapE"],"settings":{"heading":"Shop Best Sellers"}},"newsletter_8enzYR":{"type":"newsletter","settings":{"heading":"Get new flavours and the latest updates in your inbox!","text":"<p>By subscribing, you consent to receive promotional emails from My Doctor's Recipe. You can opt out at any time.<\/p>"}},"17549225426ec8dda6":{"type":"apps","blocks":{"loox_reviews_loox_dynamic_carousel_jkgUbJ":{"type":"shopify:\/\/apps\/loox-reviews\/blocks\/loox-dynamic-carousel\/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e","settings":{"corner-radius":40,"items-per-view":2,"items-per-view-mobile":3,"max-characters":180,"autoplay":false,"autoplay-delay":5,"main-color":"#ae8868","stars-color":"#ff8d00","show-review-text":true,"text-color":"","reviewer-name-color":"","verified-badge-color":"","quote-marks-icon":"style-1","quote-marks-icon-color":"","review-background-color":"","product-ids":""}}},"block_order":["loox_reviews_loox_dynamic_carousel_jkgUbJ"],"settings":{}},"1761820987f2193199":{"type":"_blocks","blocks":{"ai_gen_block_6330836_tKCfnc":{"type":"ai_gen_block_6330836","settings":{"heading":"Awards & Recognition","heading_alignment":"center","logo_1":"shopify:\/\/shop_images\/2_12.png","logo_1_url":"https:\/\/www.dandad.org\/work\/d-ad-awards-archive\/creamotherapy","logo_2":"shopify:\/\/shop_images\/4_7.png","logo_2_url":"https:\/\/www.lovethework.com\/en\/work\/entries\/creamotherapy-753157","logo_3":"shopify:\/\/shop_images\/3_9.png","logo_3_url":"https:\/\/awards.thecreativefloor.com\/winners\/2025","logo_4":"shopify:\/\/shop_images\/1_11.png","logo_4_url":"https:\/\/www.lisbonadfestivalsgroup.com\/health-2025-winners","logo_5":"shopify:\/\/shop_images\/5_6.png","logo_5_url":"https:\/\/2025.liaentries.com\/winners\/?id_entry=101031&id_medium=13&id_submedium=74&id_category=0&view=details&range=f&page=1&keyword=&medium=&category=&award=&country=&title_brand=&credits=creamotherapy&company_name=&city=&proceed_simple_search=false&proceed_advanced_search=true","logo_6":"shopify:\/\/shop_images\/Untitled_design_26.png","logo_6_url":"https:\/\/www.eurobest.com\/news\/eurobest-announces-2025-winners","logos_per_row":3,"logos_per_row_tablet":3,"logos_per_row_mobile":2,"logo_spacing":30,"logo_padding":10,"container_width":1200,"logo_max_width":180,"logo_height":80,"hover_opacity":70,"hover_scale":105,"background_color":"#ffffff","heading_color":"#121212","heading_size":32,"heading_spacing":40,"section_padding_top":50,"section_padding_bottom":50},"blocks":{}}},"block_order":["ai_gen_block_6330836_tKCfnc"],"settings":{}},"176641107839e40bfa":{"type":"_blocks","blocks":{"ai_gen_block_93cf70f_bbz9JP":{"type":"ai_gen_block_93cf70f","settings":{"heading":"My Doctor’s Recipe – Delicious Nutrition for Every Lifestyle","content":"<p>Founded by a doctor and a chef, My Doctor’s Recipe blends nutritional science with culinary expertise to create products that nourish your body whilst satisfying your taste buds. Originally developed to support patients facing malnutrition caused by chronic illnesses such as cancer, our recipes provided essential protein, calories, and vitamins in a form that was easy to enjoy. Today, we’ve expanded our range to serve a wider audience, including health-conscious consumers, fitness enthusiasts, busy professionals, and families looking for natural, nutritious food and drink choices.<\/p><p>Discover a range of delicious, nutrient-rich products, including our Nutri-Ice® high-protein and children’s ice creams, and Nutri-Bean® healthy coffees, all created to support your body whilst satisfying your taste buds. Whether you’re recovering from illness, pursuing fitness goals, or simply making healthier choices, My Doctor’s Recipe offers delicious, indulgent nutrition for every lifestyle.<\/p><p>Using natural ingredients and enriched with our unique DJK+ vitamin and mineral blend, each product helps support energy, recovery, immunity, and overall well-being, making it easy to enjoy your favourite flavours while nourishing your body.<\/p><h2>Why Choose My Doctor’s Recipe?<\/h2><p>At My Doctor’s Recipe, we’ve carefully developed our products to combine indulgent flavours with real nutritional benefits. Here’s what makes My Doctor’s Recipe stand out:<\/p><p><strong>High in Protein and Calories. <\/strong>Ideal for supporting energy, growth, muscle repair, and recovery.<\/p><p><strong>Nutrient-Enriched. <\/strong>Our DJK+ blend provides key vitamins and minerals to support immunity, bone health, and overall well-being.<\/p><p><strong>Gluten Free. <\/strong>Safe for those with dietary restrictions without compromising on taste.<\/p><p><strong>Kid-Friendly Options. <\/strong>Delicious treats designed to give children a nourishing boost.<\/p><p><strong>Handcrafted in Small Batches. <\/strong>Ensuring quality, creamy texture, and rich flavour in every tub or cup.<\/p><p><strong>Convenient and Ready-to-Enjoy. <\/strong>Perfect for busy lifestyles, post-workout recovery, or a nourishing snack anytime.<\/p><h2>High Protein, High Calorie, and Gluten Free Ice Cream<\/h2><p>Our Nutri-Ice® range of high-protein, high-calorie ice creams is designed to be as healthy and nutritious as it is delicious. This high protein ice cream supports muscle repair, recovery, and overall energy, with over 10g of protein in every tub. Its rich, indulgent formula also makes it a high calorie ice cream, providing an extra boost for those needing more energy, whether recovering from illness, supporting healthy weight gain, or fuelling an active lifestyle.<\/p><p>Made with real, natural ingredients like ripe bananas and premium cocoa, and free from artificial additives, our healthy ice cream is also a safe and satisfying choice for anyone seeking gluten free ice cream. Creamy, decadent, and full of flavour, it’s perfect on its own, as part of a dessert, or blended into shakes and smoothies, making it a versatile treat that combines taste and nutrition in every spoonful.<\/p><h2>Children’s Ice Cream – Tasty and Nutritious<\/h2><p>Our children’s ice cream is designed to be both delicious and nourishing, making it a treat that parents can feel good about. Each 100ml tub is packed with protein, calories, and essential vitamins and minerals to support growth, energy, and overall health, providing a fun, nutritional ice cream option for kids that fits easily into a balanced diet. With flavours that children love, such as chocolate and strawberry, our nutritional ice cream makes snacks or desserts fun whilst still delivering real nutritional benefits.<\/p><p>Made with natural ingredients and free from artificial additives, our children’s ice cream is also suitable for families looking for safe, gluten free ice cream options. Creamy, tasty, and convenient, it’s a fun way to introduce kids to healthier, nutrient-rich treats without compromising on flavour.<\/p><h2>Enjoy Premium Healthy Coffee<\/h2><p>Our healthy coffee combines premium, hand-roasted beans with our DJK Protein Plus®, giving you a delicious way to boost your protein intake whilst enjoying your daily cup. Each 230ml mug contains 5g of whey protein to help maintain muscle strength, support growth, and aid recovery.<\/p><p>Whether you prefer a bold, re-energising brew in the morning or a gentle decaf later in the day, our high-protein coffee fits perfectly into your lifestyle. Nutri-Bean® Rise & Shine Coffee provides a flavoursome start to the day, whilst Nutri-Bean® Relax & Unwind Decaf Coffee offers a smooth, nourishing option for later.<\/p><p>Perfect for fitness enthusiasts, busy professionals, or anyone looking to make their daily brew more nutritious, our healthy coffee delivers both great taste and nutritional benefits in every cup. Whether enjoyed hot or iced, it’s an easy way to increase protein intake, support muscle recovery, and maintain energy throughout the day.<\/p><h2>Delicious Nutrition Made Easy<\/h2><p>At My Doctor’s Recipe, we believe that nourishing your body should never mean compromising on taste. From our high protein, high calorie ice cream to our premium healthy coffee, every product is designed to support your energy, recovery, and overall well-being whilst allowing you to enjoy delicious flavours.<\/p>","content_width":800,"spacing":20,"preview_height":150,"read_more_text":"Read more","read_less_text":"Read less","button_spacing":20,"heading_size":32,"heading_color":"#121212","text_size":16,"text_color":"#121212","link_color":"#334fb4","link_hover_color":"#121212","button_text_size":16,"button_color":"#121212","button_hover_color":"#334fb4","button_text_color":"#ffffff","button_padding_vertical":12,"button_padding_horizontal":30,"button_border_radius":4,"padding_top":40,"padding_bottom":40,"padding_horizontal":20,"background_color":"#ffffff"},"blocks":{}}},"block_order":["ai_gen_block_93cf70f_bbz9JP"],"settings":{}}},"order":["hero_Memn9N","img_with_text_4KPjb7","1770898566693b4642","img_with_text_UUzGtd","img_with_video_ebWthP","shop_collection_8xchEy","1771242910bb4724a8","testimonial_WmjkRB","img_with_text_cmUznc","17618259148fd51c6d","hero_banner_KFken6","blocks_fXeDpx","img_with_text_AnMzjh","video_section_3Lpmza","1754922736568584a9","tabs_7UiDn9","img_with_text_k467iL","img_with_text_cqEzth","home_faq_MjVihG","compare_37mNe3","best_sellers_rqzgrW","newsletter_8enzYR","17549225426ec8dda6","1761820987f2193199","176641107839e40bfa"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_Memn9N": {
+      "type": "hero",
+      "disabled": true,
+      "settings": {
+        "img": "shopify://shop_images/hero.png",
+        "img_mobi": "shopify://shop_images/hero_mobi.png",
+        "video": "",
+        "text": "<h2>Nutritional support when you need it most</h2><p></p><p>Developed by a leading London Oncologist.</p>",
+        "sticker_text": "",
+        "btn": "Shop Now",
+        "btn_url": "shopify://collections/the-nutri-ice®",
+        "under_txt_btn": "Listed in private hospitals and medical centres.",
+        "bottom_txt": "Delivered frozen to your door. UK delivery only.",
+        "review_txt": "<h4>\"Nutri-Ice® is a vast improvement on Fortisip & Ensure shakes. I would have one daily.\"</h4>",
+        "author": "Patient Review"
+      }
+    },
+    "img_with_text_4KPjb7": {
+      "type": "img-with-text",
+      "name": "Image with Text",
+      "settings": {
+        "section_name": "",
+        "img": "shopify://shop_images/SI_RM_PRD_MDR_NUTRI_ICE_CHOC.jpg",
+        "img_mobi": "shopify://shop_images/SI_RM_PRD_MDR_NUTRI_ICE_CHOC.jpg",
+        "txt_over_img": "",
+        "text": "<h3>Nutritional ice cream created by a Doctor & Chef</h3><p></p><p>When appetite drops, nutrition shouldn’t. Our fortified ice creams help you eat more easily and nourish your body. Delivered frozen to your door.<br/></p>",
+        "btn": "discover the range",
+        "btn_url": "shopify://collections/shop-all",
+        "bottom_txt": "",
+        "bg_color": "",
+        "row_reverse": false
+      }
+    },
+    "1770898566693b4642": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_d19a7aa_GzV3LG": {
+          "type": "ai_gen_block_d19a7aa",
+          "settings": {
+            "usp_1_text": "Free Delivery Over £60",
+            "usp_1_icon": "truck",
+            "usp_2_text": "100% Natural Ingredients",
+            "usp_2_icon": "checkmark",
+            "usp_3_text": "Delivered Frozen (in dry ice)",
+            "usp_3_icon": "clock",
+            "usp_4_text": "Halal",
+            "usp_4_icon": "award",
+            "show_icons": true,
+            "icon_size": 24,
+            "icon_text_gap": 8,
+            "text_size": 14,
+            "text_weight": "500",
+            "text_alignment": "center",
+            "background_color": "#f8cb79",
+            "text_color": "#121212",
+            "icon_color": "#f8cb79",
+            "max_width": 1200,
+            "padding_vertical": 16,
+            "gap": 30
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_d19a7aa_GzV3LG"
+      ],
+      "settings": {}
+    },
+    "img_with_text_UUzGtd": {
+      "type": "img-with-text",
+      "settings": {
+        "section_name": "story",
+        "img": "shopify://shop_images/img_txt11.png",
+        "img_mobi": "shopify://shop_images/img_txt_mobi11.png",
+        "txt_over_img": "",
+        "text": "<h2>A personal story</h2><p>My Doctor’s Recipe was created following the heartbreak of one of our founders, who sadly lost his wife to cancer. It became his mission to provide great-tasting, nutritious food that people could genuinely enjoy.&nbsp;</p>",
+        "btn": "Our story",
+        "btn_url": "shopify://pages/our-story",
+        "bottom_txt": "",
+        "bg_color": "#f6f5f1",
+        "row_reverse": false
+      }
+    },
+    "img_with_video_ebWthP": {
+      "type": "img-with-video",
+      "settings": {
+        "video": "",
+        "video_thumb": "shopify://shop_images/poster.png",
+        "text": "<h3>“Our research shows that 80% of people dislike the synthetic taste of current health supplements and fortified shakes available”</h3>",
+        "founder_img": "shopify://shop_images/co-funder.png",
+        "founder_designation": "DR JON KRELL, ONCOLOGIST & CO-FOUNDER",
+        "bottom_text": "*96 patients in My Doctor’s Recipe trial"
+      }
+    },
+    "shop_collection_8xchEy": {
+      "type": "shop-collection",
+      "blocks": {
+        "text_r9UkrA": {
+          "type": "text",
+          "settings": {
+            "img": "shopify://shop_images/Ing_chocolate.png",
+            "title": "Nutri-Ice® 100ml",
+            "text": "naturally sweetened nutrition",
+            "url": "shopify://collections/the-nutri-ice®",
+            "coming": ""
+          }
+        },
+        "text_XwqPq7": {
+          "type": "text",
+          "settings": {
+            "img": "shopify://shop_images/4_2.png",
+            "title": "Nutri-Scoop® 100ml",
+            "text": "everyday nutrition",
+            "url": "shopify://collections/nutri-scoop®",
+            "coming": ""
+          }
+        },
+        "text_nQGkeR": {
+          "type": "text",
+          "settings": {
+            "img": "shopify://shop_images/6.png",
+            "title": "Smile Heroes® 100ml",
+            "text": "kids nutrition",
+            "url": "shopify://collections/smile-heroes®-fortified-kids-ice-cream",
+            "coming": ""
+          }
+        },
+        "text_N9KKgt": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "img": "shopify://shop_images/MDR_Coffee_Group.png",
+            "title": "Nutri-Bean®",
+            "text": "Protein Coffee",
+            "url": "shopify://collections/nutri-coffee®",
+            "coming": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_r9UkrA",
+        "text_XwqPq7",
+        "text_nQGkeR",
+        "text_N9KKgt"
+      ],
+      "disabled": true,
+      "settings": {
+        "page_name": "home",
+        "heading": "Our Range",
+        "bg_color": "#f6f5f1",
+        "show_btn": false
+      }
+    },
+    "1771242910bb4724a8": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_9ee7fc1_fKpBiT": {
+          "type": "ai_gen_block_9ee7fc1",
+          "settings": {
+            "section_title": "Our Product Ranges",
+            "section_subtitle": "Discover the perfect range for your needs",
+            "section_padding": 60,
+            "range_1_image": "shopify://shop_images/Ing_Vanilla.png",
+            "range_1_title": "Nutri-Ice®",
+            "range_1_description": "A nutritionally fortified ice cream sweetened naturally with date syrup. Available in five flavours.",
+            "range_1_target": "Designed for those who find it difficult to eat full meals or are struggling with malnutrition, and want something lower in sugar.",
+            "range_1_link": "https://mydoctorsrecipe.com/collections/the-nutri-ice%C2%AE",
+            "range_1_button_text": "Shop now",
+            "range_2_image": "shopify://shop_images/3_3.png",
+            "range_2_title": "Nutri-Scoop®",
+            "range_2_description": "A fortified ice cream that tastes just like traditional ice cream. Available in five flavours.",
+            "range_2_target": "Great for busy adults & families who want the added nutrition but prefer the familiar taste and ease of traditional ice cream.",
+            "range_2_link": "https://mydoctorsrecipe.com/collections/nutri-scoop%C2%AE",
+            "range_2_button_text": "Shop now",
+            "range_3_image": "shopify://shop_images/7.png",
+            "range_3_title": "Smile Heroes®",
+            "range_3_description": "A children’s fortified ice cream designed to support growing bodies. Available in 4 flavours.",
+            "range_3_target": "Perfect for parents who want to support their child's nutrition during fussy phases, low appetite, illness, or busy active days.",
+            "range_3_link": "https://mydoctorsrecipe.com/collections/smile-heroes%C2%AE-fortified-kids-ice-cream",
+            "range_3_button_text": "Shop now",
+            "target_heading": "Who it's for",
+            "button_background": "#f8cb79",
+            "button_hover_background": "#e6b866",
+            "button_text_color": "#121212",
+            "button_text_size": 17,
+            "button_border_radius": 4,
+            "grid_gap": 30,
+            "card_padding": 30,
+            "card_border_radius": 8,
+            "image_border_radius": 4,
+            "card_border_width": 1,
+            "background_color": "#ffffff",
+            "card_background": "#f9f9f9",
+            "card_border_color": "#e5e5e5",
+            "title_color": "#121212",
+            "subtitle_color": "#666666",
+            "range_title_color": "#121212",
+            "range_description_color": "#666666",
+            "target_label_color": "#f8cb79",
+            "target_text_color": "#121212",
+            "title_size": 36,
+            "subtitle_size": 18,
+            "range_title_size": 26,
+            "range_description_size": 18,
+            "target_label_size": 16,
+            "target_text_size": 16
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_9ee7fc1_fKpBiT"
+      ],
+      "settings": {}
+    },
+    "testimonial_WmjkRB": {
+      "type": "testimonial",
+      "blocks": {
+        "text_LEgVAB": {
+          "type": "text",
+          "settings": {
+            "title": "",
+            "text": "<p>“Due to my difficulty with eating, this is really helping me to keep up with my nutritional needs”.</p><p><em>Patient.</em></p>"
+          }
+        },
+        "text_yYBpaj": {
+          "type": "text",
+          "settings": {
+            "title": "",
+            "text": "<p>“Nutri-Ice® is very enjoyable, especially in hospital. I would take them at home as well.”</p><p><em>Patient undergoing treatment.</em></p>"
+          }
+        },
+        "text_FMAHFt": {
+          "type": "text",
+          "settings": {
+            "title": "",
+            "text": "<p>“This ice cream is an impressive product. What stands out to me most is how it manages to be rich in protein while maintaining a smooth texture.”</p><p><em>Advanced Dietician.</em></p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_LEgVAB",
+        "text_yYBpaj",
+        "text_FMAHFt"
+      ],
+      "settings": {
+        "bg_img": "shopify://shop_images/Vanilla-BG-Pattern.png",
+        "bg_img_mobi": "shopify://shop_images/Vanilla-BG-Pattern-mobi.png",
+        "heading": "What our customers are saying"
+      }
+    },
+    "img_with_text_cmUznc": {
+      "type": "img-with-text",
+      "settings": {
+        "section_name": "ultra-processed",
+        "img": "shopify://shop_images/SI_RM_PRD_MDR-0074.jpg",
+        "img_mobi": "shopify://shop_images/SI_RM_PRD_MDR-0074.jpg",
+        "txt_over_img": "",
+        "text": "<h3>Made with natural ingredients. Never ultra-processed.</h3><h3><br/>We don’t use any artificial colours, flavours or preservatives.</h3><p>Our products are handcrafted in small batches using only natural ingredients. </p>",
+        "btn": "Shop now",
+        "btn_url": "shopify://collections/shop-all",
+        "bottom_txt": "",
+        "bg_color": "",
+        "row_reverse": false
+      }
+    },
+    "17618259148fd51c6d": {
+      "type": "_blocks",
+      "settings": {}
+    },
+    "hero_banner_KFken6": {
+      "type": "hero-banner",
+      "disabled": true,
+      "settings": {
+        "heading": "Nutritional Support When You Need It Most",
+        "topheading": "Listed in private hospitals and medical centres.",
+        "subheading": "Developed By A Leading London Oncologist.",
+        "image": "shopify://shop_images/desktop-gray.png",
+        "mobile_image": "shopify://shop_images/Frame_5_1_1.png",
+        "button_text": "Shop Now",
+        "button_link": "shopify://collections/all",
+        "bottom_note": "",
+        "bg_color": "#ffeed7",
+        "heading_color": "#d88150",
+        "desc_color": "#000000",
+        "btnbg_color": "#d88150",
+        "btntext_color": "#000000"
+      }
+    },
+    "blocks_fXeDpx": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_a3296c5_kU8XNf": {
+          "type": "ai_gen_block_a3296c5",
+          "settings": {
+            "section_title": "All the goodness, none of the guilt",
+            "title_size": 36,
+            "title_color": "#000000",
+            "icon_size": 112,
+            "circle_background_color": "#ffeed7",
+            "circle_border_color": "#ffeed7",
+            "circle_border_width": 1,
+            "icon_padding": 16,
+            "shield_color": "#f8cb79",
+            "leaf_color": "#334fb4",
+            "whisk_color": "#f8cb79",
+            "stethoscope_color": "#334fb4",
+            "item_1_image": "shopify://shop_images/6264824691586787880-128.png",
+            "item_1_title": "DJK+® Fortified",
+            "item_1_description": "30% of your essential vitamins and minerals and 10g protein in every scoop.",
+            "item_2_image": "shopify://shop_images/15622541101579605512-128.png",
+            "item_2_title": "All Natural Ingredients",
+            "item_2_description": "No artificial colours, flavours, preservatives or emulsifiers. Just real ingredients.",
+            "item_3_image": "shopify://shop_images/102518071916310003113998-128.png",
+            "item_3_title": "Hand-Whisked",
+            "item_3_description": "Handmade in small batches by our expert artisans. From our kitchen to yours.",
+            "item_4_image": "shopify://shop_images/11391248971624459689-128.png",
+            "item_4_title": "Doctor-Recommended",
+            "item_4_description": "Developed by a leading London Oncologist and a published Chef. Nutrition AND taste.",
+            "background_color": "#ffffff",
+            "text_color": "#000000",
+            "item_title_size": 20,
+            "description_size": 19,
+            "columns_mobile": "2"
+          },
+          "blocks": {}
+        },
+        "ai_gen_block_4fbc9de_zUwJGe": {
+          "type": "ai_gen_block_4fbc9de",
+          "settings": {
+            "image": "shopify://shop_images/vsvsvsv_1.png",
+            "image_width": 50,
+            "image_border_radius": 0,
+            "heading": "Discover DJK+®: The Pinnacle of Nutritional Science",
+            "heading_size": 36,
+            "heading_spacing": 16,
+            "text": "<p>Our unique blend of seven essential vitamins and minerals is encapsulated, meaning each nutrient is carefully coated to prevent any impact on flavour. This clever delivery system ensures they’re released at the optimal point in digestion, allowing your body to absorb them for maximum benefit.<br/><br/></p>",
+            "text_size": 16,
+            "button_text": "DISCOVER NOW",
+            "button_link": "shopify://collections/shop-all",
+            "button_text_size": 20,
+            "button_padding_vertical": 16,
+            "button_padding_horizontal": 32,
+            "button_border_radius": 28,
+            "button_spacing": 16,
+            "button_background_color": "#f8cb79",
+            "button_text_color": "#121212",
+            "button_hover_color": "#f8cb79",
+            "background_color": "#ffffff",
+            "heading_color": "#121212",
+            "text_color": "#121212",
+            "container_width": 1200,
+            "gap": 60,
+            "padding_top": 56,
+            "padding_bottom": 52
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_a3296c5_kU8XNf",
+        "ai_gen_block_4fbc9de_zUwJGe"
+      ],
+      "name": "All the goodness section",
+      "settings": {}
+    },
+    "img_with_text_AnMzjh": {
+      "type": "img-with-text",
+      "custom_css": [],
+      "name": "creamotherapy",
+      "settings": {
+        "section_name": "creamotherapy",
+        "img": "shopify://shop_images/Banner_Final-03.jpg",
+        "img_mobi": "shopify://shop_images/Banner_Final-03.jpg",
+        "txt_over_img": "",
+        "text": "<h2>1 in 5 cancer patients don't die from cancer. They die from malnutrition.</h2><h6></h6><p>Find out more about the frozen solution for cancer malnutrition.</p>",
+        "btn": "Discover Creamotherapy",
+        "btn_url": "https://www.creamotherapy.co.uk/",
+        "bottom_txt": "",
+        "bg_color": "#e5aec3",
+        "row_reverse": true
+      }
+    },
+    "video_section_3Lpmza": {
+      "type": "video-section",
+      "name": "Custom Video Section",
+      "settings": {
+        "heading": "",
+        "video_url": "https://cdn.shopify.com/videos/c/o/v/63e2b3472ed540e495d5c74ce3a52fe4.mp4"
+      }
+    },
+    "1754922736568584a9": {
+      "type": "apps",
+      "blocks": {
+        "loox_reviews_loox_trust_badge_h36C3P": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-trust-badge/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "layout": "horizontal",
+            "alignment": "left",
+            "scheme-type": "default",
+            "review-title": "reviews",
+            "rating-icon": true,
+            "average-rating": true,
+            "loox-branding": true,
+            "review-count": true,
+            "open-reviews": true,
+            "show-border": true,
+            "border-radius": 8,
+            "font-size": 20,
+            "background-color": "",
+            "secondary-background-color": "",
+            "text-color": "",
+            "rating-icon-color": "",
+            "border-color": ""
+          }
+        }
+      },
+      "block_order": [
+        "loox_reviews_loox_trust_badge_h36C3P"
+      ],
+      "settings": {}
+    },
+    "tabs_7UiDn9": {
+      "type": "tabs",
+      "blocks": {
+        "text_tg9F4V": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "name": "Karen Shrimpton",
+            "img": "shopify://shop_images/endorsement_1_1.jpg",
+            "text": "<p>“ We have seen some improvement in markers for residents who are eating Nutri-Ice consistently. It has resulted in excellent weight maintenance and has clear nutritional benefits.\"</p><p>Care Home Manager</p>"
+          }
+        },
+        "text_YQWhtg": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "name": "Clinical Lead",
+            "img": "shopify://shop_images/Endorsement_2.jpg",
+            "text": "<p>“The My Doctor's Recipe team has been really lovely and easy to communicate with. They have always been helpful and informative in regards to their product. I can see some real improvements in some of my resident’s in terms of weight gain and I'm looking forward to any new products that come on the market from them.”</p><p>Fulford Care & Nursing Home</p>"
+          }
+        },
+        "text_aMpLiR": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "name": "Toby Amidor",
+            "img": "shopify://shop_images/Amidor.png",
+            "text": "<p>“This product stands out as a groundbreaking and delicious option for athletes and fitness enthusiasts. It's already a hit in my bodybuilding circle, captivating everyone with its fabulous taste and innovative appeal.”</p><p><em>Fitness Instructor, with expertise in Sports Nutrition</em></p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_tg9F4V",
+        "text_YQWhtg",
+        "text_aMpLiR"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "Endorsed by Health Experts"
+      }
+    },
+    "img_with_text_k467iL": {
+      "type": "img-with-text",
+      "disabled": true,
+      "settings": {
+        "section_name": "ice-cream",
+        "img": "shopify://shop_images/img_txt7.png",
+        "img_mobi": "shopify://shop_images/img_txt7.png",
+        "txt_over_img": "",
+        "text": "<h3>The first doctor-led, recovery boosting nutrition</h3><p></p><h6>Our foods are enriched with djk</h6><p>The unique blend of encapsulated vitamins and minerals are carefully selected to support health & well-being, aid recovery, and help maintain an active lifestyle.</p>",
+        "btn": "Our Science",
+        "btn_url": "shopify://pages/science",
+        "bottom_txt": "",
+        "bg_color": "",
+        "row_reverse": true
+      }
+    },
+    "img_with_text_cqEzth": {
+      "type": "img-with-text",
+      "name": "Image with Text",
+      "settings": {
+        "section_name": "Doctor Approved Ice Cream",
+        "img": "shopify://shop_images/Title_7.png",
+        "img_mobi": "shopify://shop_images/Title_7.png",
+        "txt_over_img": "",
+        "text": "<h4>Fortified ice cream made with real ingredients</h4><p></p><p>Handmade ice cream fortified with our unique DJK+® blend of encapsulated vitamins and minerals.</p>",
+        "btn": "Shop Starter Set",
+        "btn_url": "shopify://products/the-nutri-ice®-starter-set-3-x-100ml-tubs",
+        "bottom_txt": "",
+        "bg_color": "",
+        "row_reverse": false
+      }
+    },
+    "home_faq_MjVihG": {
+      "type": "home-faq",
+      "blocks": {
+        "title_bKPPXM": {
+          "type": "title",
+          "settings": {
+            "title": "THE LOWDOWN ON DJK+®",
+            "content": "<p>Enriched with DJK+® a unique fusion of encapsulated vitamins and minerals for supporting well-being, aiding recovery, and sustaining an active lifestyle. Enhanced with cutting-edge protein mix crafted in partnership with a top-tier nutritional lab.\"</p>"
+          }
+        },
+        "title_4MePUG": {
+          "type": "title",
+          "settings": {
+            "title": "DOCTOR APPROVED FORMULA",
+            "content": "<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam corporis quia vel ipsam. Tempore, nostrum.</p>"
+          }
+        },
+        "title_FzgEak": {
+          "type": "title",
+          "settings": {
+            "title": "DAILY NUTRITION",
+            "content": "<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam corporis quia vel ipsam. Tempore, nostrum. Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam corporis quia vel ipsam. Tempore, nostrum.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "title_bKPPXM",
+        "title_4MePUG",
+        "title_FzgEak"
+      ],
+      "disabled": true,
+      "settings": {
+        "img_1": "shopify://shop_images/made-with.svg",
+        "img_2": "shopify://shop_images/djk.svg",
+        "text": "<h4>MDR is the first ever doctor led indulgence brand.</h4><p>Enhanced with DJK+® for wellness and vitality, alongside a pioneering protein mix crafted by nutritional experts.</p>",
+        "btn": "Learn more",
+        "btn_url": "#"
+      }
+    },
+    "compare_37mNe3": {
+      "type": "compare",
+      "blocks": {
+        "text_3tbLJm": {
+          "type": "text",
+          "settings": {
+            "title": "Over 300 calories",
+            "product_1": true,
+            "product_2": false,
+            "product_3": false
+          }
+        },
+        "text_TP7HCU": {
+          "type": "text",
+          "settings": {
+            "title": "Over 10g protein",
+            "product_1": true,
+            "product_2": true,
+            "product_3": false
+          }
+        },
+        "text_HexiAz": {
+          "type": "text",
+          "settings": {
+            "title": "Over 27g fat for weight gain",
+            "product_1": true,
+            "product_2": false,
+            "product_3": false
+          }
+        },
+        "text_DHKqL7": {
+          "type": "text",
+          "settings": {
+            "title": "Smaller volume, easier to digest",
+            "product_1": true,
+            "product_2": false,
+            "product_3": false
+          }
+        },
+        "text_ptpBbT": {
+          "type": "text",
+          "settings": {
+            "title": "6 ingredients or less",
+            "product_1": true,
+            "product_2": false,
+            "product_3": false
+          }
+        },
+        "text_qn6UkU": {
+          "type": "text",
+          "settings": {
+            "title": "No emulsifiers",
+            "product_1": true,
+            "product_2": false,
+            "product_3": false
+          }
+        },
+        "text_HxfQ7D": {
+          "type": "text",
+          "settings": {
+            "title": "No refined sugar",
+            "product_1": true,
+            "product_2": false,
+            "product_3": false
+          }
+        },
+        "text_qCkYC3": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "title": "Vitamins encapsulated to aid absorbtion",
+            "product_1": true,
+            "product_2": false,
+            "product_3": false
+          }
+        },
+        "text_mYPPpH": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "title": "Made in the UK",
+            "product_1": true,
+            "product_2": false,
+            "product_3": false
+          }
+        }
+      },
+      "block_order": [
+        "text_3tbLJm",
+        "text_TP7HCU",
+        "text_HexiAz",
+        "text_DHKqL7",
+        "text_ptpBbT",
+        "text_qn6UkU",
+        "text_HxfQ7D",
+        "text_qCkYC3",
+        "text_mYPPpH"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "Us vs Them",
+        "left_img": "shopify://shop_images/comparison_table_image.png",
+        "left_img_mobi": "shopify://shop_images/Untitled_design_13.png",
+        "title_1": "NUTRI-ICE®",
+        "title_2": "MyProtein chocolate ice cream",
+        "title_3": "judes protein speculoos ice cream",
+        "bottom_txt": "*based on 100g serving size"
+      }
+    },
+    "best_sellers_rqzgrW": {
+      "type": "best-sellers",
+      "blocks": {
+        "text_crwaH4": {
+          "type": "text",
+          "settings": {
+            "img": "shopify://shop_images/SI_RM_PRD_MDR_NUTRI_ICE_VANILLA_POT.png",
+            "product": "nutri-ice-vanilla"
+          }
+        },
+        "text_Vn8VbG": {
+          "type": "text",
+          "settings": {
+            "img": "shopify://shop_images/SI_RM_MDR_Nutri_Scoop_Straw.png",
+            "product": "strawberry-nutri-scoop®"
+          }
+        },
+        "text_dgtyHm": {
+          "type": "text",
+          "settings": {
+            "img": "shopify://shop_images/SI_RM_PRD_MDR_NUTRI_ICE_CHOC_POT.png",
+            "product": "nutri-ice-chocolate"
+          }
+        },
+        "text_zakapE": {
+          "type": "text",
+          "settings": {
+            "img": "shopify://shop_images/SI_RM_MDR_Smile_Heroes_Vanilla_Pot.png",
+            "product": "smile-heroes®-valliant-vanilla-kids-fortified-ice-cream"
+          }
+        }
+      },
+      "block_order": [
+        "text_crwaH4",
+        "text_Vn8VbG",
+        "text_dgtyHm",
+        "text_zakapE"
+      ],
+      "settings": {
+        "heading": "Shop Best Sellers"
+      }
+    },
+    "newsletter_8enzYR": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Get new flavours and the latest updates in your inbox!",
+        "text": "<p>By subscribing, you consent to receive promotional emails from My Doctor's Recipe. You can opt out at any time.</p>"
+      }
+    },
+    "17549225426ec8dda6": {
+      "type": "apps",
+      "blocks": {
+        "loox_reviews_loox_dynamic_carousel_jkgUbJ": {
+          "type": "shopify://apps/loox-reviews/blocks/loox-dynamic-carousel/5c3b337f-fd14-4df5-b1d6-80ec13e6e28e",
+          "settings": {
+            "corner-radius": 40,
+            "items-per-view": 2,
+            "items-per-view-mobile": 3,
+            "max-characters": 180,
+            "autoplay": false,
+            "autoplay-delay": 5,
+            "main-color": "#ae8868",
+            "stars-color": "#ff8d00",
+            "show-review-text": true,
+            "text-color": "",
+            "reviewer-name-color": "",
+            "verified-badge-color": "",
+            "quote-marks-icon": "style-1",
+            "quote-marks-icon-color": "",
+            "review-background-color": "",
+            "product-ids": ""
+          }
+        }
+      },
+      "block_order": [
+        "loox_reviews_loox_dynamic_carousel_jkgUbJ"
+      ],
+      "settings": {}
+    },
+    "1761820987f2193199": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_6330836_tKCfnc": {
+          "type": "ai_gen_block_6330836",
+          "settings": {
+            "heading": "Awards & Recognition",
+            "heading_alignment": "center",
+            "logo_1": "shopify://shop_images/2_12.png",
+            "logo_1_url": "https://www.dandad.org/work/d-ad-awards-archive/creamotherapy",
+            "logo_2": "shopify://shop_images/4_7.png",
+            "logo_2_url": "https://www.lovethework.com/en/work/entries/creamotherapy-753157",
+            "logo_3": "shopify://shop_images/3_9.png",
+            "logo_3_url": "https://awards.thecreativefloor.com/winners/2025",
+            "logo_4": "shopify://shop_images/1_11.png",
+            "logo_4_url": "https://www.lisbonadfestivalsgroup.com/health-2025-winners",
+            "logo_5": "shopify://shop_images/5_6.png",
+            "logo_5_url": "https://2025.liaentries.com/winners/?id_entry=101031&id_medium=13&id_submedium=74&id_category=0&view=details&range=f&page=1&keyword=&medium=&category=&award=&country=&title_brand=&credits=creamotherapy&company_name=&city=&proceed_simple_search=false&proceed_advanced_search=true",
+            "logo_6": "shopify://shop_images/Untitled_design_26.png",
+            "logo_6_url": "https://www.eurobest.com/news/eurobest-announces-2025-winners",
+            "logos_per_row": 3,
+            "logos_per_row_tablet": 3,
+            "logos_per_row_mobile": 2,
+            "logo_spacing": 30,
+            "logo_padding": 10,
+            "container_width": 1200,
+            "logo_max_width": 180,
+            "logo_height": 80,
+            "hover_opacity": 70,
+            "hover_scale": 105,
+            "background_color": "#ffffff",
+            "heading_color": "#121212",
+            "heading_size": 32,
+            "heading_spacing": 40,
+            "section_padding_top": 50,
+            "section_padding_bottom": 50
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_6330836_tKCfnc"
+      ],
+      "settings": {}
+    },
+    "176641107839e40bfa": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_93cf70f_bbz9JP": {
+          "type": "ai_gen_block_93cf70f",
+          "settings": {
+            "heading": "My Doctor’s Recipe – Delicious Nutrition for Every Lifestyle",
+            "content": "<p>Founded by a doctor and a chef, My Doctor’s Recipe blends nutritional science with culinary expertise to create products that nourish your body whilst satisfying your taste buds. Originally developed to support patients facing malnutrition caused by chronic illnesses such as cancer, our recipes provided essential protein, calories, and vitamins in a form that was easy to enjoy. Today, we’ve expanded our range to serve a wider audience, including health-conscious consumers, fitness enthusiasts, busy professionals, and families looking for natural, nutritious food and drink choices.</p><p>Discover a range of delicious, nutrient-rich products, including our Nutri-Ice® high-protein and children’s ice creams, and Nutri-Bean® healthy coffees, all created to support your body whilst satisfying your taste buds. Whether you’re recovering from illness, pursuing fitness goals, or simply making healthier choices, My Doctor’s Recipe offers delicious, indulgent nutrition for every lifestyle.</p><p>Using natural ingredients and enriched with our unique DJK+ vitamin and mineral blend, each product helps support energy, recovery, immunity, and overall well-being, making it easy to enjoy your favourite flavours while nourishing your body.</p><h2>Why Choose My Doctor’s Recipe?</h2><p>At My Doctor’s Recipe, we’ve carefully developed our products to combine indulgent flavours with real nutritional benefits. Here’s what makes My Doctor’s Recipe stand out:</p><p><strong>High in Protein and Calories. </strong>Ideal for supporting energy, growth, muscle repair, and recovery.</p><p><strong>Nutrient-Enriched. </strong>Our DJK+ blend provides key vitamins and minerals to support immunity, bone health, and overall well-being.</p><p><strong>Gluten Free. </strong>Safe for those with dietary restrictions without compromising on taste.</p><p><strong>Kid-Friendly Options. </strong>Delicious treats designed to give children a nourishing boost.</p><p><strong>Handcrafted in Small Batches. </strong>Ensuring quality, creamy texture, and rich flavour in every tub or cup.</p><p><strong>Convenient and Ready-to-Enjoy. </strong>Perfect for busy lifestyles, post-workout recovery, or a nourishing snack anytime.</p><h2>High Protein, High Calorie, and Gluten Free Ice Cream</h2><p>Our Nutri-Ice® range of high-protein, high-calorie ice creams is designed to be as healthy and nutritious as it is delicious. This high protein ice cream supports muscle repair, recovery, and overall energy, with over 10g of protein in every tub. Its rich, indulgent formula also makes it a high calorie ice cream, providing an extra boost for those needing more energy, whether recovering from illness, supporting healthy weight gain, or fuelling an active lifestyle.</p><p>Made with real, natural ingredients like ripe bananas and premium cocoa, and free from artificial additives, our healthy ice cream is also a safe and satisfying choice for anyone seeking gluten free ice cream. Creamy, decadent, and full of flavour, it’s perfect on its own, as part of a dessert, or blended into shakes and smoothies, making it a versatile treat that combines taste and nutrition in every spoonful.</p><h2>Children’s Ice Cream – Tasty and Nutritious</h2><p>Our children’s ice cream is designed to be both delicious and nourishing, making it a treat that parents can feel good about. Each 100ml tub is packed with protein, calories, and essential vitamins and minerals to support growth, energy, and overall health, providing a fun, nutritional ice cream option for kids that fits easily into a balanced diet. With flavours that children love, such as chocolate and strawberry, our nutritional ice cream makes snacks or desserts fun whilst still delivering real nutritional benefits.</p><p>Made with natural ingredients and free from artificial additives, our children’s ice cream is also suitable for families looking for safe, gluten free ice cream options. Creamy, tasty, and convenient, it’s a fun way to introduce kids to healthier, nutrient-rich treats without compromising on flavour.</p><h2>Enjoy Premium Healthy Coffee</h2><p>Our healthy coffee combines premium, hand-roasted beans with our DJK Protein Plus®, giving you a delicious way to boost your protein intake whilst enjoying your daily cup. Each 230ml mug contains 5g of whey protein to help maintain muscle strength, support growth, and aid recovery.</p><p>Whether you prefer a bold, re-energising brew in the morning or a gentle decaf later in the day, our high-protein coffee fits perfectly into your lifestyle. Nutri-Bean® Rise & Shine Coffee provides a flavoursome start to the day, whilst Nutri-Bean® Relax & Unwind Decaf Coffee offers a smooth, nourishing option for later.</p><p>Perfect for fitness enthusiasts, busy professionals, or anyone looking to make their daily brew more nutritious, our healthy coffee delivers both great taste and nutritional benefits in every cup. Whether enjoyed hot or iced, it’s an easy way to increase protein intake, support muscle recovery, and maintain energy throughout the day.</p><h2>Delicious Nutrition Made Easy</h2><p>At My Doctor’s Recipe, we believe that nourishing your body should never mean compromising on taste. From our high protein, high calorie ice cream to our premium healthy coffee, every product is designed to support your energy, recovery, and overall well-being whilst allowing you to enjoy delicious flavours.</p>",
+            "content_width": 800,
+            "spacing": 20,
+            "preview_height": 150,
+            "read_more_text": "Read more",
+            "read_less_text": "Read less",
+            "button_spacing": 20,
+            "heading_size": 32,
+            "heading_color": "#121212",
+            "text_size": 16,
+            "text_color": "#121212",
+            "link_color": "#334fb4",
+            "link_hover_color": "#121212",
+            "button_text_size": 16,
+            "button_color": "#121212",
+            "button_hover_color": "#334fb4",
+            "button_text_color": "#ffffff",
+            "button_padding_vertical": 12,
+            "button_padding_horizontal": 30,
+            "button_border_radius": 4,
+            "padding_top": 40,
+            "padding_bottom": 40,
+            "padding_horizontal": 20,
+            "background_color": "#ffffff"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_93cf70f_bbz9JP"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero_Memn9N",
+    "img_with_text_4KPjb7",
+    "1770898566693b4642",
+    "img_with_text_UUzGtd",
+    "img_with_video_ebWthP",
+    "shop_collection_8xchEy",
+    "1771242910bb4724a8",
+    "testimonial_WmjkRB",
+    "img_with_text_cmUznc",
+    "17618259148fd51c6d",
+    "hero_banner_KFken6",
+    "blocks_fXeDpx",
+    "img_with_text_AnMzjh",
+    "video_section_3Lpmza",
+    "1754922736568584a9",
+    "tabs_7UiDn9",
+    "img_with_text_k467iL",
+    "img_with_text_cqEzth",
+    "home_faq_MjVihG",
+    "compare_37mNe3",
+    "best_sellers_rqzgrW",
+    "newsletter_8enzYR",
+    "17549225426ec8dda6",
+    "1761820987f2193199",
+    "176641107839e40bfa"
+  ]
+}
